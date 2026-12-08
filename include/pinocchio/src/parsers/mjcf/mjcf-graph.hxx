@@ -340,7 +340,7 @@ namespace pinocchio
         // Kind of the geometry object
         TYPE geomKind = BOTH;
 
-        // Contact filtering and dynamic pair (used here to determine geometry kind)
+        // Contact filtering masks (used to determine geometry kind and collision pairs)
         int contype = 1;
         int conaffinity = 1;
         // Geometry group (used to determine geometry kind)
