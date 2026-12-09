@@ -156,6 +156,10 @@ BOOST_AUTO_TEST_CASE(test_aba_simple)
   aba(model, data_deprecated, q, v, tau, Convention::LOCAL);
   BOOST_CHECK(data_deprecated.ddq.isApprox(data.ddq));
 
+  forwardKinematics(model, data_ref, q, v, data_deprecated.ddq);
+  for (size_t k = 1; k < (size_t)model.njoints; ++k)
+    BOOST_CHECK(data_deprecated.a[k].isApprox(data_ref.a[k]));
+
   // Test multiple calls
   {
     Data datas(model);
@@ -218,10 +222,15 @@ BOOST_AUTO_TEST_CASE(test_aba_with_fext)
 
   BOOST_CHECK(data.ddq.isApprox(a, 1e-12));
 
-  // Test against deprecated ABA
+  // Reuse data with placements and accelerations from a different configuration.
   Data data_deprecated(model);
+  forwardKinematics(model, data_deprecated, neutral(model), v, a);
   aba(model, data_deprecated, q, v, tau, fext, Convention::LOCAL);
   BOOST_CHECK(data_deprecated.ddq.isApprox(data.ddq));
+
+  forwardKinematics(model, data, q, v, data_deprecated.ddq);
+  for (size_t k = 1; k < (size_t)model.njoints; ++k)
+    BOOST_CHECK(data_deprecated.a[k].isApprox(data.a[k]));
 }
 
 BOOST_AUTO_TEST_CASE(test_aba_vs_rnea)

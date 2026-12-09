@@ -391,6 +391,11 @@ namespace pinocchio
         const JointIndex & parent = model.parents[i];
         data.liMi[i] = model.jointPlacements[i] * jdata.M();
 
+        // Store gravity in the joint frame until the final pass. LOCAL does not update oMi.
+        const auto & parent_gravity = parent > 0 ? data.a[parent] : model.gravity;
+        data.a[i].linear().noalias() =
+          data.liMi[i].rotation().transpose() * parent_gravity.linear();
+
         data.v[i] = jdata.v();
         if (parent > 0)
           data.v[i] += data.liMi[i].actInv(data.v[parent]);
@@ -471,8 +476,8 @@ namespace pinocchio
           - jdata.UDinv().transpose() * data.a_gf[i].toVector();
         data.a_gf[i] += jdata.S() * jmodel.jointVelocitySelector(data.ddq);
 
-        data.a[i] = data.a_gf[i];
-        data.a[i].linear().noalias() += data.oMi[i].rotation().transpose() * model.gravity.linear();
+        data.a[i].linear() += data.a_gf[i].linear();
+        data.a[i].angular() = data.a_gf[i].angular();
         data.f[i] = model.inertias[i] * data.a_gf[i] + data.v[i].cross(data.h[i]);
       }
     };
