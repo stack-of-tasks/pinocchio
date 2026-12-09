@@ -373,6 +373,23 @@ namespace pinocchio
   joint_motin_subspace_xd(const JointDataTpl<Scalar, Options, JointCollectionTpl> & jdata);
 
   /**
+   * @brief      Visit a JointDataTpl through JointCopyMotionSubspaceVisitor to copy the matrix of
+   *             the joint motion subspace into a given matrix. Unlike joint_motin_subspace_xd, it
+   *             does not allocate when dest has a large enough fixed maximal size.
+   *
+   * @param[in]  jdata  The joint data to visit.
+   * @param[out] dest   The matrix receiving the motion subspace (resized to 6 x nv).
+   */
+  template<
+    typename Scalar,
+    int Options,
+    template<typename S, int O> class JointCollectionTpl,
+    typename MatrixType>
+  inline void copy_joint_motion_subspace(
+    const JointDataTpl<Scalar, Options, JointCollectionTpl> & jdata,
+    const Eigen::MatrixBase<MatrixType> & dest);
+
+  /**
    * @brief      Visit a JointDataTpl through JointTransformVisitor to get the joint internal
    * transform  (transform between the entry frame and the exit frame of the joint).
    *
@@ -1261,6 +1278,46 @@ namespace pinocchio
   joint_motin_subspace_xd(const JointDataTpl<Scalar, Options, JointCollectionTpl> & jdata)
   {
     return JointConstraintVisitor<Scalar, Options, JointCollectionTpl>::run(jdata);
+  }
+
+  /**
+   * @brief      JointCopyMotionSubspaceVisitor visitor
+   */
+  template<typename MatrixType>
+  struct JointCopyMotionSubspaceVisitor : boost::static_visitor<void>
+  {
+    explicit JointCopyMotionSubspaceVisitor(MatrixType & dest)
+    : dest(dest)
+    {
+    }
+
+    template<typename JointDataDerived>
+    void operator()(const JointDataBase<JointDataDerived> & jdata) const
+    {
+      dest = jdata.S().matrix();
+    }
+
+    template<typename Scalar, int Options, template<typename S, int O> class JointCollectionTpl>
+    static void
+    run(const JointDataTpl<Scalar, Options, JointCollectionTpl> & jdata, MatrixType & dest)
+    {
+      boost::apply_visitor(JointCopyMotionSubspaceVisitor(dest), jdata);
+    }
+
+    MatrixType & dest;
+  };
+
+  template<
+    typename Scalar,
+    int Options,
+    template<typename S, int O> class JointCollectionTpl,
+    typename MatrixType>
+  inline void copy_joint_motion_subspace(
+    const JointDataTpl<Scalar, Options, JointCollectionTpl> & jdata,
+    const Eigen::MatrixBase<MatrixType> & dest)
+  {
+    JointCopyMotionSubspaceVisitor<MatrixType>::run(
+      jdata, PINOCCHIO_EIGEN_CONST_CAST(MatrixType, dest));
   }
 
   /**
