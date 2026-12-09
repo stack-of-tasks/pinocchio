@@ -15,6 +15,11 @@ belongs to one of the following categories:
   while the rotational part uses the normal direction of an equivalent sphere.
   This approximation is exact only when \f$a = b = c\f$ (spherical case).
   See Seth et al., "Minimal formulation of joint motion for biomechanisms," Nonlinear Dynamics 62(1):291-303, 2010.
+- **Spline** joints, constraining motion to a B-spline curve in \f$SE(3)\f$ with 1-DOF,
+  useful for biomechanics. The placement follows \f$M(q) = M_0 \prod_{i=1}^{n-1} \exp\left(\phi_i(q)\, \log\left(M_{i-1}^{-1} M_i\right)\right)\f$,
+  where \f$M_0, \dots, M_{n-1}\f$ are the control frames and \f$\phi_i\f$ the cumulative B-spline basis functions.
+  It can be mimicked to drive, e.g., the knee translations or the patella from the knee flexion angle.
+  See Lee and Terzopoulos, "Spline Joints for Multibody Dynamics," ACM Transactions on Graphics 27(3), 2008.
 - **Translation** joints, for free translations in the 3D space;
 - **Planar** joints, for free movements in the 2D space;
 - **Free-floating** joints, for free movements in the 3D space. Planar and free-floating joints are meant to be
