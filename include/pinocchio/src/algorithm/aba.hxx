@@ -392,9 +392,8 @@ namespace pinocchio
         data.liMi[i] = model.jointPlacements[i] * jdata.M();
 
         // Store gravity in the joint frame until the final pass. LOCAL does not update oMi.
-        const auto & parent_gravity = parent > 0 ? data.a[parent] : model.gravity;
         data.a[i].linear().noalias() =
-          data.liMi[i].rotation().transpose() * parent_gravity.linear();
+          data.liMi[i].rotation().transpose() * data.a[parent].linear();
 
         data.v[i] = jdata.v();
         if (parent > 0)
@@ -511,6 +510,7 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
       data.f[0].setZero();
       data.u = tau;
@@ -524,6 +524,7 @@ namespace pinocchio
           model.joints[i], data.joints[i],
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
@@ -578,6 +579,7 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
       data.u = tau;
 
@@ -591,6 +593,7 @@ namespace pinocchio
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
         data.f[i] -= fext[i];
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)

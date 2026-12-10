@@ -157,7 +157,7 @@ BOOST_AUTO_TEST_CASE(test_aba_simple)
   BOOST_CHECK(data_deprecated.ddq.isApprox(data.ddq));
 
   forwardKinematics(model, data_ref, q, v, data_deprecated.ddq);
-  for (size_t k = 1; k < (size_t)model.njoints; ++k)
+  for (size_t k = 0; k < (size_t)model.njoints; ++k)
     BOOST_CHECK(data_deprecated.a[k].isApprox(data_ref.a[k]));
 
   // Test multiple calls
@@ -229,7 +229,7 @@ BOOST_AUTO_TEST_CASE(test_aba_with_fext)
   BOOST_CHECK(data_deprecated.ddq.isApprox(data.ddq));
 
   forwardKinematics(model, data, q, v, data_deprecated.ddq);
-  for (size_t k = 1; k < (size_t)model.njoints; ++k)
+  for (size_t k = 0; k < (size_t)model.njoints; ++k)
     BOOST_CHECK(data_deprecated.a[k].isApprox(data.a[k]));
 }
 
