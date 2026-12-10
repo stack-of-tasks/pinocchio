@@ -48,7 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fix `RobotWrapper.buildReducedRobot` crash when called with a RobotWrapper without visual and geometry model ([#2981](https://github.com/stack-of-tasks/pinocchio/pull/2981))
 - Fix MJCF body-based weld constraints to express them in supporting-joint coordinates ([#2984](https://github.com/stack-of-tasks/pinocchio/pull/2984)).
 - Fix joint accelerations in `aba` with `Convention::LOCAL` when world placements are missing or stale ([#2996](https://github.com/stack-of-tasks/pinocchio/pull/2996))
-- Fix compilation of `ModelTpl`, `DataTpl`, `checkData` and `buildReducedModel` with a joint collection without mimic joint ([#XXXX](https://github.com/stack-of-tasks/pinocchio/pull/XXXX))
+- Fix compilation of `ModelTpl`, `DataTpl`, `checkData` and `buildReducedModel` with a joint collection without mimic joint ([#2997](https://github.com/stack-of-tasks/pinocchio/pull/2997))
 
 ## [4.1.0] - 2026-07-07
 
