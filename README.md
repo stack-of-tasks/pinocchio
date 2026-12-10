@@ -310,7 +310,7 @@ In addition to the core dev team, the following people have also been involved i
 -   [Tingfan Wu](https://github.com/tingfan): Viser visualizer mesh-scale bug fix
 -   [Kazuki Sugihara](https://github.com/sugikazu75): addFrame bug fix
 -   [Sergi Martinez](https://github.com/Sergim96): scalar-generic Python bindings
--   [tandede](https://github.com/tandede): GCC 10 compatibility for aligned matrix map comparisons
+-   [tandede](https://github.com/tandede): GCC 10 compatibility for aligned matrix map comparisons and local ABA joint accelerations
 -   [Amane Inoue](https://github.com/isaka1022): MJCF parser bug fixes
 -   [Benjamin Delpech](https://github.com/benjiiDELPECH): collisionPairMapping bug fix
 -   [Beichen Zhuo](https://github.com/BeichenZhuo): quaternion Log map sign flip bug fix

@@ -391,6 +391,10 @@ namespace pinocchio
         const JointIndex & parent = model.parents[i];
         data.liMi[i] = model.jointPlacements[i] * jdata.M();
 
+        // Store gravity in the joint frame until the final pass. LOCAL does not update oMi.
+        data.a[i].linear().noalias() =
+          data.liMi[i].rotation().transpose() * data.a[parent].linear();
+
         data.v[i] = jdata.v();
         if (parent > 0)
           data.v[i] += data.liMi[i].actInv(data.v[parent]);
@@ -471,8 +475,8 @@ namespace pinocchio
           - jdata.UDinv().transpose() * data.a_gf[i].toVector();
         data.a_gf[i] += jdata.S() * jmodel.jointVelocitySelector(data.ddq);
 
-        data.a[i] = data.a_gf[i];
-        data.a[i].linear().noalias() += data.oMi[i].rotation().transpose() * model.gravity.linear();
+        data.a[i].linear() += data.a_gf[i].linear();
+        data.a[i].angular() = data.a_gf[i].angular();
         data.f[i] = model.inertias[i] * data.a_gf[i] + data.v[i].cross(data.h[i]);
       }
     };
@@ -506,6 +510,7 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
       data.f[0].setZero();
       data.u = tau;
@@ -519,6 +524,7 @@ namespace pinocchio
           model.joints[i], data.joints[i],
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
@@ -573,6 +579,7 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
       data.u = tau;
 
@@ -586,6 +593,7 @@ namespace pinocchio
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
         data.f[i] -= fext[i];
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
