@@ -1049,9 +1049,7 @@ namespace pinocchio
 
     // Update mimicking.
     mimic_joint_supports.push_back(mimic_joint_supports[parent]);
-    if (
-      const auto & jmodel_ =
-        boost::get<JointModelMimicTpl<Scalar, Options, JointCollectionTpl>>(&jmodel))
+    if (const auto * jmodel_ = details::getMimic(jmodel))
     {
       mimicking_joints.push_back(jmodel.id());
       mimicked_joints.push_back(jmodel_->jmodel().id());
