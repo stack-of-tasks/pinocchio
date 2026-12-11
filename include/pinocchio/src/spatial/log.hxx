@@ -196,30 +196,26 @@ namespace pinocchio
 
       using namespace internal;
 
-      Vector3 antisymmetric_R;
-      unSkew(R, antisymmetric_R);
-      const Scalar norm_antisymmetric_R_squared = antisymmetric_R.squaredNorm();
-
       Scalar theta;
       const Scalar tr = R.trace();
       const Vector3 w(log3(R, theta)); // t in [0,π]
-      const Scalar & t2 = norm_antisymmetric_R_squared;
+      const Scalar t2 = theta * theta;
 
-      Scalar st, ct;
-      SINCOS(theta, &st, &ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar st_2, ct_2;
+      SINCOS(theta / Scalar(2), &st_2, &ct_2);
       const Scalar alpha = if_then_else(
         GE, tr,
         static_cast<Scalar>(Scalar(3) - TaylorSeriesExpansion<Scalar>::template precision<2>()),
         static_cast<Scalar>(Scalar(1) - t2 / Scalar(12) - t2 * t2 / Scalar(720)), // then
-        static_cast<Scalar>(theta * st / (Scalar(2) * (Scalar(1) - ct)))          // else
+        static_cast<Scalar>(theta * ct_2 / (Scalar(2) * st_2))                    // else
       );
 
       const Scalar beta = if_then_else(
         GE, tr,
         static_cast<Scalar>(Scalar(3) - TaylorSeriesExpansion<Scalar>::template precision<2>()),
-        static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)), // then
-        static_cast<Scalar>(
-          Scalar(1) / (theta * theta) - st / (Scalar(2) * theta * (Scalar(1) - ct))) // else
+        static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)),         // then
+        static_cast<Scalar>(Scalar(1) / t2 - ct_2 / (Scalar(2) * theta * st_2)) // else
       );
 
       mout.linear().noalias() = alpha * p - Scalar(0.5) * w.cross(p) + (beta * w.dot(p)) * w;
