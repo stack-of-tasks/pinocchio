@@ -4,7 +4,9 @@
 //
 
 #include "pinocchio/spatial.hpp"
+#include "pinocchio/math/multiprecision.hpp"
 
+#include <boost/multiprecision/cpp_dec_float.hpp>
 #include <boost/test/unit_test.hpp>
 
 using namespace pinocchio;
@@ -632,6 +634,65 @@ BOOST_AUTO_TEST_CASE(test_Jlog6_robustness)
     SE3::Matrix6 res = Jlog6(M.actInv(M));
 
     BOOST_CHECK(res.isIdentity());
+  }
+}
+
+template<typename MatrixLike, typename MatrixLikeMP>
+void check_vs_multiprecision(const MatrixLike & value, const MatrixLikeMP & ref)
+{
+  BOOST_CHECK((value - ref.template cast<double>()).cwiseAbs().maxCoeff() < 1e-13);
+}
+
+BOOST_AUTO_TEST_CASE(test_small_angle_robustness)
+{
+  // Double against 50 digits: the Taylor switches scale with epsilon, so the
+  // 50-digit result is a reference down to the smallest angles.
+  typedef boost::multiprecision::number<
+    boost::multiprecision::cpp_dec_float<50>, boost::multiprecision::et_off>
+    mp;
+  typedef SE3Tpl<mp> SE3mp;
+  typedef MotionTpl<mp> Motionmp;
+  typedef Eigen::Matrix<mp, 3, 3> Matrix3mp;
+  typedef Eigen::Matrix<mp, 6, 6> Matrix6mp;
+
+  const SE3::Vector3 axis(SE3::Vector3::Random().normalized()), v(SE3::Vector3::Random()),
+    h(SE3::Vector3::Random());
+  for (double t = 1e-12; t < PI<double>(); t *= 1.2)
+  {
+    const Motion nu(v, t * axis);
+    const Motionmp nu_mp(nu.cast<mp>());
+    check_vs_multiprecision(exp6(nu).toHomogeneousMatrix(), exp6(nu_mp).toHomogeneousMatrix());
+    check_vs_multiprecision(quaternion::exp6(nu), quaternion::exp6(nu_mp));
+    SE3::Matrix6 J6;
+    Matrix6mp J6_mp;
+    Jexp6(nu, J6);
+    Jexp6(nu_mp, J6_mp);
+    check_vs_multiprecision(J6, J6_mp);
+    Eigen::Matrix<double, 4, 3> Jq;
+    Eigen::Matrix<mp, 4, 3> Jq_mp;
+    quaternion::Jexp3CoeffWise(nu.angular(), Jq);
+    quaternion::Jexp3CoeffWise(nu_mp.angular(), Jq_mp);
+    check_vs_multiprecision(Jq, Jq_mp);
+
+    const SE3 M(exp6(nu));
+    const SE3mp M_mp(M.cast<mp>());
+    double theta;
+    mp theta_mp;
+    check_vs_multiprecision(log3(M.rotation(), theta), log3(M_mp.rotation(), theta_mp));
+    BOOST_CHECK(std::fabs(theta - theta_mp.convert_to<double>()) < 1e-13);
+    check_vs_multiprecision(log6(M).toVector(), log6(M_mp).toVector());
+    const SE3::Quaternion q(M.rotation());
+    const Eigen::Quaternion<mp> q_mp(q.cast<mp>());
+    check_vs_multiprecision(
+      log6(q, M.translation()).toVector(), log6(q_mp, M_mp.translation()).toVector());
+    Jlog6(M, J6);
+    Jlog6(M_mp, J6_mp);
+    check_vs_multiprecision(J6, J6_mp);
+    SE3::Matrix3 H;
+    Matrix3mp H_mp;
+    Hlog3(M.rotation(), h, H);
+    Hlog3(M_mp.rotation(), h.cast<mp>(), H_mp);
+    check_vs_multiprecision(H, H_mp);
   }
 }
 
