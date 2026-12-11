@@ -536,6 +536,20 @@ namespace pinocchio
         boost::mpl::contains<typename ModelVariant::types, JointModelType>();
     };
 
+    /// \brief Like boost::get, but returns nullptr if the collection has no mimic joint.
+    template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
+    const JointModelMimicTpl<Scalar, Options, JointCollectionTpl> *
+    getJointModelMimic(const JointModelTpl<Scalar, Options, JointCollectionTpl> & jmodel)
+    {
+      typedef JointModelMimicTpl<Scalar, Options, JointCollectionTpl> JointModelMimicType;
+      if constexpr (
+        IsContainedInJointCollection<
+          JointModelMimicType, JointCollectionTpl<Scalar, Options>>::value)
+        return boost::get<JointModelMimicType>(&jmodel);
+      else
+        return nullptr;
+    }
+
     template<bool CopyToJointCollection, typename JointModelDerived>
     struct CopyJointToJointCollection
     {

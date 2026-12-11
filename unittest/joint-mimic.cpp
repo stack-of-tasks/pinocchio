@@ -4,6 +4,9 @@
 
 #include "pinocchio/multibody/joint.hpp"
 #include "pinocchio/multibody/liegroup.hpp"
+#include "pinocchio/multibody.hpp"
+#include "pinocchio/algorithm/model.hpp"
+#include "pinocchio/algorithm/check.hpp"
 
 #include <boost/test/unit_test.hpp>
 #include <boost/utility/binary.hpp>
@@ -279,4 +282,47 @@ BOOST_AUTO_TEST_CASE(test_joint_generic_cast)
 
   BOOST_CHECK(jmodel_generic.id() == jmodel.id());
 }
+
+// Joint collection without JointModelMimicTpl.
+template<typename _Scalar, int _Options>
+struct RevoluteJointCollectionTpl
+{
+  typedef _Scalar Scalar;
+  static constexpr int Options = _Options;
+
+  typedef JointModelRevoluteTpl<Scalar, Options, 0> JointModelRX;
+  typedef JointModelRevoluteTpl<Scalar, Options, 1> JointModelRY;
+  typedef JointModelRevoluteTpl<Scalar, Options, 2> JointModelRZ;
+  typedef boost::variant<JointModelRX, JointModelRY, JointModelRZ> JointModelVariant;
+
+  typedef JointDataRevoluteTpl<Scalar, Options, 0> JointDataRX;
+  typedef JointDataRevoluteTpl<Scalar, Options, 1> JointDataRY;
+  typedef JointDataRevoluteTpl<Scalar, Options, 2> JointDataRZ;
+  typedef boost::variant<JointDataRX, JointDataRY, JointDataRZ> JointDataVariant;
+};
+
+BOOST_AUTO_TEST_CASE(test_collection_without_mimic)
+{
+  typedef ModelTpl<double, 0, RevoluteJointCollectionTpl> RevoluteModel;
+  typedef DataTpl<double, 0, RevoluteJointCollectionTpl> RevoluteData;
+
+  // ModelTpl::addJoint
+  RevoluteModel model;
+  const JointIndex j1 = model.addJoint(0, JointModelRZ(), SE3::Identity(), "j1");
+  model.addJointFrame(j1);
+  const JointIndex j2 = model.addJoint(j1, JointModelRX(), SE3::Identity(), "j2");
+  model.addJointFrame(j2);
+  BOOST_CHECK(model.mimicking_joints.empty());
+
+  // DataTpl(const ModelTpl &) and ModelTpl::check(const DataTpl &)
+  RevoluteData data(model);
+  BOOST_CHECK(model.check(data));
+
+  // buildReducedModel
+  const std::vector<JointIndex> joints_to_lock = {j1};
+  RevoluteModel reduced_model =
+    buildReducedModel(model, joints_to_lock, Eigen::VectorXd::Zero(model.nq));
+  BOOST_CHECK(reduced_model.njoints == model.njoints - 1);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
