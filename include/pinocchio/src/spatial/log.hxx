@@ -154,9 +154,10 @@ namespace pinocchio
       PINOCCHIO_ASSERT_MATRIX_SPECIFIC_SIZE(Matrix3Like, Jlog, 3, 3);
 
       using namespace internal;
-      Scalar ct, st;
-      SINCOS(theta, &st, &ct);
-      const Scalar st_1mct = st / (Scalar(1) - ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar ct_2, st_2;
+      SINCOS(theta / Scalar(2), &st_2, &ct_2);
+      const Scalar st_1mct = ct_2 / st_2;
       const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<3>();
 
       const Scalar alpha = if_then_else(
