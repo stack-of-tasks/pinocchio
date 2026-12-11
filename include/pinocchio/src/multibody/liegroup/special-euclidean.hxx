@@ -68,13 +68,19 @@ namespace pinocchio
         vcross -= -v(1) * R.col(0) + v(0) * R.col(1);
         vcross /= omega;
         Scalar omega_abs = math::fabs(omega);
+        // vcross loses eps / omega in 1 - cv: switch where it meets the dropped omega^7 term
+        const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
+        const Scalar omega2 = omega * omega;
+        const Scalar a = Scalar(1) - omega2 / 6 + omega2 * omega2 / 120; // sin(omega) / omega
+        const Scalar b =
+          omega * (Scalar(1) / 2 - omega2 / 24 + omega2 * omega2 / 720); // (1 - cos(omega)) / omega
         PINOCCHIO_EIGEN_CONST_CAST(Vector2Like, t).coeffRef(0) = if_then_else(
-          internal::GT, omega_abs, Scalar(1e-14), // TODO: change hard coded value
-          vcross.coeff(0), v.coeff(0));
+          internal::GT, omega_abs, prec, vcross.coeff(0),
+          static_cast<Scalar>(a * v.coeff(0) - b * v.coeff(1)));
 
         PINOCCHIO_EIGEN_CONST_CAST(Vector2Like, t).coeffRef(1) = if_then_else(
-          internal::GT, omega_abs, Scalar(1e-14), // TODO: change hard coded value
-          vcross.coeff(1), v.coeff(1));
+          internal::GT, omega_abs, prec, vcross.coeff(1),
+          static_cast<Scalar>(b * v.coeff(0) + a * v.coeff(1)));
       }
     }
 
