@@ -295,23 +295,23 @@ namespace pinocchio
       const Scalar theta = Scalar(0.5) * n;
       const Scalar theta2 = Scalar(0.25) * n2;
 
-      if (n2 > math::sqrt(Eigen::NumTraits<Scalar>::epsilon()))
-      {
-        Scalar c, s;
-        SINCOS(theta, &s, &c);
-        Jout.template topRows<3>().noalias() =
-          ((Scalar(0.5) / n2) * (c - 2 * s / n)) * v * v.transpose();
-        Jout.template topRows<3>().diagonal().array() += s / n;
-        Jout.template bottomRows<1>().noalias() = -s / (2 * n) * v.transpose();
-      }
-      else
-      {
-        Jout.template topRows<3>().noalias() =
-          (-Scalar(1) / Scalar(12) + n2 / Scalar(480)) * v * v.transpose();
-        Jout.template topRows<3>().diagonal().array() += Scalar(0.5) * (1 - theta2 / 6);
-        Jout.template bottomRows<1>().noalias() =
-          (Scalar(-0.25) * (Scalar(1) - theta2 / 6)) * v.transpose();
-      }
+      Scalar c, s;
+      SINCOS(theta, &s, &c);
+
+      // if_then_else instead of if, for symbolic scalars
+      using ::pinocchio::internal::GT;
+      using ::pinocchio::internal::if_then_else;
+      const Scalar ts_prec = TaylorSeriesExpansion<Scalar>::template precision<3>();
+      const Scalar s_n = if_then_else(
+        GT, n, ts_prec, static_cast<Scalar>(s / n),
+        static_cast<Scalar>(Scalar(0.5) * (1 - theta2 / 6)));
+      const Scalar alpha = if_then_else(
+        GT, n, ts_prec, static_cast<Scalar>((Scalar(0.5) / n2) * (c - 2 * s / n)),
+        static_cast<Scalar>(-Scalar(1) / Scalar(24) + n2 / Scalar(960)));
+
+      Jout.template topRows<3>().noalias() = alpha * v * v.transpose();
+      Jout.template topRows<3>().diagonal().array() += s_n;
+      Jout.template bottomRows<1>().noalias() = (-s_n / 2) * v.transpose();
     }
 
     ///
