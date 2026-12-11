@@ -244,7 +244,7 @@ void check_aba_local_vs_world_convention(
 
   BOOST_CHECK(data_local.ddq.isApprox(data_world.ddq, 1e-12));
 
-  for (pinocchio::Model::Index i = 0; i < (pinocchio::Model::Index)model.njoints; ++i)
+  for (pinocchio::Model::Index i = 1; i < (pinocchio::Model::Index)model.njoints; ++i)
   {
     const pinocchio::SE3 & oMi = data_world.oMi[i];
 
