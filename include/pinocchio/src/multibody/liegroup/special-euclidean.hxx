@@ -172,15 +172,19 @@ namespace pinocchio
       const Scalar1 tabs = math::fabs(t);
       Scalar1 alpha, alpha_dot;
       Scalar1 t2 = t * t;
-      Scalar1 st, ct;
-      SINCOS(t, &st, &ct);
-      Scalar1 inv_2_1_ct = 0.5 / (1 - ct);
+      // Half angle: 1 - ct = 2 st_2^2 does not cancel
+      Scalar1 st_2, ct_2;
+      SINCOS(t / 2, &st_2, &ct_2);
+      const Scalar1 st = 2 * st_2 * ct_2;
+      Scalar1 inv_2_1_ct = 1 / (4 * st_2 * st_2);
 
+      // alpha_dot loses eps / t in st - t: switch where it balances the Taylor remainder
+      const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
       alpha = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), static_cast<Scalar>(1 - t2 / 12),
+        internal::LT, tabs, prec, static_cast<Scalar>(1 - t2 / 12 - t2 * t2 / 720),
         static_cast<Scalar>(t * st * inv_2_1_ct));
       alpha_dot = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), static_cast<Scalar>(-t / 6 - t2 * t / 180),
+        internal::LT, tabs, prec, static_cast<Scalar>(-t / 6 - t2 * t / 180 - t2 * t2 * t / 5040),
         static_cast<Scalar>((st - t) * inv_2_1_ct));
 
       typename PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix2Like) V;
