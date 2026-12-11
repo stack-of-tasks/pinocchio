@@ -123,16 +123,19 @@ namespace pinocchio
     Scalar cn, sn;
     SINCOS(n, &sn, &cn);
 
+    // b * r loses eps / n in 1 - cn: switch where it meets the dropped n^7 term
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
     const Scalar a = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - n2 / Scalar(6)), static_cast<Scalar>(sn * n_inv));
+      internal::LT, n, prec,
+      static_cast<Scalar>(Scalar(1) - n2 / Scalar(6) + n2 * n2 / Scalar(120)),
+      static_cast<Scalar>(sn * n_inv));
     const Scalar b = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(-Scalar(1) / Scalar(2) - n2 / Scalar(24)),
+      internal::LT, n, prec,
+      static_cast<Scalar>(-Scalar(1) / Scalar(2) + n2 / Scalar(24) - n2 * n2 / Scalar(720)),
       static_cast<Scalar>(-(1 - cn) * n2_inv));
     const Scalar c = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(6) - n2 / Scalar(120)),
+      internal::LT, n, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(6) - n2 / Scalar(120) + n2 * n2 / Scalar(5040)),
       static_cast<Scalar>(n2_inv * (1 - a)));
 
     switch (op)
