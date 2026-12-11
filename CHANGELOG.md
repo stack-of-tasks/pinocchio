@@ -55,6 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Fix the world body forces `Data::of` not being propagated to the parents at the end of `aba` with `Convention::WORLD` and external forces
   - The root entries `Data::f[0]` and `Data::of[0]` are now left untouched by `aba`, as for `rnea`
 - Fix `DataTpl::dhg` computation in `computeAllTerms` ([#3004](https://github.com/stack-of-tasks/pinocchio/pull/3004))
+- Fix the broadphase collision callback dropping the GJK warm start stored in `GeometryData::collisionRequests` ([#2994](https://github.com/stack-of-tasks/pinocchio/issues/2994))
 
 ### Changed
 - Set `PINOCCHIO_MODEL_DIR` a cached CMake variable to allow when cross-compiling to run tests in a target architecture ([#3002](https://github.com/stack-of-tasks/pinocchio/pull/3002))
