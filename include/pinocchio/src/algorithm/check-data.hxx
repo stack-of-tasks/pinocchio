@@ -148,7 +148,7 @@ namespace pinocchio
       {
         CHECK_DATA(
           jparent.idx_vExtended() + jparent.nvExtended() - 1 == data.parents_fromRow[(size_t)row]);
-        if (details::getMimic(jparent))
+        if (details::getJointModelMimic(jparent))
         {
           CHECK_DATA(data.parents_fromRow[(size_t)row] == data.mimic_parents_fromRow[(size_t)row]);
         }

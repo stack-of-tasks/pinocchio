@@ -539,7 +539,7 @@ namespace pinocchio
     /// \brief Like boost::get, but returns nullptr if the collection has no mimic joint.
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
     const JointModelMimicTpl<Scalar, Options, JointCollectionTpl> *
-    getMimic(const JointModelTpl<Scalar, Options, JointCollectionTpl> & jmodel)
+    getJointModelMimic(const JointModelTpl<Scalar, Options, JointCollectionTpl> & jmodel)
     {
       typedef JointModelMimicTpl<Scalar, Options, JointCollectionTpl> JointModelMimicType;
       if constexpr (
