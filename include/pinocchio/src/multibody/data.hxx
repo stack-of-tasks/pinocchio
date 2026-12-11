@@ -930,7 +930,8 @@ namespace pinocchio
         non_mimic_parents_fromRow[(Index)idx_vExtended_j] = -1;
 
       JointIndex first_mimic_parent_id = parent;
-      while (first_mimic_parent_id > 0 && !details::getJointModelMimic(model.joints[first_mimic_parent_id]))
+      while (first_mimic_parent_id > 0
+             && !details::getJointModelMimic(model.joints[first_mimic_parent_id]))
       {
         first_mimic_parent_id = model.parents[first_mimic_parent_id];
       }
