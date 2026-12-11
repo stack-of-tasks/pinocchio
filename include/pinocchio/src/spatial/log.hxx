@@ -80,7 +80,6 @@ namespace pinocchio
       typedef Eigen::Matrix<Scalar, 3, 1, PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix3Like)::Options> Vector3;
       static const Scalar eps = Eigen::NumTraits<Scalar>::epsilon();
 
-      const static Scalar PI_value = PI<Scalar>();
       Vector3Out & angle_axis_ = angle_axis.const_cast_derived();
 
       typedef typename PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix3Like) Matrix3;
@@ -115,23 +114,13 @@ namespace pinocchio
             if_then_else(GE, val_singular[0], val_singular[2], axis_0[k], axis_2[k]),
             if_then_else(GE, val_singular[1], val_singular[2], axis_1[k], axis_2[k]));
       }
-      const Scalar acos_expansion = math::sqrt(Scalar(2) * (Scalar(1) - cos_value) + eps * eps);
-      const Scalar theta_nominal = if_then_else(
-        LE, tr, static_cast<Scalar>(Scalar(3) - prec),
-        if_then_else(
-          GE, tr, static_cast<Scalar>(Scalar(-1) + prec),
-          math::acos(cos_value),                         // then
-          static_cast<Scalar>(PI_value - acos_expansion) // else
-          ),
-        static_cast<Scalar>(acos_expansion) // else
-      );
-      assert(
-        check_expression_if_real<Scalar>(theta_nominal == theta_nominal)
-        && "theta contains some NaN"); // theta != NaN
-
       Vector3 antisymmetric_R;
       unSkew(Rnormed, antisymmetric_R);
       const Scalar norm_antisymmetric_R_squared = antisymmetric_R.squaredNorm();
+
+      // |antisymmetric_R| = sin(theta): atan2 is accurate on [0, pi], acos is not near 0
+      const Scalar theta_nominal = math::atan2(
+        math::sqrt(static_cast<Scalar>(norm_antisymmetric_R_squared + eps * eps)), cos_value);
 
       const Scalar t = if_then_else(
         GE, theta_nominal, prec,
@@ -142,13 +131,11 @@ namespace pinocchio
               / Scalar(40)) // else
       );
 
-      theta = if_then_else(
-        GE, cos_value, static_cast<Scalar>(Scalar(-1.) + prec), theta_nominal, theta_singular);
+      theta = if_then_else(GE, cos_value, Scalar(0), theta_nominal, theta_singular);
 
       for (int k = 0; k < 3; ++k)
         angle_axis_[k] = if_then_else(
-          GE, cos_value, static_cast<Scalar>(Scalar(-1.) + prec),
-          static_cast<Scalar>(t * antisymmetric_R[k]),
+          GE, cos_value, Scalar(0), static_cast<Scalar>(t * antisymmetric_R[k]),
           static_cast<Scalar>(theta_singular * angle_axis_singular[k]));
     }
   };
