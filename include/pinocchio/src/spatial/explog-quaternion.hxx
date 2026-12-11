@@ -107,20 +107,21 @@ namespace pinocchio
       SINCOS(t, &st, &ct);
 
       const Scalar inv_t2 = Scalar(1) / t2;
-      const Scalar ts_prec =
-        TaylorSeriesExpansion<Scalar>::template precision<3>(); // Taylor expansion precision
+      // alpha_wxv * w x v loses eps / t in 1 - ct: switch where it meets the dropped t^7 term
+      const Scalar ts_prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
 
       using ::pinocchio::internal::if_then_else;
       using ::pinocchio::internal::LT;
 
       const Scalar alpha_wxv = if_then_else(
         LT, t, ts_prec,
-        Scalar(0.5) - t2 / Scalar(24), // then: use Taylor expansion
-        (Scalar(1) - ct) * inv_t2      // else
+        Scalar(0.5) - t2 / Scalar(24) + t2 * t2 / Scalar(720), // then: use Taylor expansion
+        (Scalar(1) - ct) * inv_t2                              // else
       );
 
       const Scalar alpha_w2 = if_then_else(
-        LT, t, ts_prec, Scalar(1) / Scalar(6) - t2 / Scalar(120), (t - st) * inv_t2 / t);
+        LT, t, ts_prec, Scalar(1) / Scalar(6) - t2 / Scalar(120) + t2 * t2 / Scalar(5040),
+        (t - st) * inv_t2 / t);
 
       // linear part
       Eigen::Map<Vector3> trans_(qout.derived().template head<3>().data());
