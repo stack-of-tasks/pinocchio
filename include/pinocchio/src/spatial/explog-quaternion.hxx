@@ -231,7 +231,8 @@ namespace pinocchio
       const Scalar y_x_sq = norm_squared / (quat_pos.w() * quat_pos.w());
 
       theta = if_then_else(
-        LT, norm_squared, ts_prec, Scalar(2.) * (Scalar(1) - y_x_sq / Scalar(3)) * y_x,
+        LT, norm_squared, ts_prec,
+        Scalar(2.) * (Scalar(1) - y_x_sq / Scalar(3) + y_x_sq * y_x_sq / Scalar(5)) * y_x,
         Scalar(2.) * theta_2);
 
       const Scalar th2_2 = theta * theta / Scalar(4);
