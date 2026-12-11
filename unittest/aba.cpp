@@ -233,6 +233,77 @@ BOOST_AUTO_TEST_CASE(test_aba_with_fext)
     BOOST_CHECK(data_deprecated.a[k].isApprox(data.a[k]));
 }
 
+// Checks that LOCAL and WORLD ABA compute the same quantitie
+void check_aba_local_vs_world_convention(
+  const pinocchio::Model & model,
+  const pinocchio::Data & data_local,
+  const pinocchio::Data & data_world)
+{
+  using Scalar = pinocchio::Model::Scalar;
+  using SE3actOn = pinocchio::impl::internal::SE3actOn<Scalar>;
+
+  BOOST_CHECK(data_local.ddq.isApprox(data_world.ddq, 1e-12));
+
+  for (pinocchio::Model::Index i = 0; i < (pinocchio::Model::Index)model.njoints; ++i)
+  {
+    const pinocchio::SE3 & oMi = data_world.oMi[i];
+
+    BOOST_CHECK(oMi.act(data_local.a_gf[i]).isApprox(data_world.oa_gf[i], 1e-12));
+    BOOST_CHECK(oMi.act(data_local.a[i]).isApprox(data_world.oa[i], 1e-12));
+    BOOST_CHECK(oMi.act(data_local.h[i]).isApprox(data_world.oh[i], 1e-12));
+    BOOST_CHECK(oMi.act(data_local.f[i]).isApprox(data_world.of[i], 1e-12));
+
+    BOOST_CHECK(SE3actOn::run(oMi, data_local.Yaba[i]).isApprox(data_world.oYaba[i], 1e-12));
+  }
+}
+
+BOOST_AUTO_TEST_CASE(test_aba_local_vs_world_convention)
+{
+  using namespace Eigen;
+  using namespace pinocchio;
+
+  Model model;
+  buildModels::humanoidRandom(model);
+
+  model.lowerPositionLimit.head<7>().fill(-1.);
+  model.upperPositionLimit.head<7>().fill(1.);
+  VectorXd q = randomConfiguration(model);
+
+  VectorXd v = VectorXd::Random(model.nv);
+  VectorXd tau = VectorXd::Random(model.nv);
+
+  Data data_local(model), data_world(model);
+  aba(model, data_local, q, v, tau, Convention::LOCAL);
+  aba(model, data_world, q, v, tau, Convention::WORLD);
+
+  check_aba_local_vs_world_convention(model, data_local, data_world);
+}
+
+BOOST_AUTO_TEST_CASE(test_aba_local_vs_world_convention_with_fext)
+{
+  using namespace Eigen;
+  using namespace pinocchio;
+
+  Model model;
+  buildModels::humanoidRandom(model);
+
+  model.lowerPositionLimit.head<7>().fill(-1.);
+  model.upperPositionLimit.head<7>().fill(1.);
+  VectorXd q = randomConfiguration(model);
+
+  VectorXd v = VectorXd::Random(model.nv);
+  VectorXd tau = VectorXd::Random(model.nv);
+
+  // In both conventions the external forces are expressed in the local frame of the joints
+  std::vector<Force> fext(model.joints.size(), Force::Random());
+
+  Data data_local(model), data_world(model);
+  aba(model, data_local, q, v, tau, fext, Convention::LOCAL);
+  aba(model, data_world, q, v, tau, fext, Convention::WORLD);
+
+  check_aba_local_vs_world_convention(model, data_local, data_world);
+}
+
 BOOST_AUTO_TEST_CASE(test_aba_vs_rnea)
 {
   using namespace Eigen;
