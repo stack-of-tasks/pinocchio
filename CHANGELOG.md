@@ -31,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Add capsule geometry support to `ViserVisualizer` ([#2982](https://github.com/stack-of-tasks/pinocchio/pull/2982))
 
 ### Fixed
+- Robustify Taylor expansions and series closed forms in spatial algebra, and complete CasADi compatibility ([#2983](https://github.com/stack-of-tasks/pinocchio/issues/2983), [#2768](https://github.com/stack-of-tasks/pinocchio/issues/2768))
 - Fix `addFrame` to ignore frame without inertial to preserse parent body's CoM ([#2929](https://github.com/stack-of-tasks/pinocchio/pull/2929))
 - Fix scalar-generic Python bindings ([#2939](https://github.com/stack-of-tasks/pinocchio/pull/2939))
 - Fix `ellipsoid-joint-kinematics.py` example ([#2935](https://github.com/stack-of-tasks/pinocchio/pull/2935))
