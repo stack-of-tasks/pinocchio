@@ -350,6 +350,12 @@ namespace pinocchio
         Pass3::run(model.joints[i], data.joints[i], typename Pass3::ArgsType(model, data));
       }
 
+      for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
+      {
+        const JointIndex parent = model.parents[i];
+        data.of[parent] += data.of[i];
+      }
+
       return data.ddq;
     }
 
