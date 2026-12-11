@@ -80,7 +80,6 @@ namespace pinocchio
       typedef Eigen::Matrix<Scalar, 3, 1, PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix3Like)::Options> Vector3;
       static const Scalar eps = Eigen::NumTraits<Scalar>::epsilon();
 
-      const static Scalar PI_value = PI<Scalar>();
       Vector3Out & angle_axis_ = angle_axis.const_cast_derived();
 
       typedef typename PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix3Like) Matrix3;
@@ -115,23 +114,13 @@ namespace pinocchio
             if_then_else(GE, val_singular[0], val_singular[2], axis_0[k], axis_2[k]),
             if_then_else(GE, val_singular[1], val_singular[2], axis_1[k], axis_2[k]));
       }
-      const Scalar acos_expansion = math::sqrt(Scalar(2) * (Scalar(1) - cos_value) + eps * eps);
-      const Scalar theta_nominal = if_then_else(
-        LE, tr, static_cast<Scalar>(Scalar(3) - prec),
-        if_then_else(
-          GE, tr, static_cast<Scalar>(Scalar(-1) + prec),
-          math::acos(cos_value),                         // then
-          static_cast<Scalar>(PI_value - acos_expansion) // else
-          ),
-        static_cast<Scalar>(acos_expansion) // else
-      );
-      assert(
-        check_expression_if_real<Scalar>(theta_nominal == theta_nominal)
-        && "theta contains some NaN"); // theta != NaN
-
       Vector3 antisymmetric_R;
       unSkew(Rnormed, antisymmetric_R);
       const Scalar norm_antisymmetric_R_squared = antisymmetric_R.squaredNorm();
+
+      // |antisymmetric_R| = sin(theta): atan2 is accurate on [0, pi], acos is not near 0
+      const Scalar theta_nominal = math::atan2(
+        math::sqrt(static_cast<Scalar>(norm_antisymmetric_R_squared + eps * eps)), cos_value);
 
       const Scalar t = if_then_else(
         GE, theta_nominal, prec,
@@ -142,13 +131,11 @@ namespace pinocchio
               / Scalar(40)) // else
       );
 
-      theta = if_then_else(
-        GE, cos_value, static_cast<Scalar>(Scalar(-1.) + prec), theta_nominal, theta_singular);
+      theta = if_then_else(GE, cos_value, Scalar(0), theta_nominal, theta_singular);
 
       for (int k = 0; k < 3; ++k)
         angle_axis_[k] = if_then_else(
-          GE, cos_value, static_cast<Scalar>(Scalar(-1.) + prec),
-          static_cast<Scalar>(t * antisymmetric_R[k]),
+          GE, cos_value, Scalar(0), static_cast<Scalar>(t * antisymmetric_R[k]),
           static_cast<Scalar>(theta_singular * angle_axis_singular[k]));
     }
   };
@@ -167,9 +154,10 @@ namespace pinocchio
       PINOCCHIO_ASSERT_MATRIX_SPECIFIC_SIZE(Matrix3Like, Jlog, 3, 3);
 
       using namespace internal;
-      Scalar ct, st;
-      SINCOS(theta, &st, &ct);
-      const Scalar st_1mct = st / (Scalar(1) - ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar ct_2, st_2;
+      SINCOS(theta / Scalar(2), &st_2, &ct_2);
+      const Scalar st_1mct = ct_2 / st_2;
       const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<3>();
 
       const Scalar alpha = if_then_else(
@@ -208,30 +196,26 @@ namespace pinocchio
 
       using namespace internal;
 
-      Vector3 antisymmetric_R;
-      unSkew(R, antisymmetric_R);
-      const Scalar norm_antisymmetric_R_squared = antisymmetric_R.squaredNorm();
-
       Scalar theta;
       const Scalar tr = R.trace();
       const Vector3 w(log3(R, theta)); // t in [0,π]
-      const Scalar & t2 = norm_antisymmetric_R_squared;
+      const Scalar t2 = theta * theta;
 
-      Scalar st, ct;
-      SINCOS(theta, &st, &ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar st_2, ct_2;
+      SINCOS(theta / Scalar(2), &st_2, &ct_2);
       const Scalar alpha = if_then_else(
         GE, tr,
         static_cast<Scalar>(Scalar(3) - TaylorSeriesExpansion<Scalar>::template precision<2>()),
         static_cast<Scalar>(Scalar(1) - t2 / Scalar(12) - t2 * t2 / Scalar(720)), // then
-        static_cast<Scalar>(theta * st / (Scalar(2) * (Scalar(1) - ct)))          // else
+        static_cast<Scalar>(theta * ct_2 / (Scalar(2) * st_2))                    // else
       );
 
       const Scalar beta = if_then_else(
         GE, tr,
         static_cast<Scalar>(Scalar(3) - TaylorSeriesExpansion<Scalar>::template precision<2>()),
-        static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)), // then
-        static_cast<Scalar>(
-          Scalar(1) / (theta * theta) - st / (Scalar(2) * theta * (Scalar(1) - ct))) // else
+        static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)),         // then
+        static_cast<Scalar>(Scalar(1) / t2 - ct_2 / (Scalar(2) * theta * st_2)) // else
       );
 
       mout.linear().noalias() = alpha * p - Scalar(0.5) * w.cross(p) + (beta * w.dot(p)) * w;
@@ -329,19 +313,25 @@ namespace pinocchio
       const Scalar t2 = t * t;
       const Scalar tinv = Scalar(1) / t, t2inv = tinv * tinv;
 
-      Scalar st, ct;
-      SINCOS(t, &st, &ct);
-      const Scalar inv_2_2ct = Scalar(1) / (Scalar(2) * (Scalar(1) - ct));
+      // Half angle: 1 - ct = 2 st_2^2 does not cancel
+      Scalar st_2, ct_2;
+      SINCOS(t / Scalar(2), &st_2, &ct_2);
+      const Scalar st = Scalar(2) * st_2 * ct_2;
+      const Scalar inv_2_2ct = Scalar(1) / (Scalar(4) * st_2 * st_2);
 
+      // beta and beta_dot_over_theta lose eps / t: switch where it balances the Taylor remainder
+      const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<11>();
       const Scalar beta = if_then_else(
-        LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-        static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)), // then
-        static_cast<Scalar>(t2inv - st * tinv * inv_2_2ct)              // else
+        LT, t, prec,
+        static_cast<Scalar>(
+          Scalar(1) / Scalar(12) + t2 / Scalar(720) + t2 * t2 / Scalar(30240)), // then
+        static_cast<Scalar>(t2inv - st * tinv * inv_2_2ct)                      // else
       );
 
       const Scalar beta_dot_over_theta = if_then_else(
-        LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-        static_cast<Scalar>(Scalar(1) / Scalar(360)), // then
+        LT, t, prec,
+        static_cast<Scalar>(
+          Scalar(1) / Scalar(360) + t2 / Scalar(7560) + t2 * t2 / Scalar(201600)), // then
         static_cast<Scalar>(
           -Scalar(2) * t2inv * t2inv + (Scalar(1) + st * tinv) * t2inv * inv_2_2ct) // else
       );

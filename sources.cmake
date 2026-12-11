@@ -563,7 +563,6 @@ set(${PROJECT_NAME}_CPPAD_PRIVATE_HEADERS
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/algorithm/aba.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/math/quaternion.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/math/taylor-series-expansion.hxx
-    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/spatial/log.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/spatial/se3-tpl.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/autodiff/cppad/utils/static-if.hxx
 )
