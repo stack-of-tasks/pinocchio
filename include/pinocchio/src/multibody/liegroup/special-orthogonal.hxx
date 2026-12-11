@@ -292,33 +292,11 @@ namespace pinocchio
       const Scalar theta = atan2(sinTheta, cosTheta);
       assert(check_expression_if_real<Scalar>(fabs(sin(theta) - sinTheta) < 1e-8));
 
-      static const Scalar PI_value = PI<Scalar>();
-      static const Scalar PI_value_lower = PI_value - static_cast<Scalar>(1e-6);
-      using namespace internal;
-
-      //      const Scalar theta0 = atan2(q0(1), q0(0));
-      const Scalar abs_theta = fabs(theta);
-      out[0] = if_then_else(
-        LT, abs_theta, static_cast<Scalar>(1e-6),
-        static_cast<Scalar>((Scalar(1) - u) * q0[0] + u * q1[0]), // then
-        if_then_else(
-          LT, abs_theta, PI_value_lower, // else
-          static_cast<Scalar>(
-            (sin((Scalar(1) - u) * theta) / sinTheta) * q0[0]
-            + (sin(u * theta) / sinTheta) * q1[0]), // then
-          q0(0)                                     // cos(theta0) // else
-          ));
-
-      out[1] = if_then_else(
-        LT, abs_theta, static_cast<Scalar>(1e-6),
-        static_cast<Scalar>((Scalar(1) - u) * q0[1] + u * q1[1]), // then
-        if_then_else(
-          LT, abs_theta, PI_value_lower, // else
-          static_cast<Scalar>(
-            (sin((Scalar(1) - u) * theta) / sinTheta) * q0[1]
-            + (sin(u * theta) / sinTheta) * q1[1]), // then
-          q0(1)                                     // sin(theta0) // else
-          ));
+      // q0 rotated by u * theta: no singularity at 0 nor pi
+      Scalar s, c;
+      SINCOS(u * theta, &s, &c);
+      out[0] = c * q0[0] - s * q0[1];
+      out[1] = s * q0[0] + c * q0[1];
     }
 
     template<class Config_t>
