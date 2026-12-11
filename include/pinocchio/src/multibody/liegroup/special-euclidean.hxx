@@ -139,13 +139,14 @@ namespace pinocchio
       Scalar1 t = SO2_t::log(R);
       const Scalar1 tabs = math::fabs(t);
       const Scalar1 t2 = t * t;
-      Scalar1 st, ct;
-      SINCOS(tabs, &st, &ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar1 st_2, ct_2;
+      SINCOS(tabs / 2, &st_2, &ct_2);
       Scalar1 alpha;
       alpha = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), // TODO: change hard coded value
+        internal::LT, tabs, TaylorSeriesExpansion<Scalar>::template precision<3>(),
         static_cast<Scalar>(1 - t2 / 12 - t2 * t2 / 720),
-        static_cast<Scalar>(tabs * st / (2 * (1 - ct))));
+        static_cast<Scalar>(tabs * ct_2 / (2 * st_2)));
 
       vout.template head<2>().noalias() = alpha * p;
       vout(0) += t / 2 * p(1);
