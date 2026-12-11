@@ -362,23 +362,24 @@ namespace pinocchio
     SINCOS(t, &st, &ct);
     const Scalar inv_t2 = Scalar(1) / t2;
 
+    // alpha_wxv * w x v loses eps / t in 1 - ct: switch where it meets the dropped t^7 term
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
     alpha_wxv = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(2) - t2 / 24),
+      internal::LT, t, prec, static_cast<Scalar>(Scalar(1) / Scalar(2) - t2 / 24 + t2 * t2 / 720),
       static_cast<Scalar>((Scalar(1) - ct) * inv_t2));
 
     alpha_v = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - t2 / 6), static_cast<Scalar>((st) / t));
+      internal::LT, t, prec, static_cast<Scalar>(Scalar(1) - t2 / 6 + t2 * t2 / 120),
+      static_cast<Scalar>((st) / t));
 
     alpha_w = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>((Scalar(1) / Scalar(6) - t2 / 120)),
+      internal::LT, t, prec,
+      static_cast<Scalar>((Scalar(1) / Scalar(6) - t2 / 120 + t2 * t2 / 5040)),
       static_cast<Scalar>((Scalar(1) - alpha_v) * inv_t2));
 
     diagonal_term = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - t2 / 2), ct);
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) - t2 / 2 + t2 * t2 / 24 - t2 * t2 * t2 / 720), ct);
 
     // Linear
     trans.noalias() = (alpha_v * v + (alpha_w * w.dot(v)) * w + alpha_wxv * w.cross(v));
