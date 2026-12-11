@@ -499,18 +499,22 @@ namespace pinocchio
     const Scalar t = math::sqrt(t2);
 
     const Scalar tinv = Scalar(1) / t, t2inv = tinv * tinv;
-    Scalar st, ct;
-    SINCOS(t, &st, &ct);
-    const Scalar inv_2_2ct = Scalar(1) / (Scalar(2) * (Scalar(1) - ct));
+    // Half angle: 1 - ct = 2 st_2^2 does not cancel
+    Scalar st_2, ct_2;
+    SINCOS(t / Scalar(2), &st_2, &ct_2);
+    const Scalar st = Scalar(2) * st_2 * ct_2;
+    const Scalar inv_2_2ct = Scalar(1) / (Scalar(4) * st_2 * st_2);
 
+    // beta and beta_dot_over_theta lose eps / t: switch where it balances the Taylor remainder
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<11>();
     const Scalar beta = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)),
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720) + t2 * t2 / Scalar(30240)),
       static_cast<Scalar>(t2inv - st * tinv * inv_2_2ct));
 
     const Scalar beta_dot_over_theta = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(360)),
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(360) + t2 / Scalar(7560) + t2 * t2 / Scalar(201600)),
       static_cast<Scalar>(
         -Scalar(2) * t2inv * t2inv + (Scalar(1) + st * tinv) * t2inv * inv_2_2ct));
 
