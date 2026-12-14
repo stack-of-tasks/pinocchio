@@ -49,6 +49,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fix MJCF body-based weld constraints to express them in supporting-joint coordinates ([#2984](https://github.com/stack-of-tasks/pinocchio/pull/2984)).
 - Fix joint accelerations in `aba` with `Convention::LOCAL` when world placements are missing or stale ([#2996](https://github.com/stack-of-tasks/pinocchio/pull/2996))
 - Fix compilation of `ModelTpl`, `DataTpl`, `checkData` and `buildReducedModel` with a joint collection without mimic joint ([#2997](https://github.com/stack-of-tasks/pinocchio/pull/2997))
+- `aba` cleanup ([#3003](https://github.com/stack-of-tasks/pinocchio/pull/3003)):
+  - Fix the world body forces `Data::of` not being propagated to the parents at the end of `aba` with `Convention::WORLD` and external forces
+  - The root entries `Data::f[0]` and `Data::of[0]` are now left untouched by `aba`, as for `rnea`
 
 ## [4.1.0] - 2026-07-07
 
