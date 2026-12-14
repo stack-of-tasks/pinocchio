@@ -164,6 +164,7 @@ namespace pinocchio
       data.v[0].setZero();
       data.a[0].setZero();
       data.h[0].setZero();
+      data.f[0].setZero();
       data.a_gf[0] = -model.gravity;
       data.oYcrb[0].setZero();
 
