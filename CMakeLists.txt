@@ -251,7 +251,11 @@ option(
 )
 option(PINOCCHIO_BUILD_VISUALIZERS "Build the pinocchio visualizers library" ON)
 
-set(PINOCCHIO_MODEL_DIR "${PROJECT_SOURCE_DIR}/models")
+set(PINOCCHIO_MODEL_DIR
+    "${PROJECT_SOURCE_DIR}/models"
+    CACHE PATH
+    "Path to Pinocchio models directory"
+)
 if(BUILD_BENCHMARK OR BUILD_EXAMPLES OR BUILD_TESTING)
     # example-robot-data is required
     if(EXAMPLE_ROBOT_DATA_MODEL_DIR)
