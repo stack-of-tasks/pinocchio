@@ -1,7 +1,12 @@
 {
   description = "Fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives.";
 
-  inputs.gepetto.url = "github:gepetto/nix";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/refs/pull/600851/head";
+    gepetto.url = "github:gepetto/nix";
+    gepetto.inputs.gazebros2nix.inputs.flakoboros.inputs.nix-ros-overlay.inputs.nixpkgs.follows =
+      "nixpkgs";
+  };
 
   outputs =
     inputs:
@@ -18,8 +23,6 @@
           { pkgs-final, drv-prev, ... }:
           {
             disabledTests = lib.optionals (pkgs-final.stdenv.hostPlatform.isDarwin) [
-              # ref. https://github.com/stack-of-tasks/pinocchio/issues/2885
-              "pinocchio-test-cpp-serialization-multibody"
               # sigtrap on GHA runners
               "pinocchio-example-py-casadi-quadrotor-ocp"
             ];
