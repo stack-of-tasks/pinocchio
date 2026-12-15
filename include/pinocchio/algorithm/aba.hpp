@@ -45,8 +45,6 @@ namespace pinocchio
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] convention Convention to use.
   ///
-  /// \note When running in LOCAL convention data.f can be leaved in an inconsistent state.
-  ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
   template<
@@ -81,8 +79,6 @@ namespace pinocchio
   /// \param[in] fext Vector of external forces expressed in the local frame of the joints (dim
   /// model.njoints)
   /// \param[in] convention Convention to use.
-  ///
-  /// \note When running in LOCAL convention data.f can be leaved in an inconsistent state.
   ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
