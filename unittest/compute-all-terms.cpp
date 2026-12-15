@@ -112,7 +112,7 @@ BOOST_AUTO_TEST_CASE(test_non_regression_bad_reset)
   computeAllTerms(model, data_first_run, q, v);
 
   pinocchio::Data data_second_run(data_first_run);
-  computeAllTerms(model, data_first_run, q, v);
+  computeAllTerms(model, data_second_run, q, v);
 
   BOOST_CHECK(data_first_run.nle.isApprox(data_second_run.nle));
   BOOST_CHECK(
