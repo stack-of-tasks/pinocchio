@@ -233,7 +233,7 @@ BOOST_AUTO_TEST_CASE(test_aba_with_fext)
     BOOST_CHECK(data_deprecated.a[k].isApprox(data.a[k]));
 }
 
-// Checks that LOCAL and WORLD ABA compute the same quantitie
+// Checks that LOCAL and WORLD ABA compute the same quantities
 void check_aba_local_vs_world_convention(
   const pinocchio::Model & model,
   const pinocchio::Data & data_local,
@@ -302,6 +302,96 @@ BOOST_AUTO_TEST_CASE(test_aba_local_vs_world_convention_with_fext)
   aba(model, data_world, q, v, tau, fext, Convention::WORLD);
 
   check_aba_local_vs_world_convention(model, data_local, data_world);
+}
+
+// Checks that two call of ABA local compute the same quantities
+void check_aba_output_local(
+  const pinocchio::Model & model, const pinocchio::Data & data1, const pinocchio::Data & data2)
+{
+  BOOST_CHECK(data1.ddq.isApprox(data2.ddq, 1e-12));
+
+  for (pinocchio::Model::Index i = 1; i < (pinocchio::Model::Index)model.njoints; ++i)
+  {
+    BOOST_CHECK(data1.a_gf[i].isApprox(data2.a_gf[i], 1e-12));
+    BOOST_CHECK(data1.a[i].isApprox(data2.a[i], 1e-12));
+    BOOST_CHECK(data1.h[i].isApprox(data2.h[i], 1e-12));
+    BOOST_CHECK(data1.f[i].isApprox(data2.f[i], 1e-12));
+
+    BOOST_CHECK(data1.Yaba[i].isApprox(data2.Yaba[i], 1e-12));
+  }
+}
+
+// Checks that two call of ABA world compute the same quantities
+void check_aba_output_world(
+  const pinocchio::Model & model, const pinocchio::Data & data1, const pinocchio::Data & data2)
+{
+  BOOST_CHECK(data1.ddq.isApprox(data2.ddq, 1e-12));
+
+  for (pinocchio::Model::Index i = 1; i < (pinocchio::Model::Index)model.njoints; ++i)
+  {
+    BOOST_CHECK(data1.oa_gf[i].isApprox(data2.oa_gf[i], 1e-12));
+    BOOST_CHECK(data1.oa[i].isApprox(data2.oa[i], 1e-12));
+    BOOST_CHECK(data1.oh[i].isApprox(data2.oh[i], 1e-12));
+    BOOST_CHECK(data1.of[i].isApprox(data2.of[i], 1e-12));
+
+    BOOST_CHECK(data1.oYaba[i].isApprox(data2.oYaba[i], 1e-12));
+  }
+}
+
+// Non regression tests for https://github.com/stack-of-tasks/pinocchio/pull/3003
+// First we run all 4 ABA variant, then we run it again with a custom f0 force
+// and check the output are the same
+BOOST_AUTO_TEST_CASE(test_aba_dont_change_f0)
+{
+  using namespace Eigen;
+  using namespace pinocchio;
+
+  Model model;
+  buildModels::humanoidRandom(model);
+
+  model.lowerPositionLimit.head<7>().fill(-1.);
+  model.upperPositionLimit.head<7>().fill(1.);
+  VectorXd q = randomConfiguration(model);
+
+  VectorXd v = VectorXd::Random(model.nv);
+  VectorXd tau = VectorXd::Random(model.nv);
+
+  // In both conventions the external forces are expressed in the local frame of the joints
+  std::vector<Force> fext(model.joints.size(), Force::Random());
+
+  // Generate output with untouched f0
+  Data data_local1(model), data_world1(model);
+  aba(model, data_local1, q, v, tau, Convention::LOCAL);
+  aba(model, data_world1, q, v, tau, Convention::WORLD);
+
+  Data data_local_fext1(model), data_world_fext1(model);
+  aba(model, data_local_fext1, q, v, tau, fext, Convention::LOCAL);
+  aba(model, data_world_fext1, q, v, tau, fext, Convention::WORLD);
+
+  // Generate output with custom f0
+  auto f0 = Force::Random();
+  Data data_local2(model), data_world2(model);
+  data_local2.f[0] = f0;
+  data_world2.f[0] = f0;
+  aba(model, data_local2, q, v, tau, Convention::LOCAL);
+  aba(model, data_world2, q, v, tau, Convention::WORLD);
+
+  Data data_local_fext2(model), data_world_fext2(model);
+  data_local_fext2.f[0] = f0;
+  data_world_fext2.f[0] = f0;
+  aba(model, data_local_fext2, q, v, tau, fext, Convention::LOCAL);
+  aba(model, data_world_fext2, q, v, tau, fext, Convention::WORLD);
+
+  // Check f0 is unchanged
+  BOOST_CHECK_EQUAL(data_local2.f[0], f0);
+  BOOST_CHECK_EQUAL(data_world2.f[0], f0);
+  BOOST_CHECK_EQUAL(data_local_fext2.f[0], f0);
+  BOOST_CHECK_EQUAL(data_world_fext2.f[0], f0);
+
+  check_aba_output_local(model, data_local1, data_local2);
+  check_aba_output_local(model, data_local_fext1, data_local_fext2);
+  check_aba_output_world(model, data_world1, data_world2);
+  check_aba_output_world(model, data_world_fext1, data_world_fext2);
 }
 
 BOOST_AUTO_TEST_CASE(test_aba_vs_rnea)
