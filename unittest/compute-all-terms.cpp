@@ -66,7 +66,7 @@ BOOST_AUTO_TEST_CASE(test_against_algo)
   pinocchio::Model model;
   buildModels::humanoidRandom(model);
 
-  VectorXd q(VectorXd::Random(model.nq));
+  VectorXd q(pinocchio::randomConfiguration(model));
   VectorXd v(VectorXd::Random(model.nv));
 
   // -------
@@ -105,7 +105,7 @@ BOOST_AUTO_TEST_CASE(test_non_regression_bad_reset)
   pinocchio::Model model;
   buildModels::humanoidRandom(model);
 
-  VectorXd q(VectorXd::Random(model.nq));
+  VectorXd q(pinocchio::randomConfiguration(model));
   VectorXd v(VectorXd::Random(model.nv));
 
   pinocchio::Data data_first_run(model);
