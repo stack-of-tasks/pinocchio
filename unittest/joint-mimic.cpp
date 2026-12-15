@@ -124,7 +124,7 @@ BOOST_AUTO_TEST_CASE(test_constraint)
   using namespace pinocchio;
   typedef boost::variant<
     JointModelRX, JointModelRY, JointModelRZ, JointModelRevoluteUnaligned, JointModelPX,
-    JointModelPY, JointModelPZ, JointModelPrismaticUnaligned>
+    JointModelPY, JointModelPZ, JointModelPrismaticUnaligned, JointModelSpline>
     Variant;
 
   boost::mpl::for_each<Variant::types>(TestJointConstraint());
@@ -219,7 +219,7 @@ BOOST_AUTO_TEST_CASE(test_joint)
   using namespace pinocchio;
   typedef boost::variant<
     JointModelRX, JointModelRY, JointModelRZ, JointModelRevoluteUnaligned, JointModelPX,
-    JointModelPY, JointModelPZ, JointModelPrismaticUnaligned>
+    JointModelPY, JointModelPZ, JointModelPrismaticUnaligned, JointModelSpline>
     VariantLinear;
 
   typedef boost::variant<JointModelRUBX, JointModelRUBY, JointModelRUBZ> VariantUnboundedRevolute;
