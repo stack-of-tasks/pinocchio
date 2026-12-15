@@ -90,6 +90,20 @@ void test_constraint_mimic(const JointModelBase<JointModel> & jmodel)
   }
 }
 
+/// A cubic spline whose knot range [-2, 4] holds the configurations the tests draw in [-1, 1]
+/// and their image by the mimic transform q * 2.5 + 0.75.
+JointModelSpline makeSpline()
+{
+  std::vector<SE3> ctrlFrames;
+  for (int k = 0; k < 5; k++)
+    ctrlFrames.push_back(SE3::Random());
+  return JointModelSplineBuilder()
+    .withControlFrameVector(ctrlFrames)
+    .withDegree(3)
+    .withOpenUniformKnots(-2., 4.)
+    .build();
+}
+
 struct TestJointConstraint
 {
 
@@ -113,6 +127,14 @@ struct TestJointConstraint
   void operator()(const JointModelBase<JointModelPrismaticUnaligned> &) const
   {
     JointModelPrismaticUnaligned jmodel(1.5, 1., 0.);
+    jmodel.setIndexes(1, 0, 0, 0);
+
+    test_constraint_mimic(jmodel);
+  }
+
+  void operator()(const JointModelBase<JointModelSpline> &) const
+  {
+    JointModelSpline jmodel = makeSpline();
     jmodel.setIndexes(1, 0, 0, 0);
 
     test_constraint_mimic(jmodel);
@@ -211,6 +233,14 @@ struct TestJointMimic
 
     test_joint_mimic<JointModelPrismaticUnaligned, MimicConfigurationTransform, MimicIdentity>(
       jmodel);
+  }
+
+  void operator()(const JointModelBase<JointModelSpline> &) const
+  {
+    JointModelSpline jmodel = makeSpline();
+    jmodel.setIndexes(1, 0, 0, 0);
+
+    test_joint_mimic<JointModelSpline, MimicConfigurationTransform, MimicIdentity>(jmodel);
   }
 };
 
