@@ -339,7 +339,7 @@ namespace pinocchio
   ///
   /// The result is stored in `data.kineticEnergyRegressor` and it corresponds to a matrix
   /// \f$ Y_e \f$ such that \f$ K = Y_e(q,\dot{q})\pi \f$ where
-  /// \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
+  /// \f$ \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
   ///
   /// \tparam JointCollection Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
@@ -370,7 +370,7 @@ namespace pinocchio
   ///
   /// The result is stored in `data.potentialEnergyRegressor` and it corresponds to a matrix
   /// \f$ Y_p \f$ such that \f$ P = Y_p(q)\pi \f$ where
-  /// \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
+  /// \f$ \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
   ///
   /// \tparam JointCollection Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.

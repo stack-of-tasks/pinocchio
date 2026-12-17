@@ -225,7 +225,7 @@ namespace pinocchio
     ///
     /// \param[in] model The model structure of the rigid body system.
     /// \param[in] data The data structure of the rigid body system.
-    /// \param[inout] v The input matrix to multiply with data.U^{-\top} and also storing the
+    /// \param[inout] v The input matrix to multiply with \f$ U^{-\top} \f$ and also storing the
     /// result.
     ///
     /// \return A reference to the result of \f$ U^{-\top}v \f$ stored in v.

@@ -385,7 +385,7 @@ namespace pinocchio
         /// @brief Fill Geometry element with info from ptree nodes
         void fill(const ptree & el, const MjcfBody & currentBody, const MjcfGraph & currentGraph);
 
-        /// @bried Go through a geom ptree node, to gather informations
+        /// @brief Go through a geom ptree node, to gather informations
         void goThroughElement(const ptree & el, const MjcfGraph & currentGraph);
       };
 
@@ -505,7 +505,7 @@ namespace pinocchio
 
         /// @brief Default configuration obtained when parsing an MJCF file.
         /// This configuration is not a keyframe and is only obtained by parsing the succession of
-        /// <body><joint>...</body> inside <worldbody>
+        /// `<body><joint>...</body>` inside `<worldbody>`
         /// It is handy to store this default configuration as it is typically used to define
         /// equality constraints in a MJCF file.
         Eigen::VectorXd qpos0;

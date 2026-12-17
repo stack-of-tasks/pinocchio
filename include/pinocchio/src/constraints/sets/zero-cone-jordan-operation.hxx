@@ -196,7 +196,8 @@ namespace pinocchio
     }
 
     /// \brief Computes `step_inv` such that `lambda + step * x` belongs to the cone,
-    /// with `step_inv = 1/step` and step = sup(alpha \in [0, 1] | lambda + alpha * x \in K).
+    /// with `step_inv = 1/step` and
+    /// step = sup(\f$\alpha \in [0, 1]\f$ | \f$\lambda + \alpha x \in K\f$).
     ///
     /// Because the zero symmetric cone is reduced to the singleton scalar {0}, any alpha
     /// works so the sup is always 1.

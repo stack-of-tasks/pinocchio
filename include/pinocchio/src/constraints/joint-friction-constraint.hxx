@@ -362,7 +362,8 @@ namespace pinocchio
     /// timestep to convert this constraint to impulses.
     /// TODO(louis): For now, each constraint models stuff in its own unit but the constraint
     /// solvers all work in velocity/impulse.
-    /// The problem that is solved is min_x 1/2 x^T G x + g^T x, s.t. x \in K, where x are
+    /// The problem that is solved is
+    /// \f$ \min_x \frac{1}{2} x^T G x + g^T x \f$, s.t. \f$ x \in K \f$, where x are
     /// constraint impulses, Gx + g are constraint velocities, K is a product of cones.
     /// There are two kind of constraints for the solver: impulse or velocity constraints, nothing
     /// else, because it has no notion of dt nor does it know how to translate a constraint to a

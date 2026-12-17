@@ -23,7 +23,7 @@ namespace pinocchio
   {
 
     /**
-     * @ingroup pinocchio_math_linalg
+     * @ingroup pinocchio_math
      * @brief A structure to hold and query the dimensions (rows and columns) of a matrix.
      *
      * @details This utility struct is used to store and pass around the size information of a
