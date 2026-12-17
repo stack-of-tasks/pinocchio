@@ -316,6 +316,7 @@ In addition to the core dev team, the following people have also been involved i
 -   [Beichen Zhuo](https://github.com/BeichenZhuo): quaternion Log map sign flip bug fix
 -   [Marvel Harisson](https://github.com/INo-xious): bug fixes
 -   [Muhsin Mustapha](https://github.com/muhsin9999): CMake cross-compilation support
+-   [Mathieu Geisert](https://github.com/Mathieu-Geisert): Bug fixes
 
 If you have participated in the development of **Pinocchio**, please add your name and contribution to this list.
 
