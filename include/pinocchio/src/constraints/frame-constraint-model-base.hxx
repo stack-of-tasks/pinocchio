@@ -599,7 +599,7 @@ namespace pinocchio
       }
     }
 
-    /// \copydoc RootBase::mapConstraintForceToJointForces
+    /// \copydoc KinematicsConstraintModelBase::mapConstraintForceToJointForces
     template<
       int OtherOptions,
       int ForceOptions,
@@ -632,7 +632,7 @@ namespace pinocchio
         joint_forces[this->joint2_id].toVector().noalias() += A2.transpose() * constraint_forces;
     }
 
-    /// \copydoc RootBase::mapJointMotionsToConstraintMotion
+    /// \copydoc KinematicsConstraintModelBase::mapJointMotionsToConstraintMotion
     template<
       int OtherOptions,
       int MotionOptions,

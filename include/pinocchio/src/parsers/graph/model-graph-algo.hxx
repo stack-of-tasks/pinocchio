@@ -15,7 +15,7 @@ namespace pinocchio
 {
   namespace graph
   {
-    /// @brief \ref buildModelWithBuildInfo return value.
+    /// @brief `buildModelWithBuildInfo` return value.
     struct BuildModelWithBuildInfoReturn
     {
       /// Generated model.

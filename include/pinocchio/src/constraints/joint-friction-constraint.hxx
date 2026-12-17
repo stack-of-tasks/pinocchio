@@ -417,7 +417,7 @@ namespace pinocchio
 
     // Sizes -------------------------
 
-    /// \copydoc RootBase::maxResidualSizeImpl
+    /// \copydoc RootBase::residualSize
     template<ConstraintSelectionType Sel>
     int residualSizeImpl(ConstraintSelectionTag<Sel> sel) const
     {
@@ -575,7 +575,7 @@ namespace pinocchio
       const Eigen::MatrixBase<OutputMatrix> & _res,
       AssignmentOperatorTag<op> aot) const;
 
-    /// \copydoc Base::mapConstraintForcesToJointTorques
+    /// \copydoc Base::mapConstraintForceToJointTorques
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -588,7 +588,7 @@ namespace pinocchio
       const Eigen::MatrixBase<ConstraintForcesLike> & constraint_forces,
       const Eigen::MatrixBase<JointTorquesLike> & joint_torques) const;
 
-    /// \copydoc Base::mapJointMotionsToConstraintMotions
+    /// \copydoc Base::mapJointMotionsToConstraintMotion
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,

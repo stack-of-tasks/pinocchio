@@ -411,8 +411,8 @@ namespace pinocchio
       const std::string & joint_name);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &)
     /// Deprecated in favor of the constructor using min and max effort/velocity
     ///
     /// \param[in] max_effort Maximal joint torque.
@@ -431,8 +431,8 @@ namespace pinocchio
       const VectorXs & max_config);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &)
     /// Deprecated in favor of the constructor using min and max effort/velocity
     ///
     /// \param[in] max_effort Maximal joint torque.
@@ -453,8 +453,8 @@ namespace pinocchio
       const VectorXs & config_limit_margin);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
     /// Deprecated in favor of the constructor using min and max effort/velocity
     ///
     /// \param[in] min_effort Minimal joint torque.
@@ -479,8 +479,8 @@ namespace pinocchio
       const VectorXs & damping);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
     /// Deprecated in favor of the constructor using min and max effort/velocity
     ///
     /// \param[in] config_limit_margin Joint configuration limit margin.
@@ -527,8 +527,8 @@ namespace pinocchio
       const VectorXs & max_jerk);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
     ///
     /// \param[in] config_limit_margin Joint configuration limit margin.
     /// \param[in] friction Joint friction parameters.
@@ -548,8 +548,8 @@ namespace pinocchio
       const VectorXs & damping);
 
     ///
-    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,const
-    /// std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
+    /// \copydoc ModelTpl::addJoint(const JointIndex,const JointModel &,const SE3 &,
+    /// const std::string &,const VectorXs &,const VectorXs &,const VectorXs &,const VectorXs &)
     ///
     /// \param[in] friction Joint friction parameters.
     /// \param[in] damping Joint damping parameters.

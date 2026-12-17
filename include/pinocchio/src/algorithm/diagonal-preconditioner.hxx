@@ -118,7 +118,7 @@ namespace pinocchio
       unscaleInPlace(x_);
     }
 
-    /// \brief see \ref \unscale
+    /// \brief see \ref unscale
     template<typename MatrixIn>
     void unscaleInPlace(const Eigen::MatrixBase<MatrixIn> & x) const
     {

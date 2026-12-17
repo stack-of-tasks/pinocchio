@@ -1,6 +1,6 @@
 # How to implement a new joint in Pinocchio {#md_doc_e-dev_impl-new-joint}
 
-**Tags:** #Pinocchio #tutorial #joints #implementation #motionsubspace
+**Tags:** \#Pinocchio \#tutorial \#joints \#implementation \#motionsubspace
 
 This guide provides a comprehensive, step-by-step approach to implementing a new joint type in Pinocchio. It covers mathematical foundations, core implementation, parser integration, and testing requirements.
 
@@ -18,7 +18,7 @@ This guide provides a comprehensive, step-by-step approach to implementing a new
 9. [Summary Checklist](#summary-checklist)
 
 ---
-## Overview
+## Overview {#overview}
 
 Implementing a new joint in Pinocchio involves three major phases:
 
@@ -29,7 +29,7 @@ Implementing a new joint in Pinocchio involves three major phases:
 This document guides you through each phase systematically.
 
 ---
-## Pinocchio Directory Structure
+## Pinocchio Directory Structure {#pinocchio-directory-structure}
 
 Before diving into implementation, familiarize yourself with Pinocchio's organization. The codebase is structured as follows:
 
@@ -85,7 +85,7 @@ pinocchio/
 > Most joint code is **header-only** (in `include/`), but graph visitors require **source files** (in `src/`).
 
 ---
-## Prerequisites
+## Prerequisites {#prerequisites}
 
 Before implementing a new joint, ensure you understand:
 
@@ -130,7 +130,7 @@ A joint is characterized by:
 - **Bias acceleration** \f$c(q,\dot{q})\f$: Often written as \f$\dot{S}\dot{q}\f$
 
 ---
-## Step 1: Mathematical Foundation
+## Step 1: Mathematical Foundation {#step-1-mathematical-foundation}
 
 **What You'll Do:** Derive the mathematical equations that govern your joint's behavior. You will compute the spatial transform \f$M(q)\f$, motion subspace \f$S(q)\f$, and bias acceleration \f$c(q,\dot{q})\f$ using pen-and-paper or symbolic tools.
 
@@ -211,7 +211,7 @@ Or equivalently:
 > ```
 
 ---
-## Step 2: Core Joint Implementation
+## Step 2: Core Joint Implementation {#step-2-core-joint-implementation}
 
 **What You'll Do:** Create C++ header files defining your joint's `JointModel` and `JointData` structures. You will translate your mathematical derivations into efficient C++ code that Pinocchio can use.
 
@@ -535,7 +535,7 @@ bp::no_init)
 In `bindings/python/multibody/joint/joints-datas.hpp`, add similar binding for `JointDataMyJoint`.
 
 ---
-## Step 3: Motion Subspace Specialization
+## Step 3: Motion Subspace Specialization {#step-3-motion-subspace-specialization}
 
 **What You'll Do:** Optionally create a custom constraint class to exploit sparse structure in your motion subspace matrix. This step is **optional** but can significantly improve performance.
 
@@ -611,7 +611,7 @@ typedef JointMotionSubspaceMyJoint<Scalar, Options> Constraint_t;
 > Look at existing specialized constraints like `JointModelRevoluteTpl` for inspiration.
 
 ---
-## Step 4: Model Graph Integration
+## Step 4: Model Graph Integration {#step-4-model-graph-integration}
 
 **What You'll Do:** Enable your joint to work with Pinocchio's graph-based parser, which is used to load URDF files and build models from Python. You will create a graph joint struct and implement visitor functions.
 
@@ -783,7 +783,7 @@ bp::class_<JointMyJoint>("JointMyJoint", bp::init<>())
 ```
 
 ---
-## Step 5: Testing
+## Step 5: Testing {#step-5-testing}
 
 **What You'll Do:** Write comprehensive unit tests to verify your joint works correctly. Start by testing the joint itself (kinematics, dynamics), then test graph integration.
 
@@ -975,7 +975,7 @@ BOOST_CHECK(jmodel.param_b == jmodel_loaded.param_b);
 ```
 
 ---
-## Summary Checklist
+## Summary Checklist {#summary-checklist}
 
 Use this checklist to track your implementation progress:
 

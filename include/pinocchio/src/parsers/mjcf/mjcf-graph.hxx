@@ -628,7 +628,7 @@ namespace pinocchio
 
         /// @brief Use the reference configuration that was parsed to update the joint placements so
         /// that pinocchio and mujoco forward kinematics match given the same configuration vector.
-        /// See @ref referenceConfig for more information.
+        /// See `referenceConfig` for more information.
         void updateJointPlacementsFromReferenceConfig();
 
         /// @brief Fill the pinocchio model with all the infos from the graph
