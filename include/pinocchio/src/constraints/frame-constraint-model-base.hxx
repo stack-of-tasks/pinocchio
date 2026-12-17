@@ -236,7 +236,7 @@ namespace pinocchio
     // Operators ---------------------
 
   public:
-    /// \returns An expression of *this with the Scalar type casted to NewScalar.
+    /// \brief Cast *this to NewScalar and store the result in res.
     template<typename NewScalar, typename OtherDerived>
     void cast(FrameConstraintModelBase<OtherDerived> & res) const
     {

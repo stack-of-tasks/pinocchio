@@ -19,7 +19,7 @@ namespace pinocchio
     ///
     /// \brief Exp: so3 -> SO3 (quaternion)
     ///
-    /// \returns the integral of the velocity vector as a quaternion.
+    /// Computes the integral of the velocity vector as a quaternion.
     ///
     /// \param[in] v The angular velocity vector.
     /// \param[out] qout The quaternion where the result is stored.
@@ -84,7 +84,7 @@ namespace pinocchio
 
     /// \brief The se3 -> SE3 exponential map, using quaternions to represent the output rotation.
     ///
-    /// \returns the integral of the twist motion over unit time.
+    /// Computes the integral of the twist motion over unit time.
     ///
     /// \param[in] motion the spatial motion.
     /// \param[out] q the output transform in \f$\mathbb{R}^3 x S^3\f$.
@@ -157,7 +157,7 @@ namespace pinocchio
 
     /// \brief The se3 -> SE3 exponential map, using quaternions to represent the output rotation.
     ///
-    /// \returns the integral of the spatial velocity over unit time.
+    /// Computes the integral of the spatial velocity over unit time.
     ///
     /// \param[in] vec6 the vector representing the spatial velocity.
     /// \param[out] qout the output transform in R^3 x S^3.
@@ -276,7 +276,7 @@ namespace pinocchio
     /// \delta\mathbf{v} \f$
     ///        is a small perturbation of \f$ \mathbf{v} \f$ at identity.
     ///
-    /// \returns The Jacobian of the quaternion components variation.
+    /// The Jacobian of the quaternion components variation is stored in Jexp.
     ///
     template<typename Vector3Like, typename Matrix43Like>
     void Jexp3CoeffWise(

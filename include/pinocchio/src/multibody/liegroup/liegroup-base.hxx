@@ -1103,15 +1103,6 @@ namespace pinocchio
       q.derived(), Min.derived(), Mout.const_cast_derived(), op);
   }
 
-  /**
-   * @brief      Interpolation between two joint's configurations
-   *
-   * @param[in]  q0    Initial configuration to interpolate
-   * @param[in]  q1    Final configuration to interpolate
-   * @param[in]  u     u in [0;1] position along the interpolation.
-   *
-   * @return     The interpolated configuration (q0 if u = 0, q1 if u = 1)
-   */
   template<class Derived>
   template<class ConfigL_t, class ConfigR_t, class ConfigOut_t>
   void LieGroupBase<Derived>::interpolate(
@@ -1143,14 +1134,6 @@ namespace pinocchio
     return derived().isNormalized_impl(qin, prec);
   }
 
-  /**
-   * @brief      Generate a random joint configuration, normalizing quaternions when necessary.
-   *
-   * \warning    Do not take into account the joint limits. To shoot a configuration uniformingly
-   *             depending on joint limits, see randomConfiguration
-   *
-   * @return     The joint configuration
-   */
   template<class Derived>
   template<class Config_t>
   void LieGroupBase<Derived>::random(const Eigen::MatrixBase<Config_t> & qout) const

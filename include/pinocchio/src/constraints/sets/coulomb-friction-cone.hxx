@@ -207,7 +207,10 @@ namespace pinocchio
         f_normalized.template head<2>().norm() <= mu * f_normalized[2] + prec);
     }
 
-    /// \copydoc Base::project
+    /// \brief Project vector onto set.
+    ///
+    /// \param[in] x vector to project.
+    /// \param[out] res_ projection result.
     template<typename Vector3LikeIn, typename Vector3LikeOut>
     void projectImpl(
       const Eigen::MatrixBase<Vector3LikeIn> & x,

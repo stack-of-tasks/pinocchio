@@ -242,8 +242,6 @@ namespace pinocchio
    * tangent space degree
    * @param[in]  vExtended       The index in the model extended tangent space corresponding to the
    * joint first extended tangent space degree
-   *
-   * @return     The index of the joint in the kinematic chain
    */
   template<typename Scalar, int Options, template<typename S, int O> class JointCollectionTpl>
   inline void setIndexes(
@@ -263,8 +261,6 @@ namespace pinocchio
    * degree of freedom
    * @param[in]  v       The index in the full model tangent space corresponding to the first joint
    * tangent space degree
-   *
-   * @return     The index of the joint in the kinematic chain
    */
   template<typename Scalar, int Options, template<typename S, int O> class JointCollectionTpl>
   inline void setIndexes(

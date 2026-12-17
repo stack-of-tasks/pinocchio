@@ -259,7 +259,7 @@ namespace pinocchio
     }
 
     ///
-    /// \returns the spherical linear interpolation between the two quaternions
+    /// \brief Compute the spherical linear interpolation between the two quaternions
     ///
     /// \param[in] u Interpolation factor
     /// \param[in] quat Input quaternion
