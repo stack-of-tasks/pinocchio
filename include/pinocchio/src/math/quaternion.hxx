@@ -48,6 +48,7 @@ namespace pinocchio
     ///
     /// \param[in] q1 input quaternion.
     /// \param[in] q2 input quaternion.
+    /// \param[in] prec numerical precision of the comparison.
     ///
     /// \return Return true if the two input quaternions define the same rotation.
     ///

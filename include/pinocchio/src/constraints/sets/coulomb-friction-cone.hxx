@@ -343,6 +343,7 @@ namespace pinocchio
     /// \brief Check whether a vector v lies within the cone.
     ///
     /// \param[in] v vector to check (assimilated to a linear velocity).
+    /// \param[in] prec precision of inside test.
     template<typename Vector3Like>
     bool isInsideImpl(const Eigen::MatrixBase<Vector3Like> & v, const Scalar prec = Scalar(0)) const
     {

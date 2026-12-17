@@ -85,6 +85,7 @@ namespace pinocchio
    * @param[in]  jmodel  The corresponding JointModelVariant to the JointDataVariant we want to
    * update
    * @param      jdata   The JointDataVariant we want to update
+   * @param[in]  blank   Tag used in place of the configuration vector
    * @param[in]  v       The full model's (in which the joint belongs to) velocity vector
    */
   template<

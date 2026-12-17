@@ -416,6 +416,7 @@ namespace pinocchio
      *             For instance, the quaternion must be unitary.
      *
      * @param[in]     qin  The joint configuration to check.
+     * @param[in]     prec Numerical precision of the check.
      *
      * @return true if the input vector is normalized, false otherwise.
      */
@@ -608,6 +609,7 @@ namespace pinocchio
      *
      * @param[in]  q0    Configuration 0
      * @param[in]  q1    Configuration 1
+     * @param[in]  prec  Numerical precision of the comparison
      *
      * \cheatsheet \f$ q_1 \equiv  q_0 \oplus \left( q_1 \ominus q_0 \right) \f$ (\f$\equiv\f$ means
      * equivalent, not equal).

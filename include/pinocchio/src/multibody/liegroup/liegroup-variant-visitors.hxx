@@ -80,6 +80,7 @@ namespace pinocchio
    * @param[in]  lg  the LieGroupVariant.
    * @param[in]  q   the starting configuration.
    * @param[in]  v   the tangent velocity.
+   * @param[out] qout the integrated configuration.
    *
    */
   template<

@@ -373,6 +373,7 @@ namespace pinocchio
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
   /// \param[out] res Results.
+  /// \param[in] aot Assignment operator (SetTo, AddTo or RmTo).
   ///
   template<
     typename Scalar,
@@ -407,6 +408,7 @@ namespace pinocchio
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
   /// \param[out] res Results.
+  /// \param[in] aot Assignment operator (SetTo, AddTo or RmTo).
   ///
   template<
     typename Scalar,
@@ -440,6 +442,7 @@ namespace pinocchio
   /// \param[in] constraint_datas Vector of constraint datas.
   /// \param[in] constraint_forces Matrix or vector containing the constraint forces.
   /// \param[out] joint_forces Vector of  joint forces (dimension model.njoints).
+  /// \param[in] reference_frame Reference frame in which the joint forces are expressed.
   ///
   template<
     typename Scalar,
@@ -474,6 +477,7 @@ namespace pinocchio
   /// \param[in] constraint_datas Vector of constraint datas.
   /// \param[in] joint_motions Vector of  joint motions (dimension model.njoints).
   /// \param[out] constraint_motions Resulting matrix or vector containing the constraint motions.
+  /// \param[in] reference_frame Reference frame in which the joint motions are expressed.
   ///
   template<
     typename Scalar,
@@ -519,6 +523,7 @@ namespace pinocchio
   ///
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[out] block_diagonal_infos Vector of block diagonal pattern.
+  /// \param[in] dispatcher Tag selecting the type of pattern.
   template<
     typename ConstraintModel,
     typename ConstraintModelAllocator,

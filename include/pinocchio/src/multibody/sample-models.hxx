@@ -19,6 +19,7 @@ namespace pinocchio
     /** \brief Create a 6-DOF kinematic chain shoulder-elbow-wrist.
      *
      * \param model: model, typically given empty, where the kinematic chain is added.
+     * \param mimic: if True, the last joint mimics the previous one.
      */
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
     void
@@ -75,6 +76,7 @@ namespace pinocchio
      * \param usingFF: if True, implement the chain with a plain JointModelFreeFloating; if False,
      * uses a composite joint translation + roll-pitch-yaw.
      * This changes the size of the configuration space (33 vs 32).
+     * \param mimic: if True, the last joint mimics the previous one.
      */
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
     void humanoidRandom(

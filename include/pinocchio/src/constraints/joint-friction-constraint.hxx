@@ -218,7 +218,10 @@ namespace pinocchio
     /// \note Joints which have 0 lower & upper bound friction are discarded from the constraint.
     /// Active joint
     ///
-    /// \param[in] model
+    /// \param[in] model Model of the kinematic tree.
+    /// \param[in] active_joints Indexes of the joints subject to friction.
+    /// \param[in] lb Lower bound friction limits.
+    /// \param[in] ub Upper bound friction limits.
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
