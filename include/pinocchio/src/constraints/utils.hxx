@@ -534,7 +534,7 @@ namespace pinocchio
   /// given a vector of constraint models.
   ///
   /// \param[in] constraint_models Vector of constraint models.
-  /// \param[in/out] block_diagonal_matrix Invertible (PD) block diagonal matrix.
+  /// \param[in,out] block_diagonal_matrix Invertible (PD) block diagonal matrix.
   template<
     typename ConstraintModel,
     typename ConstraintModelAllocator,

@@ -130,7 +130,7 @@ namespace pinocchio
 
     /// \brief Add the identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + e.
+    /// \param[in,out] x input element transformed in x + e.
     template<typename Vector3>
     static void AddIdentityElement(const Eigen::MatrixBase<Vector3> & x)
     {
@@ -139,7 +139,8 @@ namespace pinocchio
 
     /// \brief Add scalar*identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + alpha * e.
+    /// \param[in] alpha scalar multiplying the identity element.
+    /// \param[in,out] x input element transformed in x + alpha * e.
     template<typename Vector3>
     static void AddScalarIdentityElement(const Scalar alpha, const Eigen::MatrixBase<Vector3> & x)
     {
@@ -596,7 +597,7 @@ namespace pinocchio
     /// \brief Retrieves the squared scaling matrix W^2 from its representation w.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^2 matrix form of w.
+    /// \param[out] W2 squared scaling matrix W^2.
     template<typename Vector4In, typename Matrix3Out>
     static void RetrieveSquaredScalingMatrix(
       const Eigen::MatrixBase<Vector4In> & w, const Eigen::MatrixBase<Matrix3Out> & W2)
@@ -622,7 +623,7 @@ namespace pinocchio
     /// \brief Retrieves the inverse scaling matrix W^-1 from its representation w.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] Winv inverse scaling matrix W^-1.
     template<typename Vector4In, typename Matrix3Out>
     static void RetrieveInverseScalingMatrix(
       const Eigen::MatrixBase<Vector4In> & w, const Eigen::MatrixBase<Matrix3Out> & Winv)

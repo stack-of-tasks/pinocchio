@@ -164,14 +164,11 @@ namespace pinocchio
     ///
     /// \brief Constructor from joint indexes and placements.
     ///
-    /// \param[in] type Type of the contact.
     /// \param[in] model Model associated to the constraint.
     /// \param[in] joint1_id Index of the joint 1 in the model tree.
     /// \param[in] joint2_id Index of the joint 2 in the model tree.
     /// \param[in] joint1_placement Placement of the constraint w.r.t the frame of joint1.
     /// \param[in] joint2_placement Placement of the constraint w.r.t the frame of joint2.
-    /// \param[in] reference_frame Reference frame in which the constraints quantities are
-    /// expressed.
     ///
     template<int OtherOptions, template<typename, int> class JointCollectionTpl>
     FrameConstraintModelBase(

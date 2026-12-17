@@ -472,8 +472,8 @@ namespace pinocchio
   /**
    * @brief      Visit a JointDataTpl<Scalar,...> to compare it to another JointData
    *
-   * @param[in]  jdata_generic  The generic joint data containing a variant.
-   * @param[in]  jdata  The other joint data for the comparison.
+   * @param[in]  jmodel_generic  The generic joint data containing a variant.
+   * @param[in]  jmodel  The other joint data for the comparison.
    *
    * @return     True if the two joints data are equal.
    */

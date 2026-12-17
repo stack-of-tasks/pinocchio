@@ -22,7 +22,7 @@ namespace pinocchio
     /// Computes the integral of the velocity vector as a quaternion.
     ///
     /// \param[in] v The angular velocity vector.
-    /// \param[out] qout The quaternion where the result is stored.
+    /// \param[out] quat_out The quaternion where the result is stored.
     ///
     template<typename Vector3Like, typename QuaternionLike>
     void
@@ -87,7 +87,7 @@ namespace pinocchio
     /// Computes the integral of the twist motion over unit time.
     ///
     /// \param[in] motion the spatial motion.
-    /// \param[out] q the output transform in \f$\mathbb{R}^3 x S^3\f$.
+    /// \param[out] qout the output transform in \f$\mathbb{R}^3 x S^3\f$.
     template<typename MotionDerived, typename Config_t>
     void exp6(const MotionDense<MotionDerived> & motion, Eigen::MatrixBase<Config_t> & qout)
     {

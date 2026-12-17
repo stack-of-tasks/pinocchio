@@ -181,7 +181,6 @@ namespace pinocchio
   /// precision eps
   ///
   /// \param[in] tridiagonal_mat a Tridiagonal Symmetric matrix
-  /// \param[in] eigenvalue_index index of the eigenvalue to compute
   /// \param[in] eps tolerance in the estimate of the eigenvalues
   ///
   /// \returns The lowest eigenvalue
@@ -198,7 +197,6 @@ namespace pinocchio
   /// precision eps
   ///
   /// \param[in] tridiagonal_mat a Tridiagonal Symmetric matrix
-  /// \param[in] eigenvalue_index index of the eigenvalue to compute
   /// \param[in] eps tolerance in the estimate of the eigenvalues
   ///
   /// \returns The largest eigenvalue

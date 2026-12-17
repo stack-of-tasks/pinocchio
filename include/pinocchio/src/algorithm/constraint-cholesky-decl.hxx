@@ -352,8 +352,8 @@ namespace pinocchio
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
     /// \param[in,out] constraint_datas Vector containing the contact data related to the
     /// constraint_models.
-    /// \param[in] mu Positive regularization factor allowing to enforce the definite property of
-    /// the KKT matrix.
+    /// \param[in] mus Vector of positive regularization factor allowing to enforce the definite
+    /// property of the KKT matrix.
     ///
     /// \remarks The mass matrix and the Jacobians of the dynamical system should have been computed
     /// first. This can be achieved by simply calling pinocchio::crba.

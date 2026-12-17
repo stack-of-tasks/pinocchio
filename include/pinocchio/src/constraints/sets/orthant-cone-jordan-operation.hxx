@@ -92,7 +92,7 @@ namespace pinocchio
 
     /// \brief Add the identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + e.
+    /// \param[in,out] x input element transformed in x + e.
     template<typename VectorIn>
     static void AddIdentityElement(const Eigen::MatrixBase<VectorIn> & x)
     {
@@ -101,7 +101,8 @@ namespace pinocchio
 
     /// \brief Add scalar * identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + alpha * e.
+    /// \param[in] alpha scalar multiplying the identity element.
+    /// \param[in,out] x input element transformed in x + alpha * e.
     template<typename VectorIn>
     static void AddScalarIdentityElement(const Scalar alpha, const Eigen::MatrixBase<VectorIn> & x)
     {
@@ -346,7 +347,7 @@ namespace pinocchio
     /// \note The output matrix is diagonal.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^2 matrix form of w.
+    /// \param[out] W2 squared scaling matrix W^2.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveSquaredScalingMatrix(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::DiagonalBase<MatrixOut> & W2)
@@ -373,7 +374,7 @@ namespace pinocchio
     /// \note The output matrix is diagonal.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] Winv inverse scaling matrix W^-1.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveInverseScalingMatrix(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::DiagonalBase<MatrixOut> & Winv)
@@ -386,7 +387,7 @@ namespace pinocchio
     /// \note The output is a vector.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] winvdiag diagonal of the inverse scaling matrix W^-1.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveInverseScalingMatrixDiagonal(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::MatrixBase<MatrixOut> & winvdiag)

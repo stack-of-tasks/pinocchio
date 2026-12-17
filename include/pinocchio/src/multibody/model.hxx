@@ -569,8 +569,8 @@ namespace pinocchio
     ///
     /// \brief Add a joint to the frame tree.
     ///
-    /// \param[in] jointIndex Index of the joint.
-    /// \param[in] frameIndex Index of the parent frame. If negative,
+    /// \param[in] joint_index Index of the joint.
+    /// \param[in] previous_frame_index Index of the parent frame. If negative,
     ///            the parent frame is the frame of the parent joint.
     ///
     /// \return The index of the new frame

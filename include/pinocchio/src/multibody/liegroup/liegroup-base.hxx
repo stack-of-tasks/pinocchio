@@ -347,7 +347,7 @@ namespace pinocchio
      *
      * @param[in]  q    configuration vector.
      * @param[in]  v    tangent vector
-     * @param[in,out]  Jin    the inplace matrix
+     * @param[in,out]  J    the inplace matrix
      *
      */
     template<class Config_t, class Tangent_t, class Jacobian_t>
@@ -585,7 +585,7 @@ namespace pinocchio
      * @param[in]  q0    the initial configuration vector.
      * @param[in]  q1    the terminal configuration vector.
      *
-     * @param[out] d     the corresponding distance betwenn q0 and q1.
+     * @return     the corresponding squared distance between q0 and q1.
      */
     template<class ConfigL_t, class ConfigR_t>
     Scalar squaredDistance(

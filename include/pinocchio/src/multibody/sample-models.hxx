@@ -27,7 +27,8 @@ namespace pinocchio
 #ifdef PINOCCHIO_WITH_COLLISION
     /** \brief Create the geometries on top of the kinematic model created by manipulator function.
      *
-     * \param model, const, kinematic chain typically produced by the function manipulator(model).
+     * \param[in] model kinematic chain typically produced by the function manipulator(model).
+     * \param[in,out] geom geometry model where the geometries are added.
      * \warning this method is expecting specific namings of the kinematic chain, use it with care
      * not using after manipulator(model).
      */
@@ -54,7 +55,8 @@ namespace pinocchio
 #ifdef PINOCCHIO_WITH_COLLISION
     /** \brief Create the geometries on top of the kinematic model created by humanoid function.
      *
-     * \param model, const, kinematic chain typically produced by the function humanoid(model).
+     * \param[in] model kinematic chain typically produced by the function humanoid(model).
+     * \param[in,out] geom geometry model where the geometries are added.
      * \warning this method is expecting specific namings of the kinematic chain, use it with care
      * not using after humanoid(model).
      */

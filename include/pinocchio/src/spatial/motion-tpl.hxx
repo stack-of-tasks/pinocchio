@@ -122,7 +122,7 @@ namespace pinocchio
     ///
     /// \brief Copy assignment operator.
     ///
-    /// \param[in] other MotionTpl to copy
+    /// \param[in] clone MotionTpl to copy
     ///
     MotionTpl & operator=(const MotionTpl & clone) // Copy assignment operator
     {

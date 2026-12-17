@@ -40,7 +40,7 @@ namespace pinocchio
 
     /// \brief Copy constructor from an other PoolModel.
     ///
-    /// \param[in] pool_model PoolModel to copy.
+    /// \param[in] pool PoolModel to copy.
     ///
     ModelPoolTpl(const ModelPoolTpl & pool)
     : m_models(pool.m_models)

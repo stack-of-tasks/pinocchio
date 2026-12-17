@@ -131,7 +131,11 @@ namespace pinocchio
       pinocchio::clip(x, lb, ub, res_);
     }
 
-    /// \copydoc Base::scaledProject
+    /// \brief Project vector such that scale * vector in in the set.
+    ///
+    /// \param[in] x vector to project.
+    /// \param[in] scale vector of scaling.
+    /// \param[out] res_ projection result s.t. scale * res_ is in the set.
     template<typename VectorLikeIn, typename VectorLikeIn2, typename VectorLikeOut>
     void scaledProjectImpl(
       const Eigen::MatrixBase<VectorLikeIn> & x,

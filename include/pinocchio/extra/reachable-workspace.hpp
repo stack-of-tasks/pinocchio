@@ -170,12 +170,11 @@ namespace pinocchio
     /// f(model, data) -> bool
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] geom_model: Geometry model associated with the model
-    /// \param[in] q The initial joint configuration vector (dim model.nq).
+    /// \param[in] q0 The initial joint configuration vector (dim model.nq).
     /// \param[in] time_horizon: time horizon for which the polytope will be computed (in seconds)
     /// \param[in] frame_id Index of the frame for which the workspace should be computed.
+    /// \param[in] config_filter Filter function used to select the valid configurations.
     /// \param[in] params parameters of the algorithm
-
     /// \param[out] vertex Results of algorithm
     template<
       typename Scalar,

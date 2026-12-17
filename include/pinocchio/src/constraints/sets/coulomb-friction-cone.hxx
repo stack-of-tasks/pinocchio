@@ -193,7 +193,10 @@ namespace pinocchio
       return DualCone(mu);
     }
 
-    /// \copydoc Base::isInside
+    /// \brief Returns true if input vector is in the set.
+    ///
+    /// \param[in] f vector to test insideness.
+    /// \param[in] prec precision of inside test.
     template<typename Vector3Like>
     bool isInsideImpl(const Eigen::MatrixBase<Vector3Like> & f, const Scalar prec = Scalar(0)) const
     {

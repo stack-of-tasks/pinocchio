@@ -262,7 +262,9 @@ namespace pinocchio
     /// \brief Compute the spherical linear interpolation between the two quaternions
     ///
     /// \param[in] u Interpolation factor
-    /// \param[in] quat Input quaternion
+    /// \param[in] quat0 Initial quaternion
+    /// \param[in] quat1 Final quaternion
+    /// \param[out] res Interpolated quaternion
     ///
     template<
       typename Scalar,
