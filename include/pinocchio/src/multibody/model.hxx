@@ -732,7 +732,7 @@ namespace pinocchio
     ///
     /// \brief Run checkData on data and current model.
     ///
-    /// \param[in] data to be checked wrt *this.
+    /// \param data to be checked wrt *this.
     ///
     /// \return true if the data is valid, false otherwise.
     ///

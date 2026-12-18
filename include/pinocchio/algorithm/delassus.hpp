@@ -53,7 +53,7 @@ namespace pinocchio
   /// \tparam DataAllocator Allocator class for the std::vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] contact_models Vector of contact models.
   /// \param[in,out] contact_data Vector of contact data.
@@ -87,7 +87,7 @@ namespace pinocchio
   /// \tparam DataAllocator Allocator class for the std::vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] contact_models Vector of contact models.
   /// \param[in,out] contact_data Vector of contact data.

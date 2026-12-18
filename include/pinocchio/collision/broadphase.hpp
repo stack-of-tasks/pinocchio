@@ -59,7 +59,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model robot model (const)
-  /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
+  /// \param data corresponding data (nonconst) where the forward kinematics results are stored
   /// \param[in,out] broadphase_manager broadphase manager for collision detection.
   /// \param[in,out] callback callback pointer used for collision detection.///
   /// \param[in] q robot configuration.
@@ -90,7 +90,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model robot model (const)
-  /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
+  /// \param data corresponding data (nonconst) where the forward kinematics results are stored
   /// \param[in,out] broadphase_manager broadphase manager for collision detection.
   /// \param[in] q robot configuration.
   /// \param[in] stopAtFirstCollision if true, stop the loop over the collision pairs when the first

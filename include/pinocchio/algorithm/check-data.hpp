@@ -19,7 +19,7 @@ namespace pinocchio
   /// Check the validity of data wrt to model, in particular if model has been modified.
   ///
   /// \param[in] model reference model
-  /// \param[in] data corresponding data
+  /// \param data corresponding data
   ///
   /// \returns True if data is valid wrt model.
   template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>

@@ -45,7 +45,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   ///
   /// \return The full model Jacobian (matrix 6 x model.nv).
@@ -73,7 +73,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \return The full model Jacobian (matrix 6 x model.nv).
   ///
@@ -114,7 +114,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id The id of the joint.
   /// \param[in] reference_frame Reference frame in which the result is expressed.
   /// \param[out] J A reference on the Jacobian matrix where the results will be stored in (dim 6 x
@@ -140,7 +140,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id The index of the joint.
   /// \param[in] reference_frame Reference frame in which the result is expressed.
   ///
@@ -167,7 +167,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] joint_id The id of the joint refering to model.joints[jointId].
   /// \param[out] J A reference on the Jacobian matrix where the results will be stored in (dim 6 x
@@ -205,7 +205,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///
@@ -234,7 +234,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in]  model The model structure of the rigid body system.
-  /// \param[in]  data The data structure of the rigid body system.
+  /// \param      data The data structure of the rigid body system.
   /// \param[in]  joint_id The id of the joint.
   /// \param[in]  reference_frame Reference frame in which the result is expressed.
   /// \param[out] dJ A reference on the Jacobian matrix where the results will be stored in (dim 6 x

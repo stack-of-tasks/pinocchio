@@ -41,7 +41,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     ///
     /// \return A reference to the upper triangular matrix \f$U\f$.
     ///
@@ -64,7 +64,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] y The input matrix to inverse which also contains the result \f$x\f$ of the
     /// inversion.
     ///
@@ -85,7 +85,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[in] min The input matrix to multiply with data.M.
     ///
     /// \return A the result of \f$ Mv \f$.
@@ -107,7 +107,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[in] min The input matrix to multiply with data.M.
     /// \param[out] mout The output matrix where the result of \f$ Mv \f$ is stored.
     ///
@@ -132,7 +132,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] m The input matrix where the result of \f$ Mv \f$ is stored.
     ///
     /// \return A reference of the result of \f$ Mv \f$.
@@ -154,7 +154,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] v The input matrix to multiply with data.U and also storing the result.
     ///
     /// \return A reference to the result of \f$ Uv \f$ stored in v.
@@ -176,7 +176,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] v The input matrix to multiply with data.U.tranpose() and also storing the
     /// result.
     ///
@@ -199,7 +199,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] v The input matrix to multiply with data.U^{-1} and also storing the result.
     ///
     /// \return A reference to the result of \f$ U^{-1}v \f$ stored in v.
@@ -224,7 +224,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[inout] v The input matrix to multiply with \f$ U^{-\top} \f$ and also storing the
     /// result.
     ///
@@ -250,7 +250,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     /// \param[out] Minv The output matrix where the result is stored.
     ///
     /// \return A reference to the result.
@@ -273,7 +273,7 @@ namespace pinocchio
     /// \tparam JointCollection Collection of Joint types.
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] data The data structure of the rigid body system.
+    /// \param data The data structure of the rigid body system.
     ///
     /// \return A reference to the result data.Minv.
     ///

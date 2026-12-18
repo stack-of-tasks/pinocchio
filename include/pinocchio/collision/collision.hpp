@@ -92,7 +92,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model robot model (const)
-  /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
+  /// \param data corresponding data (nonconst) where the forward kinematics results are stored
   /// \param[in] geom_model geometry model (const)
   /// \param[out] geom_data corresponding geometry data (nonconst) where distances are computed
   /// \param[in] q robot configuration.

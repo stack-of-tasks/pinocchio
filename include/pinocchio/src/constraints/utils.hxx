@@ -240,7 +240,7 @@ namespace pinocchio
    * @tparam ConstraintDataAllocator Allocator type for the @p constraint_datas vector.
    *
    * @param[in] model The Pinocchio model structure.
-   * @param[in] data The Pinocchio data structure associated with the model.
+   * @param data The Pinocchio data structure associated with the model.
    * @param[in] constraint_models A vector of constraint model objects describing the constraints to
    * be evaluated.
    * @param[in,out] constraint_datas A vector of constraint data objects where each corresponding
@@ -283,7 +283,7 @@ namespace pinocchio
   /// This function also assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_model Constraint model.
   /// \param[in] constraint_data Constraint data.
   /// \param[out] J A reference on the Jacobian matrix where the results will be stored in (dim 6 x
@@ -311,7 +311,7 @@ namespace pinocchio
   /// This function also assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[out] J A reference on the Jacobian matrix where the results will be stored in (dim nc x
@@ -341,7 +341,7 @@ namespace pinocchio
   /// This function also assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \return A Jacobian matrix where the results will be stored in (dim nc x model.nv).
@@ -368,7 +368,7 @@ namespace pinocchio
   /// This function also assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
@@ -403,7 +403,7 @@ namespace pinocchio
   /// This function also assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
@@ -437,7 +437,7 @@ namespace pinocchio
   /// \remarks This function assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint datas.
   /// \param[in] constraint_forces Matrix or vector containing the constraint forces.
@@ -472,7 +472,7 @@ namespace pinocchio
   /// \remarks This function assumes that the constrained datas are up-to-date.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint datas.
   /// \param[in] joint_motions Vector of  joint motions (dimension model.njoints).
