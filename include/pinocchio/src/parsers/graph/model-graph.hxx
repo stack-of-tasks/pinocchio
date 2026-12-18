@@ -61,7 +61,7 @@ namespace pinocchio
       bool forward = true;
     };
 
-    /// @brief Contains information about how `buildModel` walked the \ref ModelGraph to
+    /// @brief Contains information about how \ref buildModel walked the \ref ModelGraph to
     /// construct a \ref Model.
     /// All members are considered internal.
     struct ModelGraphBuildInfo

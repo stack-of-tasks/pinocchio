@@ -235,7 +235,7 @@ namespace pinocchio
    * @brief      Visit a JointModelTpl through JointSetIndexesVisitor to set
    *             the indexes of the joint in the kinematic chain
    *
-   * @param[in]  jmodel  The JointModelVariant
+   * @param[in,out] jmodel  The JointModelVariant
    * @param[in]  id      The index of joint in the kinematic chain
    * @param[in]  q       The index in the full model configuration space corresponding to the first
    * degree of freedom
@@ -256,7 +256,7 @@ namespace pinocchio
    * @brief      Visit a JointModelTpl through JointSetIndexesVisitor to set
    *             the indexes of the joint in the kinematic chain
    *
-   * @param[in]  jmodel  The JointModelVariant
+   * @param[in,out] jmodel  The JointModelVariant
    * @param[in]  id      The index of joint in the kinematic chain
    * @param[in]  q       The index in the full model configuration space corresponding to the first
    * degree of freedom
