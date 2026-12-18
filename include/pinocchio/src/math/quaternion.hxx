@@ -251,7 +251,7 @@ namespace pinocchio
     ///
     /// \brief Normalize the input quaternion.
     ///
-    /// \param[in] quat Input quaternion
+    /// \param[in,out] quat Input quaternion
     ///
     template<typename Quaternion>
     inline void normalize(const Eigen::QuaternionBase<Quaternion> & quat)

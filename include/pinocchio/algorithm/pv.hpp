@@ -75,8 +75,8 @@ namespace pinocchio
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_datas Vector of contact data.
-  /// \param[in] settings Proximal settings (mu, accuracy and maximal number of iterations).
+  /// \param[in,out] contact_datas Vector of contact data.
+  /// \param[in,out] settings Proximal settings (mu, accuracy and maximal number of iterations).
   ///
   /// \note This also overwrites data.f, possibly leaving it in an inconsistent state.
   ///
@@ -122,8 +122,8 @@ namespace pinocchio
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_datas Vector of contact data.
-  /// \param[in] settings Proximal settings (mu, accuracy and maximal number of iterations).
+  /// \param[in,out] contact_datas Vector of contact data.
+  /// \param[in,out] settings Proximal settings (mu, accuracy and maximal number of iterations).
   ///
   /// \note A hint: a typical value of mu in proximal settings is 1e-6, and should always be
   /// positive. This also overwrites data.f, possibly leaving it in an inconsistent state.

@@ -55,7 +55,7 @@ namespace pinocchio
   ///
   /// \param[in] lhs_mat Input tringular matrix
   /// \param[in] rhs_mat Right hand side operand in the multplication
-  /// \param[in] res Resulting matrix
+  /// \param[out] res Resulting matrix
   ///
   template<Eigen::UpLoType info, typename LhsMatrix, typename RhsMatrix, typename ResMat>
   inline void triangularMatrixMatrixProduct(

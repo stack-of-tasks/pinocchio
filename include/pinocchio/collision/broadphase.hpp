@@ -24,7 +24,7 @@ namespace pinocchio
   /// been called first.
   ///
   /// \param[in] broadphase_manager broadphase instance for collision detection.
-  /// \param[in] callback callback pointer used for collision detection.
+  /// \param[in,out] callback callback pointer used for collision detection.
   ///
   /// \warning if stopAtFirstcollision = true, then the collisions vector will
   /// not be entirely fulfilled (of course).
@@ -60,8 +60,8 @@ namespace pinocchio
   ///
   /// \param[in] model robot model (const)
   /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
-  /// \param[in] broadphase_manager broadphase manager for collision detection.
-  /// \param[in] callback callback pointer used for collision detection.///
+  /// \param[in,out] broadphase_manager broadphase manager for collision detection.
+  /// \param[in,out] callback callback pointer used for collision detection.///
   /// \param[in] q robot configuration.
   ///
   /// \warning if stopAtFirstcollision = true, then the collisions vector will
@@ -91,7 +91,7 @@ namespace pinocchio
   ///
   /// \param[in] model robot model (const)
   /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
-  /// \param[in] broadphase_manager broadphase manager for collision detection.
+  /// \param[in,out] broadphase_manager broadphase manager for collision detection.
   /// \param[in] q robot configuration.
   /// \param[in] stopAtFirstCollision if true, stop the loop over the collision pairs when the first
   /// collision is detected.

@@ -26,7 +26,7 @@ namespace pinocchio
     /// \param[in] rootJointName Name of the rootJoint.
     /// \param[in] verbose Print parsing info.
     /// \param[in] mimic Parsing joints as mimic or not.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -46,7 +46,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -63,7 +63,7 @@ namespace pinocchio
     /// \param[in] filename The URDF complete file path.
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -81,7 +81,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -103,7 +103,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] rootJointName Name of the rootJoint.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -123,7 +123,7 @@ namespace pinocchio
     /// \param[in] urdfTree the tree build from the URDF
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -144,7 +144,7 @@ namespace pinocchio
     /// \param[in] rootJointName Name of the rootJoint.
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -166,7 +166,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] verbose Print parsing info.
     /// \param[in] mimic Parsing joints as mimic or not.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -185,7 +185,7 @@ namespace pinocchio
     /// \param[in] xml_stream stream containing the URDF model.
     /// \param[in] mimic Parsing joints as mimic or not.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     /// \note urdfTree can be build from ::urdf::parseURDF
@@ -213,7 +213,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference where to put the parsed information.
+     * @param[in,out]  geom_model    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -245,7 +245,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference where to put the parsed information.
+     * @param[in,out]  geom_model    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -283,7 +283,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference where to put the parsed information.
+     * @param[in,out]  geom_model    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -315,7 +315,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference where to put the parsed information.
+     * @param[in,out]  geom_model    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *

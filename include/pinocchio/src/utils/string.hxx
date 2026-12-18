@@ -17,7 +17,7 @@ namespace pinocchio
   ///
   /// \brief Replace string from with to in input_str.
   ///
-  /// \param[in] input_str string on which replace operates.
+  /// \param[in,out] input_str string on which replace operates.
   /// \param[in] from The string to replace.
   /// \param[in] to The string to replace the old value with.
   ///

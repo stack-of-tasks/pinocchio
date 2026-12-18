@@ -57,7 +57,7 @@ namespace pinocchio
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] v_before The joint velocity (size model.nv).
   /// \param[in] contact_models Vector of contact information related to the problem.
-  /// \param[in] contact_datas Vector of contact datas related to the contact models.
+  /// \param[in,out] contact_datas Vector of contact datas related to the contact models.
   /// \param[in] r_coeff coefficient of restitution: must be in [0.,1.].
   /// \param[in] settings Proximal solver settings.
   ///

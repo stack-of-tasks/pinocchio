@@ -56,7 +56,7 @@ namespace pinocchio
   /// \param[in] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_data Vector of contact data.
+  /// \param[in,out] contact_data Vector of contact data.
   /// \param[out] delassus The resulting Delassus matrix.
   /// \param[in] mu Optional damping factor used when computing the inverse of the Delassus matrix.
   ///
@@ -90,7 +90,7 @@ namespace pinocchio
   /// \param[in] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_data Vector of contact data.
+  /// \param[in,out] contact_data Vector of contact data.
   /// \param[out] damped_delassus_inverse The resulting damped Delassus matrix.
   /// \param[in] mu Damping factor well-posdnessed of the problem.
   /// \param[in] scaled If set to true, the solution is scaled my a factor \f$ \mu \f$ to avoid

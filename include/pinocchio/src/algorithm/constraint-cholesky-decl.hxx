@@ -320,7 +320,7 @@ namespace pinocchio
     /// of the kinematic tree
     /// \param[in] constraint_models Vector containing the contact models (which
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
-    /// \param[in,out] constraint_datas Vector containing the contact data related to the
+    /// \param[in] constraint_datas Vector containing the contact data related to the
     /// constraint_models.
     /// \param[in] mu Positive regularization factor allowing to enforce the definite property of
     /// the KKT matrix.
@@ -354,7 +354,7 @@ namespace pinocchio
     /// of the kinematic tree
     /// \param[in] constraint_models Vector containing the contact models (which
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
-    /// \param[in,out] constraint_datas Vector containing the contact data related to the
+    /// \param[in] constraint_datas Vector containing the contact data related to the
     /// constraint_models.
     /// \param[in] mus Vector of positive regularization factor allowing to enforce the definite
     /// property of the KKT matrix.
@@ -472,7 +472,7 @@ namespace pinocchio
     ///        This functions takes as input the vector b, and returns the solution \f$ x = A^-1 b
     ///        \f$.
     ///
-    /// \param[inout] mat The right-and-side term.
+    /// \param[in] mat The right-and-side term.
     ///
     /// \sa ConstraintCholeskyDecompositionTpl::solveInPlace
     template<typename MatrixLike>

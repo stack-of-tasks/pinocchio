@@ -65,7 +65,7 @@ namespace pinocchio
   ///        [v]_{\times} x = v \times x \f$)
   ///
   /// \param[in]  v a vector of dimension 3.
-  /// \param[out] M the 3x3 matrix to which the skew matrix is added.
+  /// \param[in,out] M the 3x3 matrix to which the skew matrix is added.
   ///
   template<typename Vector3Like, typename Matrix3Like>
   inline void

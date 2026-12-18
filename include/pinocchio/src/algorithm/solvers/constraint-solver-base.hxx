@@ -359,7 +359,7 @@ namespace pinocchio
     /// \brief Solve the constrained problem composed of problem data (G,g,constraint_models,
     /// constraint_datas).
     ///
-    /// \param[in] delassus Symmetric PSD matrix representing the Delassus of the constraint
+    /// \param[in,out] delassus Symmetric PSD matrix representing the Delassus of the constraint
     /// problem.
     /// \param[in] g Free constraint acceleration or velocity associted with the constraint problem.
     /// \param[in] constraint_models Vector of constraint models.

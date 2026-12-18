@@ -97,7 +97,7 @@ namespace pinocchio
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      * @tparam     arg  ARG0 (resp. ARG1) to get the Jacobian with respect to q (resp. v).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
      */
     template<ArgumentPosition arg, class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate(
@@ -124,7 +124,7 @@ namespace pinocchio
      * @param[in] arg  ARG0 (resp. ARG1) to get the Jacobian with respect to q (resp. v).
      * @param[in]  op   assignment operator (SETTO, ADDTO and RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate(
@@ -145,7 +145,7 @@ namespace pinocchio
      * @param[in]  v    tangent vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the configuration vector q.
+     * @param[in,out] J   the Jacobian of the Integrate operation w.r.t. the configuration vector q.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate_dq(
@@ -183,7 +183,7 @@ namespace pinocchio
      * @param[in]  v    tangent vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the tangent vector v.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the tangent vector v.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate_dv(
@@ -556,7 +556,7 @@ namespace pinocchio
      *
      * @param[in]  q    configuration vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
-     * @param[out] TM the tangentmapping matrix
+     * @param[in,out] TM the tangentmapping matrix
      */
     template<class Config_t, class TangentMap_t>
     void tangentMap(

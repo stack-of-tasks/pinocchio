@@ -70,8 +70,8 @@ namespace pinocchio
   /// \param[in] constraint_models The list of contact models.
   /// \param[in] constraint_datas The list of constraint_datas.
   /// \param[in] constraint_correction vector representing the constraint correction.
-  /// \param[in] _lambda_sol initial guess for the contact forces
-  /// \param[in] settings The settings for the proximal algorithm
+  /// \param[in,out] _lambda_sol initial guess for the contact forces
+  /// \param[in,out] settings The settings for the proximal algorithm
   /// \param[in] solve_ncp whether to solve the NCP (true) or CCP (false).
   ///
   /// \return The desired joint torques stored in data.tau.

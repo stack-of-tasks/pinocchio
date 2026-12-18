@@ -243,7 +243,7 @@ namespace pinocchio
    * @param[in] data The Pinocchio data structure associated with the model.
    * @param[in] constraint_models A vector of constraint model objects describing the constraints to
    * be evaluated.
-   * @param[out] constraint_datas A vector of constraint data objects where each corresponding
+   * @param[in,out] constraint_datas A vector of constraint data objects where each corresponding
    * constraint model’s results are stored.
    *
    * @note The size of @p constraint_models and @p constraint_datas must match.
@@ -372,7 +372,7 @@ namespace pinocchio
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
-  /// \param[out] res Results.
+  /// \param[in,out] res Results.
   /// \param[in] aot Assignment operator (SetTo, AddTo or RmTo).
   ///
   template<
@@ -407,7 +407,7 @@ namespace pinocchio
   /// \param[in] constraint_models Vector of constraint models.
   /// \param[in] constraint_datas Vector of constraint data.
   /// \param[in] rhs Right-hand side term.
-  /// \param[out] res Results.
+  /// \param[in,out] res Results.
   /// \param[in] aot Assignment operator (SetTo, AddTo or RmTo).
   ///
   template<
@@ -539,7 +539,7 @@ namespace pinocchio
   /// given a vector of constraint models.
   ///
   /// \param[in] constraint_models Vector of constraint models.
-  /// \param[in,out] block_diagonal_matrix Invertible (PD) block diagonal matrix.
+  /// \param[out] block_diagonal_matrix Invertible (PD) block diagonal matrix.
   template<
     typename ConstraintModel,
     typename ConstraintModelAllocator,

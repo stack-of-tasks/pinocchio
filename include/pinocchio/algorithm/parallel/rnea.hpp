@@ -29,7 +29,7 @@ namespace pinocchio
   /// \tparam TangentVectorPool2 Matrix type of the joint acceleration vector.
   /// \tparam TangentVectorPool3 Matrix type of the joint torque vector.
   ///
-  /// \param[in] pool Pool containing model and data for parallel computations.
+  /// \param[in,out] pool Pool containing model and data for parallel computations.
   /// \param[in] num_threads Number of threads used for parallel computations.
   /// \param[in] q The joint configuration vector (dim model.nq x batch_size).
   /// \param[in] v The joint velocity vector (dim model.nv x batch_size).

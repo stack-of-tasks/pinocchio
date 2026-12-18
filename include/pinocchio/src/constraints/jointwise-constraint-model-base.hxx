@@ -95,7 +95,7 @@ namespace pinocchio
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] constraint_forces Input constraint forces (Lagrange multipliers) associated with
     /// the constraint.
-    /// \param[out] joint_torques Output joint torques associated with the model.
+    /// \param[in,out] joint_torques Output joint torques associated with the model.
     ///
     /// \note The results will be added to the joint_torques ouput argument.
     template<

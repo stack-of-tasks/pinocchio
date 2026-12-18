@@ -80,7 +80,7 @@ namespace pinocchio
   /// It is possible to ommit both data (an additional function signature is available which makes
   /// them optional), then inner/outer objects are not updated.
   ///
-  /// \param[out] geom_model1   geometry model where the data is added
+  /// \param[in,out] geom_model1   geometry model where the data is added
   /// \param[in]  geom_model2   geometry model from which new geometries are taken
   ///
   /// \note Of course, the geom_data corresponding to geom_model1 will not be valid anymore,
