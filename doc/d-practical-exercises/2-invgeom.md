@@ -308,7 +308,7 @@ The kinematic structure of a paralel robot indeed induces loops in the
 joint connection graph. In Pinocchio, we can only represents (one of)
 the underlying kinematic tree. The loop constraints have to be handled
 separately. An example that loads 4 manipulator arms is
-[available here](ur5x4_8py_source.html). Each leg i (for i=0,1,2,3)
+[available here](ur5x4.py). Each leg i (for i=0,1,2,3)
 of the robot is loaded in the list `robots[i]`. The loop constraints are
 that the relative placement of every leg end-effector must stay the same
 that in the initial configuration given as example in the above file.

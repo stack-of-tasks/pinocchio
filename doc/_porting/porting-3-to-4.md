@@ -47,6 +47,7 @@ Constraints API changes:
   - Remove `joint1_span_indexes`
   - Remove `joint2_span_indexes`
 
+The Cholesky classes have been renamed:
 - Deprecate `ContactCholeskyDecompositionTpl`, replaced by  `ConstraintCholeskyDecompositionTpl`
 - Deprecate `DelassusCholeskyExpressionTpl`, replaced by  `DelassusOperatorCholeskyExpressionTpl`
 
@@ -91,5 +92,6 @@ Constraints API changes:
   - Add `contact_datas` in `initConstraintDynamics` method
   - Change `BaumgarteCorrectorParameters` constructor scalar are used instead of vectors
 
+The Cholesky classes have been renamed:
 - Deprecate `ContactCholeskyDecomposition`, replaced by  `ConstraintCholeskyDecomposition`
 - Deprecate `DelassusCholeskyExpressionTpl`, replaced by  `DelassusOperatorCholeskyExpressionTpl`

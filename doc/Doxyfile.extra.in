@@ -318,7 +318,20 @@ FILE_PATTERNS          = *.cc *.cpp *.h *.hpp *.hxx *.hh *.dox *.md *.py
 EXCLUDE                = @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src
 
 # Put them back for inclusion as whole files
-HTML_EXTRA_FILES       += @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src \
+HTML_EXTRA_FILES       += @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/continuous.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/display.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/dpendulum.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/factor.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/foot_steps.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/graph.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/mobilerobot.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/ocp.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/pendulum.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/prm_display.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/qnet.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/qtable.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/robot_hand.py \
+                          @PROJECT_SOURCE_DIR@/doc/d-practical-exercises/src/ur5x4.py \
                           @PROJECT_SOURCE_DIR@/doc/doxygen-awesome-darkmode-toggle.js
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or

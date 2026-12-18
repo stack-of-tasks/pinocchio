@@ -20,7 +20,7 @@ We need a pendulum model and a neural network.
 Inverted pendulum model
 
 Two models are provided. The first one is continuous and is implemented
-with Pinocchio and is available in [pendulum.py](pendulum_8py_source.html)
+with Pinocchio and is available in [pendulum.py](pendulum.py)
 with class `Pendulum`. The
 code is generic for a N-pendulum. We will use the 1-dof model. The state
 is `[q, v]` the angle and angular velocity of the pendulum. The control
@@ -47,7 +47,7 @@ env.render()  # Display model at state env.x
 ```
 
 A second version of the same model is provided with a discrete dynamics,
-in [dpendulum.py](dpendulum_8py_source.html). The state is again `[q, v]`, however discretized in NQ
+in [dpendulum.py](dpendulum.py). The state is again `[q, v]`, however discretized in NQ
 position and NV velocity. The state is then a integer equal to iq*NV+iv,
 ranging from 0 to NQ*NV=NX. Controls are also discretized from 0 to NU.
 
@@ -88,7 +88,7 @@ Then the integral cost is optimized starting from a 0 control
 trajectory, until the pendulum finally reaches a standing state. Observe
 that the number of swings is possibly sub-optimal.
 
-The code to optimize the trajectory is available in [ocp.py](ocp_8py_source.html).
+The code to optimize the trajectory is available in [ocp.py](ocp.py).
 
 ## 7.2) Q-table resolution for discrete pendulum
 
@@ -109,7 +109,7 @@ Hamiltonian. Once the Q-table is computed, the optimal policy is simply
 chosen by maximizing the vector of Q-values corresponding to the row of
 state X.
 
-This algorithm is available in the file [qtable.py](qtable_8py_source.html).
+This algorithm is available in the file [qtable.py](qtable.py).
 
 ## 7.3) Q-table using a linear net
 
@@ -134,7 +134,7 @@ Hamiltion-Jacobi-Belman equation, we know that Q(x,u) = l(x,u) + max\_u2
 Q(f(x,u),u2). We optimize the Q value so that this residual is minimized
 along the samples collected from successive roll-outs inside the maze.
 
-The implementation of this algorithm is available in [qnet.py](qnet_8py_source.html).
+The implementation of this algorithm is available in [qnet.py](qnet.py).
 Observe that the convergence is not as fast as with the Q-Table algorithm.
 
 ## 7.4) Actor-critic network
@@ -162,7 +162,7 @@ the batch. Second, we regularize the optimization of both Q-value
 (critic) and policy (actor) networks by storing a copy of both network,
 and only slightly modifying these copy at each steps.
 
-The corresponding algorithm is implemented in the file [continuous.py](continuous_8py_source.html)
+The corresponding algorithm is implemented in the file [continuous.py](continuous.py)
 The training phase requires 100 roll-outs and some
 minutes (maybe more on a virual machine).
 
