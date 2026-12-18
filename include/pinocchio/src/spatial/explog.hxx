@@ -123,16 +123,19 @@ namespace pinocchio
     Scalar cn, sn;
     SINCOS(n, &sn, &cn);
 
+    // b * r loses eps / n in 1 - cn: switch where it meets the dropped n^7 term
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
     const Scalar a = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - n2 / Scalar(6)), static_cast<Scalar>(sn * n_inv));
+      internal::LT, n, prec,
+      static_cast<Scalar>(Scalar(1) - n2 / Scalar(6) + n2 * n2 / Scalar(120)),
+      static_cast<Scalar>(sn * n_inv));
     const Scalar b = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(-Scalar(1) / Scalar(2) - n2 / Scalar(24)),
+      internal::LT, n, prec,
+      static_cast<Scalar>(-Scalar(1) / Scalar(2) + n2 / Scalar(24) - n2 * n2 / Scalar(720)),
       static_cast<Scalar>(-(1 - cn) * n2_inv));
     const Scalar c = internal::if_then_else(
-      internal::LT, n, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(6) - n2 / Scalar(120)),
+      internal::LT, n, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(6) - n2 / Scalar(120) + n2 * n2 / Scalar(5040)),
       static_cast<Scalar>(n2_inv * (1 - a)));
 
     switch (op)
@@ -275,30 +278,48 @@ namespace pinocchio
     // dt/dl = .5 * 2 * log^T * (log^T * log)^-.5
     //       = log^T / theta
     // dt_dl = log / theta
-    Scalar ctheta, stheta;
-    SINCOS(theta, &stheta, &ctheta);
+    // Half angle: 1 - ct = 2 st_2^2 does not cancel
+    Scalar ct_2, st_2;
+    SINCOS(theta / Scalar(2), &st_2, &ct_2);
+    const Scalar stheta = Scalar(2) * st_2 * ct_2, t2 = theta * theta;
+    const Scalar denom = Scalar(1) / (Scalar(4) * st_2 * st_2);
 
-    Scalar denom = Scalar(.5) / (Scalar(1.) - ctheta), a = theta * stheta * denom,
-           da_dt = (stheta - theta) * denom, // da / dtheta
-      b = (Scalar(1.) - a) / (theta * theta),
-           // db_dt = - (2 * (1 - a) / theta + da_dt ) / theta**2; // db / dtheta
-      db_dt = -(Scalar(2.) / theta - (theta + stheta) * denom) / (theta * theta); // db / dtheta
+    // da_dt / theta and db_dt / theta lose eps / theta: switch where it balances the Taylor
+    // remainder. Dividing by theta also avoids dt_dv_v = 0 / 0 at theta = 0.
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<11>();
+    const Scalar a = internal::if_then_else(
+      internal::LT, theta, prec,
+      static_cast<Scalar>(
+        Scalar(1) - t2 / Scalar(12) - t2 * t2 / Scalar(720) - t2 * t2 * t2 / Scalar(30240)),
+      static_cast<Scalar>(theta * stheta * denom));
+    const Scalar da_dt_t = internal::if_then_else( // da / dtheta / theta
+      internal::LT, theta, prec,
+      static_cast<Scalar>(-Scalar(1) / Scalar(6) - t2 / Scalar(180) - t2 * t2 / Scalar(5040)),
+      static_cast<Scalar>((stheta - theta) * denom / theta));
+    const Scalar b = internal::if_then_else(
+      internal::LT, theta, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720) + t2 * t2 / Scalar(30240)),
+      static_cast<Scalar>((Scalar(1) - a) / t2));
+    const Scalar db_dt_t = internal::if_then_else( // db / dtheta / theta
+      internal::LT, theta, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(360) + t2 / Scalar(7560) + t2 * t2 / Scalar(201600)),
+      static_cast<Scalar>(-(Scalar(2) / theta - (theta + stheta) * denom) / (t2 * theta)));
 
     // Compute dl_dv_v = Jlog * v
     // Jlog = a I3 + .5 [ log ] + b * log * log^T
     // if v == log, then Jlog * v == v
     Vector3 dl_dv_v(a * v + Scalar(.5) * log.cross(v) + b * log * log.transpose() * v);
 
-    Scalar dt_dv_v = log.dot(dl_dv_v) / theta;
+    Scalar t_dt_dv_v = log.dot(dl_dv_v); // theta * dt_dv_v
 
     // Derivative of b * log * log^T
-    vt_Hlog_.noalias() = db_dt * dt_dv_v * log * log.transpose();
+    vt_Hlog_.noalias() = db_dt_t * t_dt_dv_v * log * log.transpose();
     vt_Hlog_.noalias() += b * dl_dv_v * log.transpose();
     vt_Hlog_.noalias() += b * log * dl_dv_v.transpose();
     // Derivative of .5 * [ log ]
     addSkew(Scalar(.5) * dl_dv_v, vt_Hlog_);
     // Derivative of a * I3
-    vt_Hlog_.diagonal().array() += da_dt * dt_dv_v;
+    vt_Hlog_.diagonal().array() += da_dt_t * t_dt_dv_v;
   }
 
   /** \brief Second order derivative of log3
@@ -359,23 +380,24 @@ namespace pinocchio
     SINCOS(t, &st, &ct);
     const Scalar inv_t2 = Scalar(1) / t2;
 
+    // alpha_wxv * w x v loses eps / t in 1 - ct: switch where it meets the dropped t^7 term
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
     alpha_wxv = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(2) - t2 / 24),
+      internal::LT, t, prec, static_cast<Scalar>(Scalar(1) / Scalar(2) - t2 / 24 + t2 * t2 / 720),
       static_cast<Scalar>((Scalar(1) - ct) * inv_t2));
 
     alpha_v = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - t2 / 6), static_cast<Scalar>((st) / t));
+      internal::LT, t, prec, static_cast<Scalar>(Scalar(1) - t2 / 6 + t2 * t2 / 120),
+      static_cast<Scalar>((st) / t));
 
     alpha_w = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>((Scalar(1) / Scalar(6) - t2 / 120)),
+      internal::LT, t, prec,
+      static_cast<Scalar>((Scalar(1) / Scalar(6) - t2 / 120 + t2 * t2 / 5040)),
       static_cast<Scalar>((Scalar(1) - alpha_v) * inv_t2));
 
     diagonal_term = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) - t2 / 2), ct);
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) - t2 / 2 + t2 * t2 / 24 - t2 * t2 * t2 / 720), ct);
 
     // Linear
     trans.noalias() = (alpha_v * v + (alpha_w * w.dot(v)) * w + alpha_wxv * w.cross(v));
@@ -495,18 +517,22 @@ namespace pinocchio
     const Scalar t = math::sqrt(t2);
 
     const Scalar tinv = Scalar(1) / t, t2inv = tinv * tinv;
-    Scalar st, ct;
-    SINCOS(t, &st, &ct);
-    const Scalar inv_2_2ct = Scalar(1) / (Scalar(2) * (Scalar(1) - ct));
+    // Half angle: 1 - ct = 2 st_2^2 does not cancel
+    Scalar st_2, ct_2;
+    SINCOS(t / Scalar(2), &st_2, &ct_2);
+    const Scalar st = Scalar(2) * st_2 * ct_2;
+    const Scalar inv_2_2ct = Scalar(1) / (Scalar(4) * st_2 * st_2);
 
+    // beta and beta_dot_over_theta lose eps / t: switch where it balances the Taylor remainder
+    const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<11>();
     const Scalar beta = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720)),
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(12) + t2 / Scalar(720) + t2 * t2 / Scalar(30240)),
       static_cast<Scalar>(t2inv - st * tinv * inv_2_2ct));
 
     const Scalar beta_dot_over_theta = internal::if_then_else(
-      internal::LT, t, TaylorSeriesExpansion<Scalar>::template precision<3>(),
-      static_cast<Scalar>(Scalar(1) / Scalar(360)),
+      internal::LT, t, prec,
+      static_cast<Scalar>(Scalar(1) / Scalar(360) + t2 / Scalar(7560) + t2 * t2 / Scalar(201600)),
       static_cast<Scalar>(
         -Scalar(2) * t2inv * t2inv + (Scalar(1) + st * tinv) * t2inv * inv_2_2ct));
 
