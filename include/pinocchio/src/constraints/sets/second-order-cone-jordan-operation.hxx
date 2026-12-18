@@ -20,9 +20,10 @@ namespace pinocchio
   /// etc.) for the second order cone (SOC).
   /// This struct holds no data: it groups various usefull SOC Jordan operations.
   ///
-  /// Suppose we have x \in R3 with x = [x_t, x_n], where x_t \in R2 and x_n \in R (tangential and
-  /// normal components). The SOC is defined as: x \in SOC <==> ||x_t||_2 <= x_n, where ||.||_2 is
-  /// the euclidian norm on R2. Note that x \in SOC automatically implies x_n >= 0.
+  /// Suppose we have \f$x \in R^3\f$ with x = [x_t, x_n], where \f$x_t \in R^2\f$ and
+  /// \f$x_n \in R\f$ (tangential and normal components). The SOC is defined as:
+  /// \f$x \in SOC\f$ <==> ||x_t||_2 <= x_n, where ||.||_2 is the euclidian norm on R2.
+  /// Note that \f$x \in SOC\f$ automatically implies x_n >= 0.
   ///
   /// \note In this specific case, Rn = R3, but we could abstract this struct to handle SOC of any
   /// dimension.
@@ -129,7 +130,7 @@ namespace pinocchio
 
     /// \brief Add the identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + e.
+    /// \param[in,out] x input element transformed in x + e.
     template<typename Vector3>
     static void AddIdentityElement(const Eigen::MatrixBase<Vector3> & x)
     {
@@ -138,7 +139,8 @@ namespace pinocchio
 
     /// \brief Add scalar*identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + alpha * e.
+    /// \param[in] alpha scalar multiplying the identity element.
+    /// \param[in,out] x input element transformed in x + alpha * e.
     template<typename Vector3>
     static void AddScalarIdentityElement(const Scalar alpha, const Eigen::MatrixBase<Vector3> & x)
     {
@@ -397,18 +399,20 @@ namespace pinocchio
     }
 
     /// \brief Computes `step_inv` such that `lambda + step * x` belongs to the cone,
-    /// with `step_inv = 1/step` and step = sup(alpha \in [0, 1] | lambda + alpha * x \in K).
+    /// with `step_inv = 1/step` and
+    /// step = sup(\f$\alpha \in [0, 1]\f$ | \f$\lambda + \alpha x \in K\f$).
     /// This function writes in v = P(lambda^-1/2)x.
     ///
     /// We use the following property:
-    /// lambda + alpha * x \in K <-> e + alpha * P(lambda^-1/2)x \in K.
+    /// \f$\lambda + \alpha x \in K\f$ <-> \f$e + \alpha P(\lambda^{-1/2})x \in K\f$.
     /// We then write v = P(lambda^-1/2)x.
     ///
-    /// Case 1: if v \in K then for any alpha >= 0, e + alpha * v \in K.
+    /// Case 1: if \f$v \in K\f$ then for any alpha >= 0, \f$e + \alpha v \in K\f$.
     /// Thus step = 1.
     ///
-    /// Case 2: v not \in K (thus vn < ||vt||_2) then:
-    /// e + alpha * v \in K <-> alpha <= 1 / (||vt||_2 - vn). Thus step = 1 / (||vt||_2 - vn).
+    /// Case 2: \f$v \notin K\f$ (thus vn < ||vt||_2) then:
+    /// \f$e + \alpha v \in K\f$ <-> alpha <= 1 / (||vt||_2 - vn).
+    /// Thus step = 1 / (||vt||_2 - vn).
     template<typename Vector3In1, typename Vector3In2, typename Vector3Out>
     static Scalar LineSearchToConeBorder(
       const Eigen::MatrixBase<Vector3In1> & lambda,
@@ -593,7 +597,7 @@ namespace pinocchio
     /// \brief Retrieves the squared scaling matrix W^2 from its representation w.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^2 matrix form of w.
+    /// \param[out] W2 squared scaling matrix W^2.
     template<typename Vector4In, typename Matrix3Out>
     static void RetrieveSquaredScalingMatrix(
       const Eigen::MatrixBase<Vector4In> & w, const Eigen::MatrixBase<Matrix3Out> & W2)
@@ -619,7 +623,7 @@ namespace pinocchio
     /// \brief Retrieves the inverse scaling matrix W^-1 from its representation w.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] Winv inverse scaling matrix W^-1.
     template<typename Vector4In, typename Matrix3Out>
     static void RetrieveInverseScalingMatrix(
       const Eigen::MatrixBase<Vector4In> & w, const Eigen::MatrixBase<Matrix3Out> & Winv)

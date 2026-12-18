@@ -47,7 +47,7 @@ namespace pinocchio
   /// \brief Compute the total mass of the model, put it in data.mass[0] and return it.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \warning This method does not fill the whole data.mass vector. Only data.mass[0] is updated.
   /// If you need the whole data.mass vector to be computed, use computeSubtreeMasses
@@ -64,7 +64,7 @@ namespace pinocchio
   /// mass[0] corresponds to the total mass of the model.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \note If you are only interested in knowing the total mass of the model, computeTotalMass will
   /// probably be slightly faster.
@@ -84,7 +84,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] computeSubtreeComs If true, the algorithm computes also the center of mass of the
   /// subtrees.
@@ -115,7 +115,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] computeSubtreeComs If true, the algorithm computes also the center of mass of the
@@ -150,7 +150,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] a The joint acceleration vector (dim model.nv).
@@ -185,7 +185,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] kinematic_level if = POSITION, computes the CoM position, if = VELOCITY, also
   /// computes the CoM velocity and if = ACCELERATION, it also computes the CoM acceleration.
   /// \param[in] computeSubtreeComs If true, the algorithm computes also the center of mass of the
@@ -208,7 +208,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] computeSubtreeComs If true, the algorithm computes also the center of mass of the
   /// subtrees, expressed in the local coordinate frame of each joint.
   ///
@@ -233,7 +233,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] computeSubtreeComs If true, the algorithm also computes the centers of mass of the
   /// subtrees, expressed in the world coordinate frame.
@@ -265,7 +265,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] computeSubtreeComs If true, the algorithm also computes the center of mass of the
   /// subtrees, expressed in the world coordinate frame.
   ///
@@ -289,7 +289,7 @@ namespace pinocchio
   /// \tparam Matrix3xLike Type of the output Jacobian matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] rootSubtreeId Index of the parent joint supporting the subtree.
   /// \param[out] res The Jacobian matrix where the results will be stored in (dim 3 x model.nv).
@@ -317,7 +317,7 @@ namespace pinocchio
   /// \tparam Matrix3xLike Type of the output Jacobian matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] rootSubtreeId Index of the parent joint supporting the subtree.
   /// \param[out] res The Jacobian matrix where the results will be stored in (dim 3 x model.nv).
   /// You must first fill J with zero elements, e.g. J.setZero().
@@ -343,7 +343,7 @@ namespace pinocchio
   /// \tparam Matrix3xLike Type of the output Jacobian matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] rootSubtreeId Index of the parent joint supporting the subtree.
   /// \param[out] res The Jacobian matrix where the results will be stored in (dim 3 x model.nv).
   /// You must first fill J with zero elements, e.g. J.setZero().
@@ -372,7 +372,7 @@ namespace pinocchio
   /// \tparam Matrix3xLike Type of the output Jacobian matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \return The center of mass position of the rigid body system expressed in the world frame
   /// (vector 3).
@@ -391,7 +391,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \return The jacobian of the CoM expressed in the world frame (matrix 3 x model.nv).
   ///

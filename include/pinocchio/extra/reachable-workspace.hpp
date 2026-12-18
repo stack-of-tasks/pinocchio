@@ -170,12 +170,11 @@ namespace pinocchio
     /// f(model, data) -> bool
     ///
     /// \param[in] model The model structure of the rigid body system.
-    /// \param[in] geom_model: Geometry model associated with the model
-    /// \param[in] q The initial joint configuration vector (dim model.nq).
+    /// \param[in] q0 The initial joint configuration vector (dim model.nq).
     /// \param[in] time_horizon: time horizon for which the polytope will be computed (in seconds)
     /// \param[in] frame_id Index of the frame for which the workspace should be computed.
+    /// \param[in] config_filter Filter function used to select the valid configurations.
     /// \param[in] params parameters of the algorithm
-
     /// \param[out] vertex Results of algorithm
     template<
       typename Scalar,
@@ -193,7 +192,7 @@ namespace pinocchio
       const ReachableSetParams & params = ReachableSetParams());
 
     /// \brief Computes the convex hull using qhull associated with the vertex stored in res
-    /// \param[out] res Contain both the points and the faces of the convex hull
+    /// \param[in,out] res Contain both the points and the faces of the convex hull
     PINOCCHIO_EXTRA_DLLAPI void buildConvexHull(ReachableSetResults & res);
 
     /// \brief Computes the joint configuration associated with the permutation results stored in
@@ -211,15 +210,17 @@ namespace pinocchio
     /// https://docs.python.org/3/library/itertools.html#itertools.combinations. Indices table will
     /// hold the results \param[in] n Max range of element \param[in] k length of subsequences
 
-    /// \param[out] indices results of the combination
+    /// \param[in,out] indices results of the combination
     inline void generateCombination(const int n, const int k, Eigen::VectorXi & indices);
 
     /// \brief Cartesian product of input element with itself. Number of repetition is specified
     /// with repeat argument. Inspired by
-    /// https://docs.python.org/3/library/itertools.html#itertools.product \param[in] element Vector
-    /// for which the cartesian product is needed. \param[in] repeat Number of repetition \param[in]
-    /// indices Vector of indexes of which element will be repeated (will be changed during function
-    /// call)
+    /// https://docs.python.org/3/library/itertools.html#itertools.product
+    ///
+    /// \param[in] element Vector for which the cartesian product is needed.
+    /// \param[in] repeat Number of repetition
+    /// \param[in,out] indices Vector of indexes of which element will be repeated (will be changed
+    /// during function call)
 
     /// \param[out] combination Cartesian Product associated with the indices
     inline void productCombination(

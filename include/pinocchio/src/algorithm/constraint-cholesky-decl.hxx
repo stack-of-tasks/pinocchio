@@ -117,7 +117,8 @@ namespace pinocchio
     /// \brief Constructor from a model.
     ///
     /// \param[in] model Model of the kinematic tree.
-    /// \param[in] data Data associated with the kinematic tree
+    /// \param data Data associated with the kinematic tree
+    /// \param[in] min_damping_value Minimum damping value
     ///
     template<typename S1, int O1, template<typename, int> class JointCollectionTpl>
     explicit ConstraintCholeskyDecompositionTpl(
@@ -129,10 +130,11 @@ namespace pinocchio
     /// \brief Constructor from a model and a collection of ConstraintModel objects.
     ///
     /// \param[in] model Model of the kinematic tree
-    /// \param[in] data Data associated with the kinematic tree
+    /// \param data Data associated with the kinematic tree
     /// \param[in] constraint_models Vector of ConstraintModels
     /// \param[in] constraint_datas Vector of constraint datas
     /// information
+    /// \param[in] min_damping_value Minimum damping value
     ///
     template<
       typename S1,
@@ -192,6 +194,7 @@ namespace pinocchio
     ///  \brief Internal memory allocation.
     ///
     /// \param[in] model Model of the kinematic tree
+    /// \param data Data associated with the kinematic tree
     /// \param[in] constraint_models Vector of ConstraintModel
     /// \param[in] constraint_datas Vector of ConstraintData
     ///
@@ -213,6 +216,7 @@ namespace pinocchio
     ///  \brief Rebuild internal memory from a given model and constraints.
     ///
     /// \param[in] model Model of the kinematic tree
+    /// \param data Data associated with the kinematic tree
     /// \param[in] constraint_models Vector of constraint models
     /// \param[in] constraint_datas Vector of constraint datas
     ///
@@ -277,7 +281,7 @@ namespace pinocchio
     ///        in the vector of onstraintModel named constraint_models.
     ///
     /// \param[in] model Model of the dynamical system
-    /// \param[in] data Data related to model containing the computed mass matrix and the Jacobian
+    /// \param data Data related to model containing the computed mass matrix and the Jacobian
     /// of the kinematic tree
     /// \param[in] constraint_models Vector containing the contact models (which
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
@@ -312,11 +316,11 @@ namespace pinocchio
     ///        in the vector of ConstraintModel named constraint_models.
     ///
     /// \param[in] model Model of the dynamical system
-    /// \param[in] data Data related to model containing the computed mass matrix and the Jacobian
+    /// \param data Data related to model containing the computed mass matrix and the Jacobian
     /// of the kinematic tree
     /// \param[in] constraint_models Vector containing the contact models (which
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
-    /// \param[in,out] constraint_datas Vector containing the contact data related to the
+    /// \param[in] constraint_datas Vector containing the contact data related to the
     /// constraint_models.
     /// \param[in] mu Positive regularization factor allowing to enforce the definite property of
     /// the KKT matrix.
@@ -346,14 +350,14 @@ namespace pinocchio
     ///        in the vector of onstraintModel named constraint_models.
     ///
     /// \param[in] model Model of the dynamical system
-    /// \param[in] data Data related to model containing the computed mass matrix and the Jacobian
+    /// \param data Data related to model containing the computed mass matrix and the Jacobian
     /// of the kinematic tree
     /// \param[in] constraint_models Vector containing the contact models (which
     /// frame is in contact and the type of contact: ponctual, 6D rigid, etc.)
-    /// \param[in,out] constraint_datas Vector containing the contact data related to the
+    /// \param[in] constraint_datas Vector containing the contact data related to the
     /// constraint_models.
-    /// \param[in] mu Positive regularization factor allowing to enforce the definite property of
-    /// the KKT matrix.
+    /// \param[in] mus Vector of positive regularization factor allowing to enforce the definite
+    /// property of the KKT matrix.
     ///
     /// \remarks The mass matrix and the Jacobians of the dynamical system should have been computed
     /// first. This can be achieved by simply calling pinocchio::crba.
@@ -468,7 +472,7 @@ namespace pinocchio
     ///        This functions takes as input the vector b, and returns the solution \f$ x = A^-1 b
     ///        \f$.
     ///
-    /// \param[inout] mat The right-and-side term.
+    /// \param[in] mat The right-and-side term.
     ///
     /// \sa ConstraintCholeskyDecompositionTpl::solveInPlace
     template<typename MatrixLike>
@@ -478,6 +482,7 @@ namespace pinocchio
     ///  \brief Retrieves the Cholesky decomposition of the Mass Matrix contained in *this.
     ///
     /// \param[in] model Model of the dynamical system.
+    /// \param data Data related to model.
     ///
     template<typename S1, int O1, template<typename, int> class JointCollectionTpl>
     ConstraintCholeskyDecompositionTpl getMassMatrixChoeslkyDecomposition(

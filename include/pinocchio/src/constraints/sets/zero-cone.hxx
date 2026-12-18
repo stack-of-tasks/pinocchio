@@ -79,7 +79,10 @@ namespace pinocchio
       return pinocchio::isZero(x, prec);
     }
 
-    /// \copydoc Base::project
+    /// \brief Project vector onto set.
+    ///
+    /// \param[in] x vector to project.
+    /// \param[out] res_ projection result.
     template<typename VectorLikeIn, typename VectorLikeOut>
     void projectImpl(
       const Eigen::MatrixBase<VectorLikeIn> & x,

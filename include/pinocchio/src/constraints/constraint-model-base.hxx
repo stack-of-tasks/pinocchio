@@ -530,12 +530,12 @@ namespace pinocchio
     /// joint forces, joint torque vector).
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] constraint_forces Input constraint forces (Lagrange multipliers) associated with
     /// the constraint.
-    /// \param[out] joint_forces Output joint forces associated with each joint of the model.
-    /// \param[out] joint_torques Output joint torques associated with the model.
+    /// \param[in,out] joint_forces Output joint forces associated with each joint of the model.
+    /// \param[in,out] joint_torques Output joint torques associated with the model.
     /// \param[in] reference_frame Input reference frame in which the forces are expressed.
     ///
     /// \note The results will be added to the joint_forces and joint_torques ouput argument.
@@ -567,7 +567,7 @@ namespace pinocchio
     /// joint motions, joint motion vector) to the constraint motions.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] joint_motions Input joint motions associated with the model.
     /// \param[in] joint_generalized_velocity Input joint motions associated with the model.

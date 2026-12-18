@@ -92,7 +92,7 @@ namespace pinocchio
 
     /// \brief Add the identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + e.
+    /// \param[in,out] x input element transformed in x + e.
     template<typename VectorIn>
     static void AddIdentityElement(const Eigen::MatrixBase<VectorIn> & x)
     {
@@ -101,7 +101,8 @@ namespace pinocchio
 
     /// \brief Add scalar * identity element to the input.
     ///
-    /// \param[in/out] x input element transformed in x + alpha * e.
+    /// \param[in] alpha scalar multiplying the identity element.
+    /// \param[in,out] x input element transformed in x + alpha * e.
     template<typename VectorIn>
     static void AddScalarIdentityElement(const Scalar alpha, const Eigen::MatrixBase<VectorIn> & x)
     {
@@ -203,18 +204,19 @@ namespace pinocchio
     }
 
     /// \brief Computes `step_inv` such that `lambda + step * x` belongs to the cone,
-    /// with `step_inv = 1/step` and step = sup(alpha \in [0, 1] | lambda + alpha * x \in K).
+    /// with `step_inv = 1/step` and
+    /// step = sup(\f$\alpha \in [0, 1]\f$ | \f$\lambda + \alpha x \in K\f$).
     /// This function writes in v = P(lambda^-1/2)x.
     ///
     /// We use the following property:
-    /// lambda + alpha * x \in K <-> e + alpha * P(lambda^-1/2)x \in K.
+    /// \f$\lambda + \alpha x \in K\f$ <-> \f$e + \alpha P(\lambda^{-1/2})x \in K\f$.
     /// We then write v = P(lambda^-1/2)x.
     ///
-    /// Case 1: if v \in K then for any alpha >= 0, e + alpha * v \in K.
+    /// Case 1: if \f$v \in K\f$ then for any alpha >= 0, \f$e + \alpha v \in K\f$.
     /// Thus step = 1.
     ///
-    /// Case 2: v not \in K (thus there exists vi  < 0)
-    /// then e + alpha * v \in K <-> for all i s.t. vi < 0, alpha <= - 1 / vi.
+    /// Case 2: \f$v \notin K\f$ (thus there exists vi  < 0)
+    /// then \f$e + \alpha v \in K\f$ <-> for all i s.t. vi < 0, alpha <= - 1 / vi.
     /// Thus step = min_{i s.t. vi < 0} (-1 / vi).
     template<typename VectorIn1, typename VectorIn2, typename VectorOut>
     static Scalar LineSearchToConeBorder(
@@ -345,7 +347,7 @@ namespace pinocchio
     /// \note The output matrix is diagonal.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^2 matrix form of w.
+    /// \param[out] W2 squared scaling matrix W^2.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveSquaredScalingMatrix(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::DiagonalBase<MatrixOut> & W2)
@@ -372,7 +374,7 @@ namespace pinocchio
     /// \note The output matrix is diagonal.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] Winv inverse scaling matrix W^-1.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveInverseScalingMatrix(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::DiagonalBase<MatrixOut> & Winv)
@@ -385,7 +387,7 @@ namespace pinocchio
     /// \note The output is a vector.
     ///
     /// \param[in] w representation of the scaling point.
-    /// \param[out] W^-1 matrix form of w.
+    /// \param[out] winvdiag diagonal of the inverse scaling matrix W^-1.
     template<typename VectorScalingIn, typename MatrixOut>
     static void RetrieveInverseScalingMatrixDiagonal(
       const Eigen::MatrixBase<VectorScalingIn> & w, const Eigen::MatrixBase<MatrixOut> & winvdiag)

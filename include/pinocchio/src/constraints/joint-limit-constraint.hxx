@@ -508,7 +508,7 @@ namespace pinocchio
 
     // Sizes -------------------------
 
-    /// \copydoc RootBase::residualSizeImpl
+    /// \copydoc RootBase::residualSize
     template<ConstraintSelectionType Sel>
     int residualSizeImpl(ConstraintSelectionTag<Sel> sel) const
     {
@@ -716,7 +716,7 @@ namespace pinocchio
       const Eigen::MatrixBase<OutputMatrix> & _res,
       AssignmentOperatorTag<op> aot) const;
 
-    /// \copydoc Base::mapConstraintForcesToJointTorques
+    /// \copydoc Base::mapConstraintForceToJointTorques
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -729,7 +729,7 @@ namespace pinocchio
       const Eigen::MatrixBase<ConstraintForcesLike> & constraint_forces,
       const Eigen::MatrixBase<JointTorquesLike> & joint_torques) const;
 
-    /// \copydoc Base::mapJointMotionsToConstraintMotions
+    /// \copydoc Base::mapJointMotionsToConstraintMotion
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -739,7 +739,7 @@ namespace pinocchio
       const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
       const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
       const ConstraintData & cdata,
-      const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+      const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
       const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions) const;
 
     /// \copydoc RootBase::appendCouplingConstraintInertias
@@ -1712,11 +1712,11 @@ namespace pinocchio
     const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
     const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
     const ConstraintData & cdata,
-    const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+    const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
     const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions_) const
   {
     PINOCCHIO_CHECK_ARGUMENT_SIZE(constraint_motions_.rows(), residualSize());
-    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_motions.rows(), model.nv);
+    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_generalized_velocity.rows(), model.nv);
     PINOCCHIO_UNUSED_VARIABLE(data);
 
     auto & constraint_motions = constraint_motions_.const_cast_derived();
@@ -1736,7 +1736,7 @@ namespace pinocchio
       const auto constraint_jacobian = rowise_tangent_map[idx_q_reduce];
 
       constraint_motions.row(Eigen::Index(constraint_id)).noalias() +=
-        constraint_jacobian * joint_motions.middleRows(idx_v, constraint_size);
+        constraint_jacobian * joint_generalized_velocity.middleRows(idx_v, constraint_size);
     }
     // Upper bounds
     for (; constraint_id < static_cast<std::size_t>(residualSize()); constraint_id++)
@@ -1749,7 +1749,7 @@ namespace pinocchio
       const auto constraint_jacobian = -rowise_tangent_map[idx_q_reduce];
 
       constraint_motions.row(Eigen::Index(constraint_id)).noalias() +=
-        constraint_jacobian * joint_motions.middleRows(idx_v, constraint_size);
+        constraint_jacobian * joint_generalized_velocity.middleRows(idx_v, constraint_size);
     }
   }
 

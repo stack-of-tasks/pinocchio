@@ -44,7 +44,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v The joint velocity (vector dim model.nv).
   ///
@@ -76,7 +76,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v The joint velocity (vector dim model.nv).
   /// \param[in] a The joint acceleration (vector dim model.nv).
@@ -112,7 +112,7 @@ namespace pinocchio
   /// velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] jointId Index of the joint in model.
   /// \param[in] rf Reference frame in which the Jacobian is expressed.
   /// \param[out] v_partial_dq Partial derivative of the joint velociy w.r.t. \f$ q \f$.
@@ -152,7 +152,7 @@ namespace pinocchio
   /// acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] jointId Index of the joint in model.
   /// \param[in] rf Reference frame in which the Jacobian is expressed.
   /// \param[out] v_partial_dq Partial derivative of the joint spatial velocity w.r.t. \f$ q \f$.
@@ -201,7 +201,7 @@ namespace pinocchio
   /// with respect to the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] jointId Index of the joint in model.
   /// \param[in] rf Reference frame in which the Jacobian is expressed.
   /// \param[out] v_partial_dq Partial derivative of the joint spatial velocity w.r.t. \f$ q \f$.
@@ -245,7 +245,7 @@ namespace pinocchio
   /// respect to the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] placement Relative placement of the point w.r.t. the joint frame.
   /// \param[in] rf Reference frame in which the Jacobian is expressed (either LOCAL or
@@ -290,7 +290,7 @@ namespace pinocchio
   /// with respect to the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] placement Relative placement of the point w.r.t. the joint frame.
   /// \param[in] rf Reference frame in which the Jacobian is expressed (either LOCAL or
@@ -342,7 +342,7 @@ namespace pinocchio
   /// with respect to the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] placement Relative placement of the point w.r.t. the joint frame.
   /// \param[in] rf Reference frame in which the Jacobian is expressed (either LOCAL or
@@ -388,7 +388,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \remarks This function is also related to \see getJointKinematicHessian.
   ///
@@ -408,7 +408,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   ///
   /// \remarks This function is also related to \see getJointKinematicHessian.
@@ -442,7 +442,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
   /// expressed
@@ -476,7 +476,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] frame_placement   frame placement with respect to the parent joint
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
@@ -512,7 +512,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] frame_id Index of the frame in model.
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
   /// expressed
@@ -554,7 +554,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
   /// expressed.
@@ -596,7 +596,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint in model.
   /// \param[in] frame_placement   frame placement with respect to the parent joint
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
@@ -639,7 +639,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] frame_id Index of the frame in model.
   /// \param[in] rf Reference frame with respect to which the derivative of the Jacobian is
   /// expressed

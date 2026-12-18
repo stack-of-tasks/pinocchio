@@ -50,7 +50,7 @@ namespace pinocchio
   ///       and the joint jacobian matrix (data.J).
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] convention Convention to use.
   ///

@@ -43,7 +43,7 @@ namespace pinocchio
    * with respect to the joint velocity vector.
    *
    * @param[in]  model                   The kinematic model
-   * @param[in]  data                     Data associated to model
+   * @param      data                     Data associated to model
    * @param[in]  joint_id            Index of the supporting joint
    * @param[in]  placement          Placement of the Frame w.r.t. the joint frame.
    * @param[in]  rf                         Reference frame in which the velocity is expressed.
@@ -78,7 +78,7 @@ namespace pinocchio
    * with respect to the joint velocity vector.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the velocity is expressed.
    * @param[out] v_partial_dq Partial derivative of the frame spatial velocity w.r.t. \f$ q \f$.
@@ -131,7 +131,7 @@ namespace pinocchio
    * acceleration with respect to the joint acceleration vector.
    *
    * @param[in]  model                   The kinematic model
-   * @param[in]  data                     Data associated to model
+   * @param      data                     Data associated to model
    * @param[in]  joint_id            Index of the supporting joint
    * @param[in]  placement          Placement of the Frame w.r.t. the joint frame.
    * @param[in]  rf                          Reference frame in which the velocity is expressed.
@@ -180,7 +180,7 @@ namespace pinocchio
    * acceleration with respect to the joint acceleration vector.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the velocity is expressed.
    * @param[out] v_partial_dq Partial derivative of the frame spatial velocity w.r.t. \f$ q \f$.
@@ -243,7 +243,7 @@ namespace pinocchio
    * acceleration with respect to the joint acceleration vector.
    *
    * @param[in]  model                  The kinematic model
-   * @param[in]  data                     Data associated to model
+   * @param      data                     Data associated to model
    * @param[in]  joint_id            Index of the supporting joint
    * @param[in]  placement          Placement of the Frame w.r.t. the joint frame.
    * @param[in]  rf                          Reference frame in which the velocity is expressed.
@@ -306,7 +306,7 @@ namespace pinocchio
    * acceleration with respect to the joint acceleration vector.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the velocity is expressed.
    * @param[out] v_partial_dq Partial derivative of the frame spatial velocity w.r.t. \f$ q \f$.

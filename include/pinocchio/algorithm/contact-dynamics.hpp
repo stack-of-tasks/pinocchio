@@ -56,7 +56,7 @@ namespace pinocchio
 
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v The joint velocity (vector dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
@@ -119,7 +119,7 @@ namespace pinocchio
 
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] J The Jacobian of the constraints (dim nb_constraints*model.nv).
   /// \param[in] gamma The drift of the constraints (dim nb_constraints).
@@ -158,7 +158,7 @@ namespace pinocchio
   ///       -\widehat{\mathbf{M}}^{-1}\end{matrix}\right] \f$ </CENTER> <BR>
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] J Jacobian of the constraints.
   /// \param[out] KKTMatrix_inv inverse of the MJtJ matrix.
@@ -197,7 +197,7 @@ namespace pinocchio
   /// first.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] J Jacobian of the constraints.
   /// \param[out] KKTMatrix_inv inverse of the MJtJ matrix.
   ///
@@ -237,7 +237,7 @@ namespace pinocchio
   /// \tparam ConstraintMatrixType Type of the constraint matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v_before The joint velocity before impact (vector dim model.nv).
   /// \param[in] J The Jacobian of the constraints (dim nb_constraints*model.nv).
@@ -290,7 +290,7 @@ namespace pinocchio
   /// \tparam ConstraintMatrixType Type of the constraint matrix.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] v_before The joint velocity before impact (vector dim model.nv).
   /// \param[in] J The Jacobian of the constraints (dim nb_constraints*model.nv).
   /// \param[in] r_coeff The coefficient of restitution. Must be in [0;1].

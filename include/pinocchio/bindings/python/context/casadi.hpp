@@ -306,6 +306,7 @@ namespace eigenpy
     }
   };
 
+  /// \cond
   namespace internal
   {
 
@@ -332,6 +333,7 @@ namespace eigenpy
     }
 
   } // namespace internal
+  /// \endcond
 
 } // namespace eigenpy
 

@@ -61,7 +61,7 @@ namespace pinocchio
   /// const Eigen::MatrixBase<ConfigVectorType> &) has been called first.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint.
   /// \param[in] rf Reference frame in which the result is expressed (LOCAL, LOCAL_WORLD_ALIGNED or
   /// WORLD). \param[in] placement Relative placement to the joint frame.
@@ -111,7 +111,7 @@ namespace pinocchio
   /// const Eigen::MatrixBase<ConfigVectorType> &) has been called first.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id Index of the joint.
   /// \param[in] rf Reference frame in which the result is expressed (LOCAL, LOCAL_WORLD_ALIGNED or
   /// WORLD).
@@ -160,7 +160,7 @@ namespace pinocchio
   /// const Eigen::MatrixBase<ConfigVectorType> &) has been called first.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] frame_id Index of the frame.
   /// \param[in] rf Reference frame in which the result is expressed (LOCAL, LOCAL_WORLD_ALIGNED or
   /// WORLD).
@@ -194,7 +194,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   ///
   /// \return The static regressor of the system.
@@ -257,7 +257,7 @@ namespace pinocchio
   /// where \f$ f \f$ is the net force acting on the body, including gravity
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] joint_id The id of the joint.
   ///
   /// \return The regressor of the body.
@@ -282,7 +282,7 @@ namespace pinocchio
   /// where \f$ f \f$ is the net force acting on the body, including gravity
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] frame_id The id of the frame.
   ///
   /// \return The dynamic regressor of the body.
@@ -308,7 +308,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] a The joint acceleration vector (dim model.nv).
@@ -339,14 +339,14 @@ namespace pinocchio
   ///
   /// The result is stored in `data.kineticEnergyRegressor` and it corresponds to a matrix
   /// \f$ Y_e \f$ such that \f$ K = Y_e(q,\dot{q})\pi \f$ where
-  /// \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
+  /// \f$ \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
   ///
   /// \tparam JointCollection Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///
@@ -370,13 +370,13 @@ namespace pinocchio
   ///
   /// The result is stored in `data.potentialEnergyRegressor` and it corresponds to a matrix
   /// \f$ Y_p \f$ such that \f$ P = Y_p(q)\pi \f$ where
-  /// \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
+  /// \f$ \pi_i = \text{model.inertias[i].toDynamicParameters()} \f$
   ///
   /// \tparam JointCollection Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   ///
   /// \return The kinetic energy regressor of the system.

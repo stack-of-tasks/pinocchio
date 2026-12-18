@@ -48,6 +48,7 @@ namespace pinocchio
     ///
     /// \param[in] q1 input quaternion.
     /// \param[in] q2 input quaternion.
+    /// \param[in] prec numerical precision of the comparison.
     ///
     /// \return Return true if the two input quaternions define the same rotation.
     ///
@@ -250,7 +251,7 @@ namespace pinocchio
     ///
     /// \brief Normalize the input quaternion.
     ///
-    /// \param[in] quat Input quaternion
+    /// \param[in,out] quat Input quaternion
     ///
     template<typename Quaternion>
     inline void normalize(const Eigen::QuaternionBase<Quaternion> & quat)
@@ -259,10 +260,12 @@ namespace pinocchio
     }
 
     ///
-    /// \returns the spherical linear interpolation between the two quaternions
+    /// \brief Compute the spherical linear interpolation between the two quaternions
     ///
     /// \param[in] u Interpolation factor
-    /// \param[in] quat Input quaternion
+    /// \param[in] quat0 Initial quaternion
+    /// \param[in] quat1 Final quaternion
+    /// \param[out] res Interpolated quaternion
     ///
     template<
       typename Scalar,

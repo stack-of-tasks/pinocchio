@@ -85,6 +85,7 @@ namespace pinocchio
    * @param[in]  jmodel  The corresponding JointModelVariant to the JointDataVariant we want to
    * update
    * @param      jdata   The JointDataVariant we want to update
+   * @param[in]  blank   Tag used in place of the configuration vector
    * @param[in]  v       The full model's (in which the joint belongs to) velocity vector
    */
   template<
@@ -234,7 +235,7 @@ namespace pinocchio
    * @brief      Visit a JointModelTpl through JointSetIndexesVisitor to set
    *             the indexes of the joint in the kinematic chain
    *
-   * @param[in]  jmodel  The JointModelVariant
+   * @param[in,out] jmodel  The JointModelVariant
    * @param[in]  id      The index of joint in the kinematic chain
    * @param[in]  q       The index in the full model configuration space corresponding to the first
    * degree of freedom
@@ -242,8 +243,6 @@ namespace pinocchio
    * tangent space degree
    * @param[in]  vExtended       The index in the model extended tangent space corresponding to the
    * joint first extended tangent space degree
-   *
-   * @return     The index of the joint in the kinematic chain
    */
   template<typename Scalar, int Options, template<typename S, int O> class JointCollectionTpl>
   inline void setIndexes(
@@ -257,14 +256,12 @@ namespace pinocchio
    * @brief      Visit a JointModelTpl through JointSetIndexesVisitor to set
    *             the indexes of the joint in the kinematic chain
    *
-   * @param[in]  jmodel  The JointModelVariant
+   * @param[in,out] jmodel  The JointModelVariant
    * @param[in]  id      The index of joint in the kinematic chain
    * @param[in]  q       The index in the full model configuration space corresponding to the first
    * degree of freedom
    * @param[in]  v       The index in the full model tangent space corresponding to the first joint
    * tangent space degree
-   *
-   * @return     The index of the joint in the kinematic chain
    */
   template<typename Scalar, int Options, template<typename S, int O> class JointCollectionTpl>
   inline void setIndexes(
@@ -476,8 +473,8 @@ namespace pinocchio
   /**
    * @brief      Visit a JointDataTpl<Scalar,...> to compare it to another JointData
    *
-   * @param[in]  jdata_generic  The generic joint data containing a variant.
-   * @param[in]  jdata  The other joint data for the comparison.
+   * @param[in]  jmodel_generic  The generic joint data containing a variant.
+   * @param[in]  jmodel  The other joint data for the comparison.
    *
    * @return     True if the two joints data are equal.
    */

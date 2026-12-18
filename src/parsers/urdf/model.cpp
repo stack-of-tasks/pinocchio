@@ -76,7 +76,7 @@ namespace pinocchio
       ///        information are missing.
       ///
       /// \param[in] link The current URDF link.
-      /// \param[in] model The model where the link must be added.
+      /// \param[in,out] model The model where the link must be added.
       ///
       void parseTree(::urdf::LinkConstSharedPtr link, UrdfVisitor & model, const bool mimic)
       {
@@ -395,7 +395,7 @@ namespace pinocchio
       ///        information are missing.
       ///
       /// \param[in] link The current URDF link.
-      /// \param[in] model The model where the link must be added.
+      /// \param[in,out] model The model where the link must be added.
       /// \param[in] rootJoint Optional root joint for the model
       /// \param[in] model Name for the optional root joint
       ///

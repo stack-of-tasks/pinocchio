@@ -34,7 +34,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] geom_model The geometry model containing the collision objects.
   /// \param[out] geom_data The geometry data containing the placements of the collision objects.
   /// See oMg field in GeometryData. \param[in] q The joint configuration vector (dim model.nq).
@@ -58,7 +58,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] geom_model The geometry model containing the collision objects.
   /// \param[out] geom_data The geometry data containing the placements of the collision objects.
   /// See oMg field in GeometryData.
@@ -80,7 +80,7 @@ namespace pinocchio
   /// It is possible to ommit both data (an additional function signature is available which makes
   /// them optional), then inner/outer objects are not updated.
   ///
-  /// \param[out] geom_model1   geometry model where the data is added
+  /// \param[in,out] geom_model1   geometry model where the data is added
   /// \param[in]  geom_model2   geometry model from which new geometries are taken
   ///
   /// \note Of course, the geom_data corresponding to geom_model1 will not be valid anymore,

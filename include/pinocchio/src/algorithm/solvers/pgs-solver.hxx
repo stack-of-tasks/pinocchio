@@ -165,7 +165,7 @@ namespace pinocchio
     ///
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
-    /// \param[in] G_block block asscociated with the current
+    /// \param[in] G_block_ block asscociated with the current
     /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
     /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
     ///
@@ -257,7 +257,7 @@ namespace pinocchio
     ///
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
-    /// \param[in] G_block block asscociated with the current
+    /// \param[in] G_block_ block asscociated with the current
     /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
     /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
     ///
@@ -289,7 +289,7 @@ namespace pinocchio
     ///
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
-    /// \param[in] G_block block asscociated with the current
+    /// \param[in] G_block_ block asscociated with the current
     /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
     /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
     ///
@@ -352,8 +352,8 @@ namespace pinocchio
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
     /// \param[in] G_block block asscociated with the current
-    /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
-    /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
+    /// \param[in,out] primal_vector primal vector which will be update with the new estimate
+    /// \param[in,out] dual_vector dual vector which will be update with the new estimate
     ///
     template<typename BlockType, typename PrimalVectorType, typename DualVectorType>
     void project(
@@ -407,8 +407,8 @@ namespace pinocchio
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
     /// \param[in] G_block block asscociated with the current
-    /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
-    /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
+    /// \param[in,out] primal_vector primal vector which will be update with the new estimate
+    /// \param[in,out] dual_vector dual vector which will be update with the new estimate
     ///
     template<typename BlockType, typename PrimalVectorType, typename DualVectorType>
     void project(
@@ -508,7 +508,7 @@ namespace pinocchio
     ///
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
-    /// \param[in] G_block block asscociated with the current
+    /// \param[in] G_block_ block asscociated with the current
     /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
     /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
     ///
@@ -526,7 +526,7 @@ namespace pinocchio
     ///
     /// \brief Perform a projection step associated with the PGS algorithm
     ///
-    /// \param[in] G_block block asscociated with the current
+    /// \param[in] G_block_ block asscociated with the current
     /// \param[in,out] primal_vector_ primal vector which will be update with the new estimate
     /// \param[in,out] dual_vector_ dual vector which will be update with the new estimate
     ///

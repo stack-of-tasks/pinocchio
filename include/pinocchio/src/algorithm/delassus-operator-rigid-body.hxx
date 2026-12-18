@@ -226,6 +226,8 @@ namespace pinocchio
 
     /// \brief Update the constraint model and data vectors, and resize the internal quantities.
     ///
+    /// \param[in] model_ref Model of the kinematic tree
+    /// \param[in] data_ref Data associated with the kinematic tree
     /// \param[in] constraint_models_ref Vector of constraint models
     /// \param[in] constraint_datas_ref Vector of constraint datas
     ///

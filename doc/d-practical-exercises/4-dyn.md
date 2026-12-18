@@ -11,10 +11,9 @@ control inside a home-made contact simulator.
 
 We are going to use a 4-finger hand, whose model is defined in Python
 (no urdf model) using capsule volumes. The code of the robot is
-[available here](robot__hand_8py_source.html). It needs a
-`Display` class wrapping the Gepetto-viewer client [available here](display_8py_source.html),
-and contains a `Robot` class implementing the robot hand and a simple example si [available
-here](hand__example__8py_source.html).
+[available here](robot_hand.py). It needs a
+`Display` class wrapping the Gepetto-viewer client [available here](display.py),
+and contains a `Robot` class implementing the robot hand.
 
 ```py
 from robot_hand import Robot
@@ -121,7 +120,7 @@ matrix). Let's rather simulate contact.
 The robot hand is composed of capsules, i.e. level-set of constant
 distance to a segment. Collision checking and distances are then easy to
 implement. The source code of collision checking is available in the
-[robot_hand.py](robot__hand_8py_source.html) file.
+[robot_hand.py](robot_hand.py) file.
 Pinocchio also implement a complete and efficient
 collision checking based on coal, also not used in the tutorial.
 
