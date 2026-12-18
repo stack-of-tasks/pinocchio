@@ -602,7 +602,7 @@ namespace pinocchio
       const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
       const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
       const ConstraintData & cdata,
-      const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+      const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
       const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions) const;
 
     /// \copydoc RootBase::appendCouplingConstraintInertias
@@ -966,11 +966,11 @@ namespace pinocchio
     const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
     const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
     const ConstraintData & cdata,
-    const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+    const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
     const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions_) const
   {
     PINOCCHIO_CHECK_ARGUMENT_SIZE(constraint_motions_.rows(), residualSize());
-    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_motions.rows(), model.nv);
+    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_generalized_velocity.rows(), model.nv);
     PINOCCHIO_UNUSED_VARIABLE(data);
     PINOCCHIO_UNUSED_VARIABLE(cdata);
 
@@ -980,7 +980,7 @@ namespace pinocchio
     {
       const auto row_id = m_active_dofs[dof_id];
 
-      constraint_motions.row(Eigen::Index(dof_id)) = joint_motions.row(row_id);
+      constraint_motions.row(Eigen::Index(dof_id)) = joint_generalized_velocity.row(row_id);
     }
   }
 

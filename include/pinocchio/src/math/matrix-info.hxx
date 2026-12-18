@@ -12,7 +12,7 @@
 #endif // PINOCCHIO_LSP
 
 /**
- * @file matrix-info.hpp
+ * @file matrix-info.hxx
  * @brief Defines the pinocchio::internal::MatrixInfo struct, a utility for storing matrix
  * dimensions.
  */

@@ -397,7 +397,7 @@ namespace pinocchio
     // MEMBERS
     // ------------------------------
 
-    /// \var Reference to a friction coefficient
+    /// \brief Reference to a friction coefficient
     const Scalar & mu;
 
   }; // struct DualCoulombFrictionConeTpl
