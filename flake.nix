@@ -18,8 +18,6 @@
           { pkgs-final, drv-prev, ... }:
           {
             disabledTests = lib.optionals (pkgs-final.stdenv.hostPlatform.isDarwin) [
-              # ref. https://github.com/stack-of-tasks/pinocchio/issues/2885
-              "pinocchio-test-cpp-serialization-multibody"
               # sigtrap on GHA runners
               "pinocchio-example-py-casadi-quadrotor-ocp"
             ];
@@ -45,7 +43,13 @@
             };
           };
         extends = {
-          full = _final: prev: {
+          full = final: prev: {
+            # Share Boost.Serialization between Coal and the Python bindings.
+            # Distinct Boost builds have separate type registries on macOS (#2885).
+            boost = prev.boost.override {
+              enablePython = true;
+              python = final.python3;
+            };
             pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
               (_python-final: python-prev: {
                 pinocchio = python-prev.pinocchio.override { buildStandalone = false; };
