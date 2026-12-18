@@ -122,8 +122,6 @@ namespace pinocchio
 
       coal::CollisionRequest collision_request(
         geometry_data_ptr->collisionRequests[size_t(pair_index)]);
-      // collision_request.gjk_variant = coal::GJKVariant::PolyakAcceleration;
-      //    collision_request.gjk_initial_guess = coal::GJKInitialGuess::BoundingVolumeGuess;
 
       if (
         co1.collisionGeometry().get()
@@ -133,11 +131,6 @@ namespace pinocchio
         PINOCCHIO_THROW_PRETTY(
           std::logic_error, "go1: " << go1_index << " or go2: " << go2_index
                                     << " have not been updated and have missmatching pointers.");
-      //    if(!(co1.collisionGeometry()->aabb_local.volume() < 0 ||
-      //    co2.collisionGeometry()->aabb_local.volume() <0)) { // TODO(jcarpent): check potential
-      //    bug
-      //      collision_request.gjk_initial_guess = coal::GJKInitialGuess::BoundingVolumeGuess;
-      //    }
 
       bool res;
       try
@@ -153,6 +146,11 @@ namespace pinocchio
                                         << " have produced an internal error within coal.\n what:\n"
                                         << e.what());
       }
+
+      // computeCollision writes the updated GJK guess into the local copy of the request.
+      // Store it in the pair's request, so the next query of this pair warm-starts GJK.
+      geometry_data_ptr->collisionRequests[size_t(pair_index)].updateGuess(
+        geometry_data_ptr->collisionResults[size_t(pair_index)]);
 
       if (res && !collision)
       {
