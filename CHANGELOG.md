@@ -59,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - Set `PINOCCHIO_MODEL_DIR` a cached CMake variable to allow when cross-compiling to run tests in a target architecture ([#3002](https://github.com/stack-of-tasks/pinocchio/pull/3002))
+- Loading an MJCF collision model now fills the collision pairs, following MuJoCo `contype`/`conaffinity`, body filtering rules and `<contact>` excludes and pairs (`<option>` flags and mocap bodies are not handled yet) ([#3001](https://github.com/stack-of-tasks/pinocchio/pull/3001))
 
 ## [4.1.0] - 2026-07-07
 

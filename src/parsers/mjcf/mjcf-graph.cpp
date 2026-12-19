@@ -953,6 +953,29 @@ namespace pinocchio
         }
       }
 
+      void MjcfGraph::parseContact(const ptree & el)
+      {
+        // An exclude or a pair with a missing name is ignored, and so is a pair naming twice the
+        // same geometry, which cannot be a CollisionPair
+        for (const ptree::value_type & v : el)
+        {
+          if (v.first == "exclude")
+          {
+            auto body1 = v.second.get_optional<std::string>("<xmlattr>.body1");
+            auto body2 = v.second.get_optional<std::string>("<xmlattr>.body2");
+            if (body1 && body2)
+              contactExcludes.push_back(std::make_pair(*body1, *body2));
+          }
+          else if (v.first == "pair")
+          {
+            auto geom1 = v.second.get_optional<std::string>("<xmlattr>.geom1");
+            auto geom2 = v.second.get_optional<std::string>("<xmlattr>.geom2");
+            if (geom1 && geom2 && *geom1 != *geom2)
+              contactPairs.push_back(std::make_pair(*geom1, *geom2));
+          }
+        }
+      }
+
       void MjcfGraph::parseGraph()
       {
         boost::property_tree::ptree el;
@@ -998,6 +1021,9 @@ namespace pinocchio
           {
             parseEquality(el.get_child("equality"));
           }
+
+          if (v.first == "contact")
+            parseContact(v.second);
         }
       }
 

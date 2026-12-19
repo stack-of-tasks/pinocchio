@@ -340,7 +340,7 @@ namespace pinocchio
         // Kind of the geometry object
         TYPE geomKind = BOTH;
 
-        // Contact filtering and dynamic pair (used here to determine geometry kind)
+        // Contact filtering masks (used to determine geometry kind and collision pairs)
         int contype = 1;
         int conaffinity = 1;
         // Geometry group (used to determine geometry kind)
@@ -467,6 +467,7 @@ namespace pinocchio
         typedef std::unordered_map<std::string, MjcfTexture> TextureMap_t;
         typedef std::unordered_map<std::string, Eigen::VectorXd> ConfigMap_t;
         typedef std::map<std::string, MjcfEquality> EqualityMap_t;
+        typedef std::vector<std::pair<std::string, std::string>> VectorOfNamePairs;
 
         // Compiler Info needed to properly parse the rest of file
         MjcfCompiler compilerInfo;
@@ -484,6 +485,10 @@ namespace pinocchio
         ConfigMap_t mapOfConfigs;
         // Map of equality constraints
         EqualityMap_t mapOfEqualities;
+        // Pairs of bodies excluded from collision checking (contact/exclude)
+        VectorOfNamePairs contactExcludes;
+        // Pairs of geometries always checked for collision (contact/pair)
+        VectorOfNamePairs contactPairs;
 
         // @brief Reference configuration that allows pinocchio's FK to match mujoco's FK.
         // When doing a FK in mujoco, there are two differences with pinocchio's FK:
@@ -592,6 +597,10 @@ namespace pinocchio
         /// @brief Parse all the info from the equality tag
         /// @param el ptree equality node
         void parseEquality(const ptree & el);
+
+        /// @brief Parse the excluded body pairs and the explicit geometry pairs
+        /// @param el ptree contact node
+        void parseContact(const ptree & el);
 
         /// @brief parse the mjcf file into a graph
         void parseGraph();
