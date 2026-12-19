@@ -1670,6 +1670,26 @@ BOOST_AUTO_TEST_CASE(test_collision_pairs_parsing)
   for (const CollisionPair & collisionPair : geomModel.collisionPairs)
     BOOST_CHECK(std::find(expected.begin(), expected.end(), collisionPair) != expected.end());
 
+  // With a floating base, base and post move with the root joint and upper_arm is their child:
+  // post_geom can now touch the floor, and is no longer paired with the geoms of upper_arm and of
+  // shoulder_cap, which is welded to it. Same pair set as MuJoCo with a free joint on base.
+  // Both geometry models come from the same file, so their geometries have the same indices.
+  Model modelFloating;
+  pinocchio::mjcf::buildModel(namefile.name(), pinocchio::JointModelFreeFlyer(), modelFloating);
+
+  GeometryModel geomModelFloating;
+  pinocchio::mjcf::buildGeom(
+    modelFloating, namefile.name(), pinocchio::COLLISION, geomModelFloating);
+
+  BOOST_CHECK_EQUAL(geomModelFloating.collisionPairs.size(), expected.size() - 1);
+  BOOST_CHECK(geomModelFloating.existCollisionPair(pair("floor", "post_geom")));
+  BOOST_CHECK(!geomModelFloating.existCollisionPair(pair("post_geom", "upper_geom")));
+  BOOST_CHECK(!geomModelFloating.existCollisionPair(pair("post_geom", "cap_geom")));
+  for (const CollisionPair & collisionPair : geomModelFloating.collisionPairs)
+    BOOST_CHECK(
+      collisionPair == pair("floor", "post_geom")
+      || std::find(expected.begin(), expected.end(), collisionPair) != expected.end());
+
   // Visual models get no collision pairs
   GeometryModel visualModel;
   pinocchio::mjcf::buildGeom(model, namefile.name(), pinocchio::VISUAL, visualModel);
@@ -1723,6 +1743,83 @@ BOOST_AUTO_TEST_CASE(test_collision_pairs_masks)
   // The exact pair set, as computed by MuJoCo for this model
   const std::vector<CollisionPair> expected = {
     pair("world_geom", "left_geom"), pair("world_geom", "right_geom")};
+  BOOST_CHECK_EQUAL(geomModel.collisionPairs.size(), expected.size());
+  for (const CollisionPair & collisionPair : expected)
+    BOOST_CHECK(geomModel.existCollisionPair(collisionPair));
+  for (const CollisionPair & collisionPair : geomModel.collisionPairs)
+    BOOST_CHECK(std::find(expected.begin(), expected.end(), collisionPair) != expected.end());
+}
+
+BOOST_AUTO_TEST_CASE(test_collision_pairs_contact)
+{
+  typedef pinocchio::Model Model;
+  typedef pinocchio::GeometryModel GeometryModel;
+  typedef pinocchio::CollisionPair CollisionPair;
+
+  // Each <exclude> removes a pair the filtering rules would keep: bodies in any order (tip/right),
+  // the world body by its MJCF name, left/right (left_cap is welded to left but not named: its pair
+  // with right stays). Each <pair> adds a pair the rules would remove: parent and child, the pads
+  // (masks 0/0, loaded because a <pair> names them, bodies excluded), same body. The last two are
+  // ignored: unknown geom (rejected by MuJoCo) and a geom with itself (not a valid CollisionPair).
+  const std::string xmlContent = R"(<mujoco model="collisionPairsContact">
+                                      <contact>
+                                          <exclude body1="tip" body2="right"/>
+                                          <exclude body1="world" body2="right"/>
+                                          <exclude body1="right" body2="left"/>
+                                      </contact>
+                                      <worldbody>
+                                          <geom name="floor" type="plane" size="1 1 0.1"/>
+                                          <body name="base" pos="0 0 1">
+                                              <body name="right" pos="0.3 0 0">
+                                                  <joint name="right_joint" type="hinge" axis="0 1 0"/>
+                                                  <geom name="right_geom" type="sphere" size="0.05"/>
+                                                  <geom name="right_pad" type="sphere" size="0.02" contype="0" conaffinity="0"/>
+                                                  <geom name="right_visual" type="sphere" size="0.06" contype="0" conaffinity="0"/>
+                                              </body>
+                                              <body name="left" pos="-0.3 0 0">
+                                                  <joint name="left_joint" type="hinge" axis="0 1 0"/>
+                                                  <geom name="left_geom" type="sphere" size="0.05"/>
+                                                  <body name="left_cap" pos="0 0 0.1">
+                                                      <geom name="left_cap_geom" type="sphere" size="0.05"/>
+                                                  </body>
+                                                  <body name="tip" pos="0 0 -0.3">
+                                                      <joint name="tip_joint" type="hinge" axis="0 1 0"/>
+                                                      <geom name="tip_geom" type="sphere" size="0.05"/>
+                                                      <geom name="tip_pad" type="sphere" size="0.02" contype="0" conaffinity="0"/>
+                                                  </body>
+                                              </body>
+                                          </body>
+                                      </worldbody>
+                                      <contact>
+                                          <pair geom1="left_geom" geom2="tip_geom"/>
+                                          <pair geom1="tip_pad" geom2="right_pad"/>
+                                          <pair geom1="right_geom" geom2="right_pad"/>
+                                          <pair geom1="left_cap_geom" geom2="unknown_geom"/>
+                                          <pair geom1="right_visual" geom2="right_visual"/>
+                                      </contact>
+                                    </mujoco>)";
+
+  Model model;
+  pinocchio::mjcf::buildModelFromXMLContent(xmlContent, model);
+
+  GeometryModel geomModel;
+  pinocchio::mjcf::buildGeomFromXMLContent(model, xmlContent, pinocchio::COLLISION, geomModel);
+
+  BOOST_REQUIRE_EQUAL(geomModel.ngeoms, 7);
+
+  const auto pair = [&geomModel](const std::string & name1, const std::string & name2) {
+    const auto id1 = geomModel.getGeometryId(name1);
+    const auto id2 = geomModel.getGeometryId(name2);
+    BOOST_REQUIRE(id1 < geomModel.ngeoms && id2 < geomModel.ngeoms);
+    return CollisionPair(id1, id2);
+  };
+
+  // The exact pair set, as computed by MuJoCo without the two ignored <pair>
+  const std::vector<CollisionPair> expected = {
+    pair("floor", "left_geom"),     pair("floor", "left_cap_geom"),
+    pair("floor", "tip_geom"),      pair("left_cap_geom", "right_geom"),
+    pair("left_geom", "tip_geom"),  pair("tip_pad", "right_pad"),
+    pair("right_geom", "right_pad")};
   BOOST_CHECK_EQUAL(geomModel.collisionPairs.size(), expected.size());
   for (const CollisionPair & collisionPair : expected)
     BOOST_CHECK(geomModel.existCollisionPair(collisionPair));
