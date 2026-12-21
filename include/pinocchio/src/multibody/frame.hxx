@@ -73,7 +73,7 @@ namespace pinocchio
     /// \brief Builds a frame defined by its name, its joint parent id, its placement and its type.
     ///
     /// \param[in] name Name of the frame.
-    /// \param[in] parent Index of the parent joint in the kinematic tree.
+    /// \param[in] parentJoint Index of the parent joint in the kinematic tree.
     /// \param[in] frame_placement Placement of the frame wrt the parent joint frame.
     /// \param[in] type The type of the frame, see the enum FrameType.
     /// \param[in] inertia Inertia info attached to the frame.
@@ -94,8 +94,8 @@ namespace pinocchio
     /// \brief Builds a frame defined by its name, its joint parent id, its placement and its type.
     ///
     /// \param[in] name Name of the frame.
-    /// \param[in] parent Index of the parent joint in the kinematic tree.
-    /// \param[in] parentFrame Index of the parent frame in the kinematic tree.
+    /// \param[in] parent_joint Index of the parent joint in the kinematic tree.
+    /// \param[in] parent_frame Index of the parent frame in the kinematic tree.
     /// \param[in] frame_placement Placement of the frame wrt the parent joint frame.
     /// \param[in] type The type of the frame, see the enum FrameType.
     /// \param[in] inertia Inertia info attached to the frame.

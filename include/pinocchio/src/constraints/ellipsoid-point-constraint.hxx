@@ -647,7 +647,7 @@ namespace pinocchio
       }
     }
 
-    /// \copydoc RootBase::mapConstraintForceToJointForces
+    /// \copydoc KinematicsConstraintModelBase::mapConstraintForceToJointForces
     template<
       int OtherOptions,
       int ForceOptions,
@@ -681,7 +681,7 @@ namespace pinocchio
           A2.transpose() * constraint_forces.template head<Size>();
     }
 
-    /// \copydoc RootBase::mapJointMotionsToConstraintMotion
+    /// \copydoc KinematicsConstraintModelBase::mapJointMotionsToConstraintMotion
     template<
       int OtherOptions,
       int MotionOptions,
@@ -693,12 +693,12 @@ namespace pinocchio
       const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
       const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
       const ConstraintData & cdata,
-      const std::vector<MotionTpl<Scalar, MotionOptions>, MotionAllocator> & joint_accelerations,
-      const Eigen::MatrixBase<VectorLike> & constraint_motion,
+      const std::vector<MotionTpl<Scalar, MotionOptions>, MotionAllocator> & joint_motions,
+      const Eigen::MatrixBase<VectorLike> & constraint_motions,
       ReferenceFrameTag<rf> reference_frame) const
     {
-      PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_accelerations.size(), size_t(model.njoints));
-      PINOCCHIO_CHECK_ARGUMENT_SIZE(constraint_motion.rows(), residualSize());
+      PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_motions.size(), size_t(model.njoints));
+      PINOCCHIO_CHECK_ARGUMENT_SIZE(constraint_motions.rows(), residualSize());
       PINOCCHIO_UNUSED_VARIABLE(data);
       PINOCCHIO_UNUSED_VARIABLE(reference_frame);
 
@@ -708,17 +708,17 @@ namespace pinocchio
         std::is_same<ReferenceFrameTag<rf>, WorldFrameTag>::value ? cdata.A2_world : cdata.A2_local;
 
       if (this->joint1_id > 0 && this->joint2_id > 0)
-        constraint_motion.const_cast_derived().template head<Size>().noalias() =
-          A1 * joint_accelerations[this->joint1_id].toVector()
-          + A2 * joint_accelerations[this->joint2_id].toVector();
+        constraint_motions.const_cast_derived().template head<Size>().noalias() =
+          A1 * joint_motions[this->joint1_id].toVector()
+          + A2 * joint_motions[this->joint2_id].toVector();
       else if (this->joint1_id > 0)
-        constraint_motion.const_cast_derived().template head<Size>().noalias() =
-          A1 * joint_accelerations[this->joint1_id].toVector();
+        constraint_motions.const_cast_derived().template head<Size>().noalias() =
+          A1 * joint_motions[this->joint1_id].toVector();
       else if (this->joint2_id > 0)
-        constraint_motion.const_cast_derived().template head<Size>().noalias() =
-          A2 * joint_accelerations[this->joint2_id].toVector();
+        constraint_motions.const_cast_derived().template head<Size>().noalias() =
+          A2 * joint_motions[this->joint2_id].toVector();
       else
-        constraint_motion.const_cast_derived().setZero();
+        constraint_motions.const_cast_derived().setZero();
     }
 
     ///

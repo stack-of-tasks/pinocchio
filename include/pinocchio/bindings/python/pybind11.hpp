@@ -5,10 +5,10 @@
 /// This package provides utilities to ease the use of Pinocchio objects when
 /// using PyBind11.
 /// There are two methods:
-/// 1. The developer-friendly but likely less user-friendly method: \ref
-/// PINOCCHIO_PYBIND11_TYPE_CASTER
-/// 2. The user-friendly but less developer-friendly method: \ref
-/// pinocchio::python::make_pybind11_function
+/// 1. The developer-friendly but likely less user-friendly method:
+/// `PINOCCHIO_PYBIND11_TYPE_CASTER`
+/// 2. The user-friendly but less developer-friendly method:
+/// `pinocchio::python::make_pybind11_function`
 ///
 /// Both methods can be mixed. For both cases, you may
 /// \code

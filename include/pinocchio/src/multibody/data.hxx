@@ -628,6 +628,7 @@ namespace pinocchio
     /// \brief Default constructor of pinocchio::Data from a pinocchio::Model.
     ///
     /// \param[in] model The model structure of the rigid body system.
+    /// \param[in] allocation The data allocation strategy
     ///
     explicit DataTpl(
       const Model & model, const DataAllocationOption allocation = DataAllocationOption::ALL);

@@ -190,6 +190,7 @@ namespace pinocchio
     /// material [if applicable]. \param[in] meshColor Color of the mesh [if applicable]. \param[in]
     /// meshTexturePath Path to the file containing the texture information [if applicable].
     /// \param[in] meshMaterial Material of the mesh [if applicable].
+    /// \param[in] physicsMaterial Physics material of the geometry object.
     ///
     GeometryObject(
       const std::string & name,
@@ -231,6 +232,7 @@ namespace pinocchio
     /// material [if applicable]. \param[in] meshColor Color of the mesh [if applicable]. \param[in]
     /// meshTexturePath Path to the file containing the texture information [if applicable].
     /// \param[in] meshMaterial Material of the mesh [if applicable].
+    /// \param[in] physicsMaterial Physics material of the geometry object.
     ///
     /// \deprecated This constructor is now deprecated, and its argument order has been changed.
     ///
@@ -275,6 +277,7 @@ namespace pinocchio
     /// material [if applicable]. \param[in] meshColor Color of the mesh [if applicable]. \param[in]
     /// meshTexturePath Path to the file containing the texture information [if applicable].
     /// \param[in] meshMaterial Material of the mesh [if applicable].
+    /// \param[in] physicsMaterial Physics material of the geometry object.
     ///
     GeometryObject(
       const std::string & name,
@@ -316,6 +319,7 @@ namespace pinocchio
     /// material [if applicable]. \param[in] meshColor Color of the mesh [if applicable]. \param[in]
     /// meshTexturePath Path to the file containing the texture information [if applicable].
     /// \param[in] meshMaterial Material of the mesh [if applicable].
+    /// \param[in] physicsMaterial Physics material of the geometry object.
     ///
     /// \deprecated This constructor is now deprecated, and its argument order has been changed.
     ///

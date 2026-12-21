@@ -40,7 +40,7 @@ namespace pinocchio
 
     /// \brief Copy constructor from an other PoolModel.
     ///
-    /// \param[in] pool_model PoolModel to copy.
+    /// \param[in] pool PoolModel to copy.
     ///
     ModelPoolTpl(const ModelPoolTpl & pool)
     : m_models(pool.m_models)
@@ -50,7 +50,7 @@ namespace pinocchio
 
     /// \brief Update all the datas with the input data value.
     ///
-    ///  \param[in] data new value to use and to copy within the vector of data.
+    ///  \param data new value to use and to copy within the vector of data.
     ///
     void update(const Data & data)
     {

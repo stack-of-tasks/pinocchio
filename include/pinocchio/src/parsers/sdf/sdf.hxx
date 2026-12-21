@@ -30,10 +30,10 @@ namespace pinocchio
      *
      * @param[in]   type         The type of objects that must be loaded (must be VISUAL or
      * COLLISION)
-     * @param[in]   rootLinkName Name of the root link
+     * @param[in,out]   rootLinkName Name of the root link
      * @param[in]   meshLoader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geomModel    Reference where to put the parsed information.
+     * @param[in,out]  geomModel    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -66,7 +66,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   meshLoader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geomModel    Reference where to put the parsed information.
+     * @param[in,out] geomModel  Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -101,10 +101,10 @@ namespace pinocchio
      *
      * @param[in]   type         The type of objects that must be loaded (must be VISUAL or
      * COLLISION)
-     * @param[in]   rootLinkName Name of the root link
+     * @param[in,out]   rootLinkName Name of the root link
      * @param[in]   meshLoader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geomModel    Reference where to put the parsed information.
+     * @param[in,out]  geomModel    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -137,8 +137,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -162,8 +162,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -187,8 +187,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -212,8 +212,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -231,8 +231,8 @@ namespace pinocchio
     ///
     /// \param[in] xmlStream The xml stream containing the SDF Model.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -249,8 +249,8 @@ namespace pinocchio
     ///
     /// \param[in] filename The SDF complete file path.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -273,8 +273,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -298,8 +298,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -323,8 +323,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -348,8 +348,8 @@ namespace pinocchio
     /// can qualify as parent. The other joint appears in the constraint_model. If empty, joint
     /// appearance order in .sdf is taken as default.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -367,8 +367,8 @@ namespace pinocchio
     ///
     /// \param[in] xmlStream The xml stream containing the SDF Model.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -385,8 +385,8 @@ namespace pinocchio
     ///
     /// \param[in] filename The SDF complete file path.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
-    /// \param[out] constraint_models Constraints where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
+    /// \param[in,out] constraint_models Constraints where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>

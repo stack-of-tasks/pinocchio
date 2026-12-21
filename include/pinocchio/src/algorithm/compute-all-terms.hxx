@@ -262,4 +262,3 @@ namespace pinocchio
   } // namespace impl
 } // namespace pinocchio
 #endif // ifdef PINOCCHIO_ENABLE_TEMPLATE_INSTANTIATION
-/// \endinternal

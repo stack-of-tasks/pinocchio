@@ -65,7 +65,7 @@ namespace pinocchio
   ///        [v]_{\times} x = v \times x \f$)
   ///
   /// \param[in]  v a vector of dimension 3.
-  /// \param[out] M the 3x3 matrix to which the skew matrix is added.
+  /// \param[in,out] M the 3x3 matrix to which the skew matrix is added.
   ///
   template<typename Vector3Like, typename Matrix3Like>
   inline void
@@ -220,13 +220,11 @@ namespace pinocchio
   }
 
   ///
-  /// \brief Applies the cross product onto the columns of M.
+  /// \brief Applies the cross product onto the columns of M: \f$ Mout = [v]_{\times} Min \f$.
   ///
   /// \param[in] v      a vector of dimension 3.
   /// \param[in] Min    a 3 rows matrix.
   /// \param[out] Mout  a 3 rows matrix.
-  ///
-  /// \return the results of \f$ Mout = [v]_{\times} Min \f$.
   ///
   template<typename Vector3, typename Matrix3xIn, typename Matrix3xOut>
   inline void cross(

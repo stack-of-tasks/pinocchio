@@ -49,7 +49,7 @@ namespace pinocchio
   /// containing the partial derivative with respect to the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
@@ -95,7 +95,7 @@ namespace pinocchio
   /// containing the partial derivative with respect to the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
@@ -142,7 +142,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
@@ -182,7 +182,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
@@ -226,7 +226,7 @@ namespace pinocchio
   /// containing the partial derivative with respect to the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[out] aba_partial_dq Partial derivative of the generalized torque vector with respect to
   /// the joint configuration. \param[out] aba_partial_dv Partial derivative of the generalized
   /// torque vector with respect to the joint velocity. \param[out] aba_partial_dtau Partial
@@ -263,7 +263,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \sa pinocchio::aba
   ///
@@ -284,7 +284,7 @@ namespace pinocchio
   /// containing the partial derivative with respect to the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] fext External forces expressed in the local frame of the joints (dim
   /// model.njoints). \param[out] aba_partial_dq Partial derivative of the generalized torque vector
   /// with respect to the joint configuration. \param[out] aba_partial_dv Partial derivative of the
@@ -321,7 +321,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] fext External forces expressed in the local frame of the joints (dim
   /// model.njoints).
   ///

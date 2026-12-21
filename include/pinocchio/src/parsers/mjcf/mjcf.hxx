@@ -21,7 +21,7 @@ namespace pinocchio
     ///
     /// \param[in] filename The MJCF complete file path.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -46,7 +46,7 @@ namespace pinocchio
     /// \param[in] filename The MJCF complete file path.
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -75,7 +75,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] rootJointName Name of the rootJoint.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model where to put the parsed information.
+    /// \param[in,out] model Reference model where to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -104,7 +104,7 @@ namespace pinocchio
     ///
     /// \param[in] xml_stream The MJCF model given as XML string content.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model in which put the parsed information.
+    /// \param[in,out] model Reference model in which put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -120,7 +120,7 @@ namespace pinocchio
     /// \param[in] xml_stream The MJCF model given as XML string content.
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model in which to put the parsed information.
+    /// \param[in,out] model Reference model in which to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -138,7 +138,7 @@ namespace pinocchio
     /// \param[in] rootJoint The joint at the root of the model tree.
     /// \param[in] rootJointName Name of the rootJoint.
     /// \param[in] verbose Print parsing info.
-    /// \param[out] model Reference model in which to put the parsed information.
+    /// \param[in,out] model Reference model in which to put the parsed information.
     /// \return Return the reference on argument model for convenience.
     ///
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
@@ -317,7 +317,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference where to put the parsed information.
+     * @param[in,out]  geom_model    Reference where to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *
@@ -343,7 +343,7 @@ namespace pinocchio
      * COLLISION)
      * @param[in]   mesh_loader   object used to load meshes: coal::MeshLoader [default] or
      * coal::CachedMeshLoader.
-     * @param[out]  geom_model    Reference geometry model in which to put the parsed information.
+     * @param[in,out]  geom_model   Reference geometry model in which to put the parsed information.
      *
      * @return      Returns the reference on geom model for convenience.
      *

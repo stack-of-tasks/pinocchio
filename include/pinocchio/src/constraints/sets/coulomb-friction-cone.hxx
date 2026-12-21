@@ -193,7 +193,10 @@ namespace pinocchio
       return DualCone(mu);
     }
 
-    /// \copydoc Base::isInside
+    /// \brief Returns true if input vector is in the set.
+    ///
+    /// \param[in] f vector to test insideness.
+    /// \param[in] prec precision of inside test.
     template<typename Vector3Like>
     bool isInsideImpl(const Eigen::MatrixBase<Vector3Like> & f, const Scalar prec = Scalar(0)) const
     {
@@ -207,7 +210,10 @@ namespace pinocchio
         f_normalized.template head<2>().norm() <= mu * f_normalized[2] + prec);
     }
 
-    /// \copydoc Base::project
+    /// \brief Project vector onto set.
+    ///
+    /// \param[in] x vector to project.
+    /// \param[out] res_ projection result.
     template<typename Vector3LikeIn, typename Vector3LikeOut>
     void projectImpl(
       const Eigen::MatrixBase<Vector3LikeIn> & x,
@@ -337,6 +343,7 @@ namespace pinocchio
     /// \brief Check whether a vector v lies within the cone.
     ///
     /// \param[in] v vector to check (assimilated to a linear velocity).
+    /// \param[in] prec precision of inside test.
     template<typename Vector3Like>
     bool isInsideImpl(const Eigen::MatrixBase<Vector3Like> & v, const Scalar prec = Scalar(0)) const
     {
@@ -390,7 +397,7 @@ namespace pinocchio
     // MEMBERS
     // ------------------------------
 
-    /// \var Reference to a friction coefficient
+    /// \brief Reference to a friction coefficient
     const Scalar & mu;
 
   }; // struct DualCoulombFrictionConeTpl

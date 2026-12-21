@@ -100,7 +100,7 @@ namespace pinocchio
      *
      * @param[in]  name  Name of the GeometryObject
      *
-     * @node Remove also the collision pairs that contain the object.
+     * @note Remove also the collision pairs that contain the object.
      */
     void removeGeometryObject(const std::string & name);
 

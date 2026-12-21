@@ -86,8 +86,10 @@ namespace pinocchio
     /// \brief Projector mapping a spatial velocity of joint 2 to the time derivative of the
     /// position of the second point expressed in the frame of the first one.
     ///
-    /// \copydetails relativePointProjector1
+    /// \see relativePointProjector1 for more details.
     ///
+    /// \param[in] oMc1 Placement of the first point frame with respect to the WORLD frame.
+    /// \param[in] oMc2 Placement of the second point frame with respect to the WORLD frame.
     /// \param[in] c1Mc2 Relative placement of the second point frame w.r.t. the first one.
     /// \param[in] joint2_placement Placement of the second point with respect to joint 2.
     ///

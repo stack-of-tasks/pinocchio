@@ -42,7 +42,7 @@ namespace pinocchio
   /// \param[in] geom_model the geometry model (const)
   /// \param[out] geom_data the corresponding geometry data, where computations are done.
   /// \param[in] pair_id The collsion pair index in the GeometryModel.
-  /// \param[in] collision_request The collision request associated to the collision pair.
+  /// \param[in,out] collision_request The collision request associated to the collision pair.
   ///
   /// \return Return true is the collision objects are colliding.
   /// \note The complete collision result is also available in geom_data.collisionResults[pair_id]
@@ -92,7 +92,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model robot model (const)
-  /// \param[out] data corresponding data (nonconst) where the forward kinematics results are stored
+  /// \param data corresponding data (nonconst) where the forward kinematics results are stored
   /// \param[in] geom_model geometry model (const)
   /// \param[out] geom_data corresponding geometry data (nonconst) where distances are computed
   /// \param[in] q robot configuration.
@@ -145,7 +145,7 @@ namespace pinocchio
   /// Compute the radius of the geometry volumes attached to every joints.
   ///
   /// \param[in] model Kinematic model of the system
-  /// \param[in] geom_model Geometry model of the system
+  /// \param[in,out] geom_model Geometry model of the system
   /// \param[out] geom_data Geometry data of the system
   ///
   /// \sa GeometryData::radius

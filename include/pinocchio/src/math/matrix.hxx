@@ -239,7 +239,7 @@ namespace pinocchio
   ///
   /// \brief Normalize the input vector.
   ///
-  /// \param[in] vec Input vector
+  /// \param[in,out] vec Input vector
   ///
   template<typename VectorLike>
   inline void normalize(const Eigen::MatrixBase<VectorLike> & vec)
@@ -751,8 +751,18 @@ namespace pinocchio
     return {plain_matrix.data(), plain_matrix.rows(), plain_matrix.cols()};
   }
 
-  /// @copydoc make_map(Eigen::PlainObjectBase<MatrixPlain>&)
-  /// @return A `const Eigen::Map<const MatrixPlain, ...>` providing a read-only view.
+  /**
+   * @brief Creates a read-only Eigen::Map of a plain matrix (const overload).
+   *
+   * @tparam MatrixPlain The Eigen type of the input matrix (deduced).
+   * @tparam MapOptions  Alignment and storage order options for the map.
+   * @tparam StrideType  Optional stride type for advanced mapping.
+   *
+   * @param[in] plain_matrix A plain (owning) Eigen matrix whose data will be viewed.
+   * @return A `const Eigen::Map<const MatrixPlain, ...>` providing a read-only view.
+   *
+   * @warning The returned map is only valid as long as `plain_matrix` is alive.
+   */
   template<typename MatrixPlain, int MapOptions = 0, typename StrideType = Eigen::Stride<0, 0>>
   Eigen::Map<const MatrixPlain, MapOptions, StrideType>
   make_default_map(const Eigen::PlainObjectBase<MatrixPlain> & plain_matrix)
@@ -760,9 +770,17 @@ namespace pinocchio
     return {plain_matrix.data(), plain_matrix.rows(), plain_matrix.cols()};
   }
 
-  /// @copydoc make_map(Eigen::PlainObjectBase<MatrixPlain>&)
-  /// @tparam ConstMapType The explicit `const Eigen::Map` type to be returned.
-  /// @return An object of type `ConstMapType` providing a read-only view.
+  /**
+   * @brief Creates a read-only Eigen::Map with an explicitly specified map type (const overload).
+   *
+   * @tparam ConstMapType The explicit `const Eigen::Map` type to be returned.
+   * @tparam MatrixPlain  The Eigen type of the input matrix (deduced).
+   *
+   * @param[in] plain_matrix A plain (owning) Eigen matrix whose data will be viewed.
+   * @return An object of type `ConstMapType` providing a read-only view.
+   *
+   * @warning The returned map's lifetime is tied to the lifetime of `plain_matrix`.
+   */
   template<typename ConstMapType, typename MatrixPlain>
   ConstMapType make_map(const Eigen::PlainObjectBase<MatrixPlain> & plain_matrix)
   {
@@ -824,7 +842,19 @@ namespace pinocchio
     return remap<OutputMatrixMap>(input_map);
   }
 
-  /// @copydoc make_map(Eigen::Map<InputMapMatrix, MapOptions, StrideType>&)
+  /**
+   * @brief Creates a new `Eigen::Map` from an existing const map (const overload).
+   *
+   * @tparam OutputMatrixMap The target `Eigen::Map` type.
+   * @tparam InputMapMatrix  The matrix type of the input map (deduced).
+   * @tparam MapOptions      Alignment and storage options (deduced).
+   * @tparam StrideType      Stride type of the map (deduced).
+   *
+   * @param[in] input_map An existing `Eigen::Map` object.
+   * @return A new `Eigen::Map` of type `OutputMatrixMap` viewing the same data.
+   *
+   * @warning The returned map's validity is tied to the lifetime of the original data buffer.
+   */
   template<typename OutputMatrixMap, typename InputMapMatrix, int MapOptions, typename StrideType>
   OutputMatrixMap
   make_map(const Eigen::Map<const InputMapMatrix, MapOptions, StrideType> & input_map)
