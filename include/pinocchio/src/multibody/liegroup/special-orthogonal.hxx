@@ -55,35 +55,9 @@ namespace pinocchio
       typedef typename Matrix2Like::Scalar Scalar;
       PINOCCHIO_EIGEN_STATIC_ASSERT_MATRIX_SPECIFIC_SIZE_OR_DYNAMIC(Matrix2Like, 2, 2);
 
-      const Scalar tr = R.trace();
+      // atan2 is accurate on [-pi, pi], acos is not near 0 and pi
+      Scalar theta = math::atan2(R(1, 0), R(0, 0));
 
-      static const Scalar PI_value = PI<Scalar>();
-
-      using internal::if_then_else;
-      Scalar theta = if_then_else(
-        internal::GT, tr, Scalar(2),
-        Scalar(0), // then
-        if_then_else(
-          internal::LT, tr, Scalar(-2),
-          if_then_else(
-            internal::GE, R(1, 0), Scalar(0), PI_value,
-            static_cast<Scalar>(-PI_value)), // then
-          if_then_else(
-            internal::GT, tr,
-            static_cast<Scalar>(Scalar(2) - Scalar(1e-2)),              // TODO: change value
-            static_cast<Scalar>(asin((R(1, 0) - R(0, 1)) / Scalar(2))), // then
-            if_then_else(
-              internal::GE, R(1, 0), Scalar(0),
-              static_cast<Scalar>(acos(tr / Scalar(2))), // then
-              static_cast<Scalar>(-acos(tr / Scalar(2)))))));
-
-      //      const bool pos = (R (1, 0) > Scalar(0));
-      //      if (tr > Scalar(2))       theta = Scalar(0); // acos((3-1)/2)
-      //      else if (tr < Scalar(-2)) theta = (pos ? PI_value : -PI_value); // acos((-1-1)/2)
-      // Around 0, asin is numerically more stable than acos because
-      // acos(x) = PI/2 - x and asin(x) = x (the precision of x is not lost in PI/2).
-      //      else if (tr > Scalar(2) - 1e-2) theta = asin ((R(1,0) - R(0,1)) / Scalar(2));
-      //      else              theta = (pos ? acos (tr/Scalar(2)) : -acos(tr/Scalar(2)));
       assert(check_expression_if_real<Scalar>(theta == theta) && "theta is NaN"); // theta != NaN
       //      assert ((cos (theta) * R(0,0) + sin (theta) * R(1,0) > 0) &&
       //              (cos (theta) * R(1,0) - sin (theta) * R(0,0) < 1e-6));
@@ -318,33 +292,11 @@ namespace pinocchio
       const Scalar theta = atan2(sinTheta, cosTheta);
       assert(check_expression_if_real<Scalar>(fabs(sin(theta) - sinTheta) < 1e-8));
 
-      static const Scalar PI_value = PI<Scalar>();
-      static const Scalar PI_value_lower = PI_value - static_cast<Scalar>(1e-6);
-      using namespace internal;
-
-      //      const Scalar theta0 = atan2(q0(1), q0(0));
-      const Scalar abs_theta = fabs(theta);
-      out[0] = if_then_else(
-        LT, abs_theta, static_cast<Scalar>(1e-6),
-        static_cast<Scalar>((Scalar(1) - u) * q0[0] + u * q1[0]), // then
-        if_then_else(
-          LT, abs_theta, PI_value_lower, // else
-          static_cast<Scalar>(
-            (sin((Scalar(1) - u) * theta) / sinTheta) * q0[0]
-            + (sin(u * theta) / sinTheta) * q1[0]), // then
-          q0(0)                                     // cos(theta0) // else
-          ));
-
-      out[1] = if_then_else(
-        LT, abs_theta, static_cast<Scalar>(1e-6),
-        static_cast<Scalar>((Scalar(1) - u) * q0[1] + u * q1[1]), // then
-        if_then_else(
-          LT, abs_theta, PI_value_lower, // else
-          static_cast<Scalar>(
-            (sin((Scalar(1) - u) * theta) / sinTheta) * q0[1]
-            + (sin(u * theta) / sinTheta) * q1[1]), // then
-          q0(1)                                     // sin(theta0) // else
-          ));
+      // q0 rotated by u * theta: no singularity at 0 nor pi
+      Scalar s, c;
+      SINCOS(u * theta, &s, &c);
+      out[0] = c * q0[0] - s * q0[1];
+      out[1] = s * q0[0] + c * q0[1];
     }
 
     template<class Config_t>

@@ -7,7 +7,9 @@
 #include "pinocchio/multibody/liegroup.hpp"
 
 #include "pinocchio/multibody/joint.hpp"
+#include "pinocchio/math/multiprecision.hpp"
 
+#include <boost/multiprecision/cpp_dec_float.hpp>
 #include <boost/test/unit_test.hpp>
 #include <boost/utility/binary.hpp>
 #include <boost/algorithm/string.hpp>
@@ -1032,6 +1034,59 @@ BOOST_AUTO_TEST_CASE(test_liegroup_variant_comparison)
     VectorSpaceOperationTpl<1, double>(), VectorSpaceOperationTpl<Eigen::Dynamic, double>(1));
   test_liegroup_variant_not_equal(
     VectorSpaceOperationTpl<1, double>(), VectorSpaceOperationTpl<Eigen::Dynamic, double>(2));
+}
+
+template<typename MatrixLike, typename MatrixLikeMP>
+void check_vs_multiprecision(const MatrixLike & value, const MatrixLikeMP & ref)
+{
+  BOOST_CHECK((value - ref.template cast<double>()).cwiseAbs().maxCoeff() < 1e-13);
+}
+
+BOOST_AUTO_TEST_CASE(test_se2_small_angle_robustness)
+{
+  // Double against 50 digits, as test_small_angle_robustness in explog.cpp
+  typedef boost::multiprecision::number<
+    boost::multiprecision::cpp_dec_float<50>, boost::multiprecision::et_off>
+    mp;
+  typedef SpecialEuclideanOperationTpl<2, double> SE2;
+  typedef SpecialEuclideanOperationTpl<2, mp> SE2mp;
+  typedef Eigen::Matrix<mp, 2, 2> Matrix2mp;
+  typedef Eigen::Matrix<mp, 2, 1> Vector2mp;
+  typedef Eigen::Matrix<mp, 3, 1> Vector3mp;
+  typedef Eigen::Matrix<mp, 3, 3> Matrix3mp;
+
+  const Eigen::Vector2d v(Eigen::Vector2d::Random()), q0(Eigen::Vector2d::Random().normalized());
+  for (double t = 1e-12; t < PI<double>(); t *= 1.2)
+  {
+    const Eigen::Vector3d nu(v[0], v[1], t);
+    Eigen::Matrix2d R;
+    Eigen::Vector2d p;
+    Matrix2mp R_mp;
+    Vector2mp p_mp;
+    SE2::exp(nu, R, p);
+    SE2mp::exp(nu.cast<mp>(), R_mp, p_mp);
+    check_vs_multiprecision(p, p_mp);
+
+    R_mp = R.cast<mp>();
+    p_mp = p.cast<mp>();
+    Eigen::Vector3d l;
+    Vector3mp l_mp;
+    SE2::log(R, p, l);
+    SE2mp::log(R_mp, p_mp, l_mp);
+    check_vs_multiprecision(l, l_mp);
+    Eigen::Matrix3d J;
+    Matrix3mp J_mp;
+    SE2::Jlog(R, p, J);
+    SE2mp::Jlog(R_mp, p_mp, J_mp);
+    check_vs_multiprecision(J, J_mp);
+
+    const Eigen::Vector2d q1(R * q0);
+    Eigen::Vector2d q;
+    Vector2mp q_mp;
+    SpecialOrthogonalOperationTpl<2, double>().interpolate(q0, q1, .3, q);
+    SpecialOrthogonalOperationTpl<2, mp>().interpolate(q0.cast<mp>(), q1.cast<mp>(), mp(.3), q_mp);
+    check_vs_multiprecision(q, q_mp);
+  }
 }
 
 BOOST_AUTO_TEST_SUITE_END()
