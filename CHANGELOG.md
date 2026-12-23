@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-23
+
 ### Added
 - Make the spline joint (`JointModelSplineTpl`) mimicable: its configuration is mapped linearly by `JointModelMimicTpl` ([#2985] (https://github.com/stack-of-tasks/pinocchio/pull/2985))
 - Make joint with non constant motion subspace mimicale by updating it in `JointModelMimicTpl::calc`. It is now refreshed from the mimicking joint at every call. ([#2985] (https://github.com/stack-of-tasks/pinocchio/pull/2985))
@@ -1441,7 +1443,8 @@ The model can either be parsed from a URDF format or be created by appendending 
         • Fixed (concatenation of two consecutive bodies)
 
 
-[Unreleased]: https://github.com/stack-of-tasks/pinocchio/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/stack-of-tasks/pinocchio/compare/v4.2.0...HEAD
+[4.2.0]: https://github.com/stack-of-tasks/pinocchio/compare/v4.1.0...v4.2.0
 [4.1.0]: https://github.com/stack-of-tasks/pinocchio/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/stack-of-tasks/pinocchio/compare/v3.9.0...v4.0.0
 [3.9.0]: https://github.com/stack-of-tasks/pinocchio/compare/v3.8.0...v3.9.0
