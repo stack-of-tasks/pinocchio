@@ -196,17 +196,103 @@ namespace pinocchio
       }
 #endif
 
+      /// @brief MuJoCo contact filtering data of a geometry added to the geometry model
+      struct MjcfContactFilter
+      {
+        GeomIndex geomId;
+        // Names of the geometry and of its body in the MJCF file
+        std::string geomName;
+        std::string bodyName;
+        int contype;
+        int conaffinity;
+      };
+
+      /// @brief Check if a geometry is named in a contact pair
+      static bool isInContactPair(const MjcfGraph & currentGraph, const std::string & geomName)
+      {
+        for (const auto & contactPair : currentGraph.contactPairs)
+        {
+          if (contactPair.first == geomName || contactPair.second == geomName)
+            return true;
+        }
+        return false;
+      }
+
+      /// @brief Check if two bodies are excluded from collision checking by a contact exclude
+      static bool isExcludedBodyPair(
+        const MjcfGraph & currentGraph, const std::string & body1, const std::string & body2)
+      {
+        for (const auto & exclude : currentGraph.contactExcludes)
+        {
+          if (
+            (exclude.first == body1 && exclude.second == body2)
+            || (exclude.first == body2 && exclude.second == body1))
+            return true;
+        }
+        return false;
+      }
+
+      /// @brief Add the collision pairs checked by MuJoCo: the pairs allowed by
+      /// contype/conaffinity, body filtering and contact excludes, then the explicit contact pairs
+      /// (`<option>` flags and mocap bodies are not handled)
+      static void addCollisionPairsFromContactFilters(
+        const MjcfGraph & currentGraph,
+        const std::vector<MjcfContactFilter> & contactFilters,
+        GeometryModel & geomModel)
+      {
+        const MjcfGraph::Model & model = currentGraph.mjcfVisitor.model;
+        for (std::size_t i = 0; i < contactFilters.size(); ++i)
+        {
+          for (std::size_t j = i + 1; j < contactFilters.size(); ++j)
+          {
+            const MjcfContactFilter & g1 = contactFilters[i];
+            const MjcfContactFilter & g2 = contactFilters[j];
+            const JointIndex j1 = geomModel.geometryObjects[g1.geomId].parentJoint;
+            const JointIndex j2 = geomModel.geometryObjects[g2.geomId].parentJoint;
+
+            // Same body (or welded bodies, or both fixed to the universe)
+            if (j1 == j2)
+              continue;
+            // Parent and child bodies, unless the parent is the universe
+            if ((j2 != 0 && model.parents[j1] == j2) || (j1 != 0 && model.parents[j2] == j1))
+              continue;
+            // Bodies named in a contact exclude (bodies welded to them are not excluded)
+            if (isExcludedBodyPair(currentGraph, g1.bodyName, g2.bodyName))
+              continue;
+            if ((g1.contype & g2.conaffinity) || (g2.contype & g1.conaffinity))
+              geomModel.addCollisionPair(CollisionPair(g1.geomId, g2.geomId));
+          }
+        }
+
+        // Explicit contact pairs are added whatever the rules above. A pair naming a geometry that
+        // was not loaded is ignored.
+        const auto findGeom = [&contactFilters](const std::string & geomName) {
+          return std::find_if(
+            contactFilters.begin(), contactFilters.end(),
+            [&geomName](const MjcfContactFilter & g) { return g.geomName == geomName; });
+        };
+        for (const auto & contactPair : currentGraph.contactPairs)
+        {
+          const auto g1 = findGeom(contactPair.first);
+          const auto g2 = findGeom(contactPair.second);
+          if (g1 != contactFilters.end() && g2 != contactFilters.end())
+            geomModel.addCollisionPair(CollisionPair(g1->geomId, g2->geomId));
+        }
+      }
+
       /// @brief Add all geometries associated with a body
       /// @param currentBody Body from which geometries will be collected
       /// @param type Type of geometry to parse (COLLISION or VISUAL)
       /// @param geomModel geometry model to fill
       /// @param meshLoader mesh loader from coal
+      /// @param contactFilters receives the contact filtering data of each added geometry
       static void addLinksToGeomModel(
         const MjcfBody & currentBody,
         const MjcfGraph & currentGraph,
         GeometryModel & geomModel,
         ::coal::MeshLoaderPtr & meshLoader,
         const GeometryType & type,
+        std::vector<MjcfContactFilter> & contactFilters,
         bool isWorldBody = false)
       {
         const std::string & bodyName = currentBody.bodyName;
@@ -232,7 +318,10 @@ namespace pinocchio
         {
           std::string meshPath = "";
           Eigen::Vector3d meshScale(Eigen::Vector3d::Ones());
-          if (isType(geom, type))
+          // A geometry named in a contact pair is a collision geometry, whatever its masks
+          if (
+            isType(geom, type)
+            || (type == COLLISION && isInContactPair(currentGraph, geom.geomName)))
           {
             const GeometryObject::CollisionGeometryPtr geometry =
               retrieveCollisionGeometry(meshLoader, geom, currentGraph, meshPath, meshScale);
@@ -282,7 +371,12 @@ namespace pinocchio
             GeometryObject geometry_object(
               geometry_object_name, frame.parentJoint, frame_id, geomPlacement, geometry, meshPath,
               meshScale, overrideMaterial, meshColor, texturePath);
-            geomModel.addGeometryObject(geometry_object);
+            const GeomIndex geomId = geomModel.addGeometryObject(geometry_object);
+            if (type == COLLISION)
+              // In MJCF, the world body is named world
+              contactFilters.push_back(
+                {geomId, geom.geomName, isWorldBody ? "world" : bodyName, geom.contype,
+                 geom.conaffinity});
             ++objectId;
           }
         }
@@ -613,13 +707,16 @@ namespace pinocchio
           meshLoader = std::make_shared<coal::MeshLoader>(coal::MeshLoader());
 #endif // ifdef PINOCCHIO_WITH_COLLISION
 
-        addLinksToGeomModel(worldBody, *this, geomModel, meshLoader, type, true);
+        std::vector<MjcfContactFilter> contactFilters;
+        addLinksToGeomModel(worldBody, *this, geomModel, meshLoader, type, contactFilters, true);
         for (const auto & entry : bodiesList)
         {
           const MjcfBody & currentBody = mapOfBodies.at(entry);
 
-          addLinksToGeomModel(currentBody, *this, geomModel, meshLoader, type);
+          addLinksToGeomModel(currentBody, *this, geomModel, meshLoader, type, contactFilters);
         }
+
+        addCollisionPairsFromContactFilters(*this, contactFilters, geomModel);
       }
     } // namespace details
   } // namespace mjcf
