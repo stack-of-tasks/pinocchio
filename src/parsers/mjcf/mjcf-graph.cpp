@@ -378,8 +378,13 @@ namespace pinocchio
 
           double angle = axis_angle(3);
 
-          Eigen::AngleAxisd angleAxis(compilerInfo.convertAngle(angle), axis_angle.head(3));
-          placement.rotation() = angleAxis.toRotationMatrix();
+          const Eigen::Vector3d axis = axis_angle.head(3);
+          const double axis_norm = axis.norm();
+          if (axis_norm > 0.)
+          {
+            Eigen::AngleAxisd angleAxis(compilerInfo.convertAngle(angle), axis / axis_norm);
+            placement.rotation() = angleAxis.toRotationMatrix();
+          }
         }
         // Euler Angles
         else if ((rot_s = el.get_optional<std::string>("<xmlattr>.euler")))
