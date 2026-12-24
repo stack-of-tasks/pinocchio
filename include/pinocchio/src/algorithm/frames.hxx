@@ -330,7 +330,7 @@ namespace pinocchio
       const Motion & v_joint = data.v[joint_id];
       const Motion v_frame = frame.placement.actInv(v_joint);
 
-      const int colRef = nv(model.joints[joint_id]) + idx_v(model.joints[joint_id]) - 1;
+      const int colRef = model.nvExtendeds[joint_id] + model.idx_vExtendeds[joint_id] - 1;
       for (Eigen::Index j = colRef; j >= 0; j = data.parents_fromRow[(size_t)j])
       {
         typedef typename Data::Matrix6x::ColXpr ColXprIn;
@@ -339,7 +339,7 @@ namespace pinocchio
         typedef typename Matrix6xLike::ColXpr ColXprOut;
         typedef MotionRef<ColXprOut> MotionOut;
         MotionIn v_in(data.J.col(j));
-        MotionOut v_out(dJ.col(j));
+        MotionOut v_out(dJ.col(data.idx_vExtended_to_idx_v_fromRow[(size_t)j]));
 
         v_out -= v_frame.cross(oMframe.actInv(v_in));
       }
@@ -347,7 +347,7 @@ namespace pinocchio
     }
     case LOCAL_WORLD_ALIGNED: {
       const Motion & ov_joint = data.ov[joint_id];
-      const int colRef = nv(model.joints[joint_id]) + idx_v(model.joints[joint_id]) - 1;
+      const int colRef = model.nvExtendeds[joint_id] + model.idx_vExtendeds[joint_id] - 1;
       for (Eigen::Index j = colRef; j >= 0; j = data.parents_fromRow[(size_t)j])
       {
         typedef typename Data::Matrix6x::ColXpr ColXprIn;
@@ -356,7 +356,7 @@ namespace pinocchio
         typedef typename Matrix6xLike::ColXpr ColXprOut;
         typedef MotionRef<ColXprOut> MotionOut;
         MotionIn v_in(data.J.col(j));
-        MotionOut v_out(dJ.col(j));
+        MotionOut v_out(dJ.col(data.idx_vExtended_to_idx_v_fromRow[(size_t)j]));
 
         v_out.linear() -=
           Vector3(ov_joint.linear() + ov_joint.angular().cross(oMframe.translation()))
