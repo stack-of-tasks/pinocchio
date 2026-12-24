@@ -690,7 +690,8 @@ BOOST_AUTO_TEST_CASE(test_frame_jacobian_time_variation_mimic)
 
     MatrixXd dJ = MatrixXd::Zero(6, mimic.nv);
     getFrameJacobianTimeVariation(mimic, data, fid, LOCAL_WORLD_ALIGNED, dJ);
-    const Vector3d lwa_ref = getFrameClassicalAcceleration(mimic, ref, fid, LOCAL_WORLD_ALIGNED).linear();
+    const Vector3d lwa_ref =
+      getFrameClassicalAcceleration(mimic, ref, fid, LOCAL_WORLD_ALIGNED).linear();
     BOOST_CHECK((dJ * v).head<3>().isApprox(lwa_ref, 1e-10));
 
     dJ.setZero();
