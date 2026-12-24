@@ -2005,4 +2005,56 @@ BOOST_AUTO_TEST_CASE(test_site_attached_to_fixed_body)
   BOOST_CHECK(site_2.placement.translation().isApprox(Eigen::Vector3d(0, 0, -1.)));
 }
 
+BOOST_AUTO_TEST_CASE(test_axisangle_non_unit_axis)
+{
+  const double axes[] = {-0.5, -1.0, -2.0};
+  const Eigen::Vector3d expected_tip(0., 0.1, 0.);
+
+  for (double ax : axes)
+  {
+    const std::string xmlData(
+      "<mujoco model=\"test\">\n"
+      "  <compiler angle=\"radian\" autolimits=\"true\"/>\n"
+      "  <worldbody>\n"
+      "    <body name=\"part\" axisangle=\"" + std::to_string(ax) + " 0 0 1.5707963267948966\">\n"
+      "      <joint name=\"j\"/>\n"
+      "      <body name=\"tip\" pos=\"0 0 .1\"/>\n"
+      "      <inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\".03 .03 .02\"/>\n"
+      "    </body>\n"
+      "  </worldbody>\n"
+      "</mujoco>");
+
+    auto namefile = createTempFile(xmlData);
+    pinocchio::Model model;
+    pinocchio::mjcf::buildModel(namefile.name(), model);
+    pinocchio::Data data(model);
+    pinocchio::framesForwardKinematics(model, data, pinocchio::neutral(model));
+
+    const auto & oMf = data.oMf[model.getFrameId("tip")];
+    BOOST_CHECK(oMf.translation().isApprox(expected_tip, 1e-9));
+    BOOST_CHECK_CLOSE(oMf.rotation().determinant(), 1.0, 1e-7);
+    BOOST_CHECK((oMf.rotation().transpose() * oMf.rotation()).isIdentity(1e-9));
+  }
+
+  // Zero-length axis leaves rotation as identity instead of producing NaN
+  const std::string zeroXml(
+    "<mujoco model=\"test\">\n"
+    "  <compiler angle=\"radian\" autolimits=\"true\"/>\n"
+    "  <worldbody>\n"
+    "    <body name=\"part\" axisangle=\"0 0 0 1.5707963267948966\">\n"
+    "      <joint name=\"j\"/>\n"
+    "      <inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\".03 .03 .02\"/>\n"
+    "    </body>\n"
+    "  </worldbody>\n"
+    "</mujoco>");
+  auto zerofile = createTempFile(zeroXml);
+  pinocchio::Model zero_model;
+  pinocchio::mjcf::buildModel(zerofile.name(), zero_model);
+  pinocchio::Data zero_data(zero_model);
+  pinocchio::framesForwardKinematics(zero_model, zero_data, pinocchio::neutral(zero_model));
+  const auto & R = zero_data.oMf[zero_model.getFrameId("part")].rotation();
+  BOOST_CHECK(R.allFinite());
+  BOOST_CHECK(R.isIdentity(1e-9));
+}
+
 BOOST_AUTO_TEST_SUITE_END()
