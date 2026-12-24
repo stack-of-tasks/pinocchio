@@ -654,6 +654,52 @@ BOOST_AUTO_TEST_CASE(test_frame_jacobian_time_variation)
   }
 }
 
+BOOST_AUTO_TEST_CASE(test_frame_jacobian_time_variation_mimic)
+{
+  using namespace Eigen;
+  using namespace pinocchio;
+
+  Model full;
+  const SE3 tip(SE3::Matrix3::Identity(), SE3::Vector3(0.1, 0.0, 0.0));
+  const JointIndex a = full.addJoint(0, JointModelRY(), SE3::Identity(), "a");
+  full.addFrame(Frame("a_tip", a, 0, tip, OP_FRAME));
+  const JointIndex b = full.addJoint(0, JointModelRY(), SE3::Identity(), "b");
+  full.addFrame(Frame("b_tip", b, 0, tip, OP_FRAME));
+  const JointIndex c = full.addJoint(0, JointModelRZ(), SE3::Identity(), "c");
+  full.addFrame(Frame("c_tip", c, 0, tip, OP_FRAME));
+
+  Model mimic;
+  transformJointIntoMimic(full, full.getJointId("a"), full.getJointId("b"), 1.0, 0.0, mimic);
+
+  const char * names[2] = {"c", "b"};
+  for (const char * name : names)
+  {
+    const FrameIndex fid = mimic.getFrameId(std::string(name) + "_tip");
+    const VectorXd q = neutral(mimic);
+    VectorXd v = VectorXd::Zero(mimic.nv);
+    if (std::string(name) == "c")
+      v[mimic.nv - 1] = 1.0;
+    else
+      v.head(mimic.nv - 1).setOnes();
+
+    Data data(mimic), ref(mimic);
+    computeJointJacobiansTimeVariation(mimic, data, q, v);
+    updateFramePlacements(mimic, data);
+    forwardKinematics(mimic, ref, q, v, VectorXd::Zero(mimic.nv));
+    updateFramePlacements(mimic, ref);
+
+    MatrixXd dJ = MatrixXd::Zero(6, mimic.nv);
+    getFrameJacobianTimeVariation(mimic, data, fid, LOCAL_WORLD_ALIGNED, dJ);
+    const Vector3d lwa_ref = getFrameClassicalAcceleration(mimic, ref, fid, LOCAL_WORLD_ALIGNED).linear();
+    BOOST_CHECK((dJ * v).head<3>().isApprox(lwa_ref, 1e-10));
+
+    dJ.setZero();
+    getFrameJacobianTimeVariation(mimic, data, fid, LOCAL, dJ);
+    const Motion local_ref = getFrameAcceleration(mimic, ref, fid, LOCAL);
+    BOOST_CHECK(Motion(dJ * v).isApprox(local_ref, 1e-10));
+  }
+}
+
 BOOST_AUTO_TEST_CASE(test_supported_inertia_and_force)
 {
   using namespace Eigen;
