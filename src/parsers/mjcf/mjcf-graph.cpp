@@ -155,9 +155,9 @@ namespace pinocchio
         ret.maxConfig = Vector::Constant(Nq, 1.01);
         ret.minConfig = Vector::Constant(Nq, -1.01);
         ret.configLimitMargin = Vector::Constant(Nq, 0.);
-        ret.maxDryFriction = Vector::Constant(Nv, 0.);
-        ret.minDryFriction = Vector::Constant(Nv, 0.);
-        ret.damping = Vector::Constant(Nv, 0.);
+        ret.maxDryFriction = Vector::Constant(Nv, maxDryFriction[0]);
+        ret.minDryFriction = Vector::Constant(Nv, minDryFriction[0]);
+        ret.damping = Vector::Constant(Nv, damping[0]);
         ret.armature = Vector::Constant(Nv, armature[0]);
         ret.springStiffness = springStiffness;
         ret.springReference = springReference;

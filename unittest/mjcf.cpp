@@ -2005,4 +2005,59 @@ BOOST_AUTO_TEST_CASE(test_site_attached_to_fixed_body)
   BOOST_CHECK(site_2.placement.translation().isApprox(Eigen::Vector3d(0, 0, -1.)));
 }
 
+BOOST_AUTO_TEST_CASE(test_multidof_damping_and_friction)
+{
+  struct Case
+  {
+    const char * jointType;
+    int expectedNv;
+    bool useClass;
+    double damping, friction, armature;
+  };
+  const Case cases[] = {
+    {"hinge", 1, false, 2.5, 0.35, 0.2},
+    {"ball", 3, false, 2.5, 0.35, 0.2},
+    {"free", 6, false, 2.5, 0.35, 0.2},
+    {"hinge", 1, true, 1.5, 0.2, 0.1},
+    {"ball", 3, true, 1.5, 0.2, 0.1},
+    {"free", 6, true, 1.5, 0.2, 0.1},
+  };
+
+  for (const Case & c : cases)
+  {
+    std::string xmlData = "<mujoco model=\"test\">\n"
+                          "  <compiler angle=\"radian\" autolimits=\"true\"/>\n";
+    if (c.useClass)
+    {
+      xmlData += "  <default class=\"p\">\n"
+                 "    <joint armature=\"0.1\" frictionloss=\"0.2\" damping=\"1.5\"/>\n"
+                 "  </default>\n"
+                 "  <worldbody><body name=\"part\" pos=\"0 0 1\">"
+                 "<joint name=\"j\" type=\"" + std::string(c.jointType) + "\" class=\"p\"/>"
+                 "<inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\"0.03 0.03 0.02\"/>"
+                 "</body></worldbody></mujoco>";
+    }
+    else
+    {
+      xmlData += "  <worldbody><body name=\"part\" pos=\"0 0 1\">"
+                 "<joint name=\"j\" type=\"" + std::string(c.jointType) + "\" "
+                 "armature=\"0.2\" frictionloss=\"0.35\" damping=\"2.5\"/>"
+                 "<inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\"0.03 0.03 0.02\"/>"
+                 "</body></worldbody></mujoco>";
+    }
+
+    auto namefile = createTempFile(xmlData);
+    pinocchio::Model model;
+    pinocchio::mjcf::buildModel(namefile.name(), model);
+
+    BOOST_REQUIRE_EQUAL(model.nv, c.expectedNv);
+    BOOST_CHECK(model.damping.isApprox(Eigen::VectorXd::Constant(c.expectedNv, c.damping)));
+    BOOST_CHECK(
+      model.upperDryFrictionLimit.isApprox(Eigen::VectorXd::Constant(c.expectedNv, c.friction)));
+    BOOST_CHECK(
+      model.lowerDryFrictionLimit.isApprox(Eigen::VectorXd::Constant(c.expectedNv, -c.friction)));
+    BOOST_CHECK(model.armature.isApprox(Eigen::VectorXd::Constant(c.expectedNv, c.armature)));
+  }
+}
+
 BOOST_AUTO_TEST_SUITE_END()
