@@ -2016,13 +2016,15 @@ BOOST_AUTO_TEST_CASE(test_axisangle_non_unit_axis)
       "<mujoco model=\"test\">\n"
       "  <compiler angle=\"radian\" autolimits=\"true\"/>\n"
       "  <worldbody>\n"
-      "    <body name=\"part\" axisangle=\"" + std::to_string(ax) + " 0 0 1.5707963267948966\">\n"
-      "      <joint name=\"j\"/>\n"
-      "      <body name=\"tip\" pos=\"0 0 .1\"/>\n"
-      "      <inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\".03 .03 .02\"/>\n"
-      "    </body>\n"
-      "  </worldbody>\n"
-      "</mujoco>");
+      "    <body name=\"part\" axisangle=\""
+      + std::to_string(ax)
+      + " 0 0 1.5707963267948966\">\n"
+        "      <joint name=\"j\"/>\n"
+        "      <body name=\"tip\" pos=\"0 0 .1\"/>\n"
+        "      <inertial mass=\"1\" pos=\"0 0 0\" diaginertia=\".03 .03 .02\"/>\n"
+        "    </body>\n"
+        "  </worldbody>\n"
+        "</mujoco>");
 
     auto namefile = createTempFile(xmlData);
     pinocchio::Model model;
