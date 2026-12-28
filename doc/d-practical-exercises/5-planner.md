@@ -147,7 +147,7 @@ In the second case, the connected components that can be connected are
 also merged.
 
 A graph structure with connected components is
-[provided here](graph_8py_source.html).
+[provided here](graph.py).
 
 #### Question 4
 Implement a `visibilityPRM` that takes in argument two
@@ -157,7 +157,7 @@ can be connected to `qstart`. The graph must also be returned -- no fancy
 Pinocchio algorithm is needed here.
 
 The PRM can be visualized in Gepetto-viewer using the function
-`display_prm` [provided here](prm__display_8py_source.html).
+`display_prm` [provided here](prm_display.py).
 
 ## 5.4) Searching a path in the roadmap
 
@@ -205,7 +205,7 @@ configuration starting by qstart and ending by qgoal -- no Pinocchio
 method is needed here.
 
 The sampled path can be displayed in Gepetto-viewer using the function
-`displayPath` [provided here](prm__display_8py_source.html).
+`displayPath` [provided here](prm_display.py).
 
 #### Question 7
 Implement the `shortcut` algorithm that tries to randomly

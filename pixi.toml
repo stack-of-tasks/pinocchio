@@ -1,6 +1,6 @@
 [workspace]
 name = "pinocchio"
-version = "4.1.0"
+version = "4.2.0"
 description = "A fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives"
 platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]

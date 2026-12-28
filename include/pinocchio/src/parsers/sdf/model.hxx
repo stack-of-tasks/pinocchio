@@ -307,8 +307,7 @@ namespace pinocchio
         ///        The function returns an exception as soon as a necessary Inertia or Joint
         ///        information are missing.
         ///
-        /// \param[in] link The current SDF link.
-        /// \param[in] model The model where the link must be added.
+        /// \param[in] jointElement The current SDF joint.
         ///
         void recursiveFillModel(const ::sdf::ElementPtr jointElement)
         {

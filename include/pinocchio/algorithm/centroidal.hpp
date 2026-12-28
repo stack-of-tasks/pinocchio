@@ -40,7 +40,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \returns The centroidal momenta (stored in data.hg), center of mass (stored in data.com[0])
   /// and velocity of center of mass (stored in data.vcom[0])
@@ -61,7 +61,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///
@@ -90,7 +90,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \returns The centroidal momenta time derivative (stored in data.dhg), centroidal momemta
   /// (stored in data.hg),
@@ -116,7 +116,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] a The joint acceleration vector (dim model.nv).
@@ -151,7 +151,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///
@@ -179,7 +179,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   ///
   /// \return The Centroidal Momentum Matrix Ag.
@@ -209,7 +209,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///
@@ -239,7 +239,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   ///

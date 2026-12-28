@@ -19,6 +19,7 @@ namespace pinocchio
     /** \brief Create a 6-DOF kinematic chain shoulder-elbow-wrist.
      *
      * \param model: model, typically given empty, where the kinematic chain is added.
+     * \param mimic: if True, the last joint mimics the previous one.
      */
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
     void
@@ -27,7 +28,8 @@ namespace pinocchio
 #ifdef PINOCCHIO_WITH_COLLISION
     /** \brief Create the geometries on top of the kinematic model created by manipulator function.
      *
-     * \param model, const, kinematic chain typically produced by the function manipulator(model).
+     * \param[in] model kinematic chain typically produced by the function manipulator(model).
+     * \param[in,out] geom geometry model where the geometries are added.
      * \warning this method is expecting specific namings of the kinematic chain, use it with care
      * not using after manipulator(model).
      */
@@ -54,7 +56,8 @@ namespace pinocchio
 #ifdef PINOCCHIO_WITH_COLLISION
     /** \brief Create the geometries on top of the kinematic model created by humanoid function.
      *
-     * \param model, const, kinematic chain typically produced by the function humanoid(model).
+     * \param[in] model kinematic chain typically produced by the function humanoid(model).
+     * \param[in,out] geom geometry model where the geometries are added.
      * \warning this method is expecting specific namings of the kinematic chain, use it with care
      * not using after humanoid(model).
      */
@@ -73,6 +76,7 @@ namespace pinocchio
      * \param usingFF: if True, implement the chain with a plain JointModelFreeFloating; if False,
      * uses a composite joint translation + roll-pitch-yaw.
      * This changes the size of the configuration space (33 vs 32).
+     * \param mimic: if True, the last joint mimics the previous one.
      */
     template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
     void humanoidRandom(

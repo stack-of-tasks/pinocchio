@@ -45,7 +45,7 @@ while keeping a constant rotation of the foot.
 
 The input of the walk generation algorithm is a sequence of steps with a
 given timing. This input will be represented by two sequences as in the
-examples below. The class `FootSteps` [provided here](foot__steps_8py_source.html)
+examples below. The class `FootSteps` [provided here](foot_steps.py)
 can be used to define, store and access to the footstep plan.
 
 ```py
@@ -135,7 +135,7 @@ center of mass by optimal control.
 
 To write the underlying optimization problem, you can use a factor
 graph. A simple implementation is available in
-[this file](factor_8py_source.html). An example of use is
+[this file](factor.py). An example of use is
 the following. Try to guess the solution before executing it.
 
 ```py

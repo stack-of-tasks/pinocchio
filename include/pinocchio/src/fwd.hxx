@@ -151,7 +151,7 @@ namespace pinocchio
     };
 
     /**
-     * @brief Helper variable template for @ref is_specialization_of.
+     * @brief Helper variable template for `is_specialization_of`.
      *
      * Provides a `constexpr bool` that simplifies access to the result of
      * `is_specialization_of<T, Template>::value`.

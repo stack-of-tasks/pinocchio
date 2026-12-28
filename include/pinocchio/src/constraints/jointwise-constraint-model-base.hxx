@@ -91,11 +91,11 @@ namespace pinocchio
     /// constraint multipliers on the joint torque.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] constraint_forces Input constraint forces (Lagrange multipliers) associated with
     /// the constraint.
-    /// \param[out] joint_torques Output joint torques associated with the model.
+    /// \param[in,out] joint_torques Output joint torques associated with the model.
     ///
     /// \note The results will be added to the joint_torques ouput argument.
     template<
@@ -118,7 +118,7 @@ namespace pinocchio
     /// This operation corresponds to the dual mapping wrt mapConstraintForcesToJointTorques.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] joint_generalized_velocity Input joint motions associated with the model.
     /// \param[out] constraint_motions Output constraint motions.

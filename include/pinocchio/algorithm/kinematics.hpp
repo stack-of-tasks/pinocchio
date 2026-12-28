@@ -34,7 +34,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \remarks This algorithm may be useful to call to update global joint placement
   ///         after calling pinocchio::rnea, pinocchio::aba, etc for example.
@@ -51,7 +51,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   ///
   template<
@@ -73,7 +73,7 @@ namespace pinocchio
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v The joint velocity (vector dim model.nv).
   ///
@@ -98,7 +98,7 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint acceleration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (vector dim model.nq).
   /// \param[in] v The joint velocity (vector dim model.nv).
   /// \param[in] a The joint acceleration (vector dim model.nv).
@@ -124,7 +124,7 @@ namespace pinocchio
    * LOCAL convention as well.
    *
    * @param[in] model         The kinematic model
-   * @param[in] data          Data associated to model
+   * @param data          Data associated to model
    * @param[in] jointIdRef    Id of the reference joint
    * @param[in] jointIdTarget Id of the target joint
    * @param[in] convention Convention to use (computation is done using data.liMi if LOCAL, and
@@ -149,7 +149,7 @@ namespace pinocchio
    * values in data structure.
    *
    * @param[in] model     The kinematic model
-   * @param[in] data      Data associated to model
+   * @param data      Data associated to model
    * @param[in] jointId   Id of the joint
    * @param[in] rf        Reference frame in which the velocity is expressed.
    *
@@ -170,7 +170,7 @@ namespace pinocchio
    * acceleration values in data structure.
    *
    * @param[in] model     The kinematic model
-   * @param[in] data      Data associated to model
+   * @param data      Data associated to model
    * @param[in] jointId   Id of the joint
    * @param[in] rf        Reference frame in which the acceleration is expressed.
    *
@@ -192,7 +192,7 @@ namespace pinocchio
    * velocity and acceleration values in data structure.
    *
    * @param[in] model     The kinematic model
-   * @param[in] data      Data associated to model
+   * @param data      Data associated to model
    * @param[in] jointId   Id of the joint
    * @param[in] rf        Reference frame in which the acceleration is expressed.
    *

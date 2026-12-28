@@ -39,13 +39,11 @@ namespace pinocchio
   /// \tparam TangentVectorType2 Type of the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] convention Convention to use.
-  ///
-  /// \note When running in LOCAL convention data.f can be leaved in an inconsistent state.
   ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
@@ -74,15 +72,13 @@ namespace pinocchio
   /// \tparam ForceDerived Type of the external forces.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] fext Vector of external forces expressed in the local frame of the joints (dim
   /// model.njoints)
   /// \param[in] convention Convention to use.
-  ///
-  /// \note When running in LOCAL convention data.f can be leaved in an inconsistent state.
   ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
@@ -112,7 +108,7 @@ namespace pinocchio
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   ///
   /// \return The inverse of the joint space inertia matrix stored in data.Minv.
@@ -136,7 +132,7 @@ namespace pinocchio
   /// \tparam JointCollection Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   ///
   /// \return The inverse of the joint space inertia matrix stored in data.ddq.
   ///

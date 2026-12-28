@@ -26,6 +26,7 @@ namespace pinocchio
     /// @brief  Build a pinocchio model based on the graph that was built previously, that allows
     /// to have a root_joint.
     ///
+    /// @param g The graph to build the model from
     /// @param root_body First body to add to the model
     /// @param root_position position of said body wrt to the universe
     /// @param root_joint joint that will append to the root_body. by default, it will be fixed
@@ -42,12 +43,13 @@ namespace pinocchio
     /// @brief  Build a pinocchio model based on the graph that was built previously, that allows
     /// to have a root_joint.
     ///
+    /// @param g The graph to build the model from
     /// @param root_body First body to add to the model
     /// @param root_position position of said body wrt to the universe
     /// @param root_joint joint that will append to the root_body. by default, it will be fixed
     /// @param root_joint_name name of the first joint in the model
     ///
-    /// @return A structure with a pinocchio \ref Model and information about how it has been
+    /// @return A structure with a pinocchio \ref ModelTpl and information about how it has been
     /// built.
     PINOCCHIO_PARSERS_DLLAPI BuildModelWithBuildInfoReturn buildModelWithBuildInfo(
       const ModelGraph & g,

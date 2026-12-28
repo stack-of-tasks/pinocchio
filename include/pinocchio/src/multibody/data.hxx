@@ -661,6 +661,7 @@ namespace pinocchio
     /// \brief Default constructor of pinocchio::Data from a pinocchio::Model.
     ///
     /// \param[in] model The model structure of the rigid body system.
+    /// \param[in] allocation The data allocation strategy
     ///
     explicit DataTpl(
       const Model & model, const DataAllocationOption allocation = DataAllocationOption::ALL);
@@ -962,8 +963,7 @@ namespace pinocchio
 
       JointIndex first_non_mimic_parent_id = parent;
       while (first_non_mimic_parent_id > 0
-             && boost::get<JointModelMimicTpl<Scalar, Options, JointCollectionTpl>>(
-               &model.joints[first_non_mimic_parent_id]))
+             && details::getJointModelMimic(model.joints[first_non_mimic_parent_id]))
       {
         first_non_mimic_parent_id = model.parents[first_non_mimic_parent_id];
       }
@@ -977,8 +977,7 @@ namespace pinocchio
 
       JointIndex first_mimic_parent_id = parent;
       while (first_mimic_parent_id > 0
-             && !boost::get<JointModelMimicTpl<Scalar, Options, JointCollectionTpl>>(
-               &model.joints[first_mimic_parent_id]))
+             && !details::getJointModelMimic(model.joints[first_mimic_parent_id]))
       {
         first_mimic_parent_id = model.parents[first_mimic_parent_id];
       }

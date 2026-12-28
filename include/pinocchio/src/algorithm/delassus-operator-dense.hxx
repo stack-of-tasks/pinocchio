@@ -36,7 +36,8 @@ namespace pinocchio
     typedef const typename VectorStorage::ConstMapType getComplianceReturnType;
   };
 
-  /// \brief \copydoc Unsafe<DelassusOperatorBase>>
+  /// \brief Unsafe version of DelassusOperatorDenseTpl.
+  /// Allows direct access to protected members for expert users.
   template<
     typename _Scalar,
     int _Options,

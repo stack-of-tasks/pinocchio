@@ -151,7 +151,7 @@ is in R^6 and is not subject to any constraint. The model of UR5 is
 described in a URDF file, with the visuals of the bodies of the robot
 being described as meshed (i.e. polygon soups) using the Collada format
 ".dae". Both the URDF and the DAE files are available in the package
-`robotpkg-example-robot-data'
+`robotpkg-example-robot-data`
 
 ### Exploring the model
 

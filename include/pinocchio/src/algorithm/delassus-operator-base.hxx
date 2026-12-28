@@ -297,7 +297,7 @@ namespace pinocchio
 
     /// \brief Fills input matrix with the dense representation of the Delassus.
     ///
-    /// \param[in] res The matrix to fill with the dense representation of the Delassus.
+    /// \param[out] res The matrix to fill with the dense representation of the Delassus.
     /// \param[in] enforce_symmetry If true, the output matrix is symmetrized (default false).
     /// \param[in] with_damping If true, the numerical damping is taken into account (default true).
     template<typename MatrixType>
@@ -323,7 +323,7 @@ namespace pinocchio
     /// \brief Fills input matrix with the dense representation of the Delassus.
     /// The numerical damping is NOT taken into account here.
     ///
-    /// \param[in] res The matrix to fill with the dense representation of the Delassus.
+    /// \param[out] res The matrix to fill with the dense representation of the Delassus.
     /// \param[in] enforce_symmetry If true, the output matrix is symmetrized (default false).
     template<typename MatrixType>
     void

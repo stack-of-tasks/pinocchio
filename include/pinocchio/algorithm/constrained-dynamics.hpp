@@ -50,7 +50,7 @@ namespace pinocchio
   /// \tparam Allocator Allocator class for the std::vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] contact_models Vector of contact information related to the problem.
   /// \param[in] contact_datas Vector of contact data.
   ///
@@ -95,13 +95,13 @@ namespace pinocchio
   /// \tparam Allocator Allocator class for the std::vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] v The joint velocity (size model.nv).
   /// \param[in] tau The joint torque vector (size model.nv).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_datas Vector of contact data.
-  /// \param[in] settings Proximal settings (mu, accuracy and maximal number of iterations).
+  /// \param[in,out] contact_datas Vector of contact data.
+  /// \param[in,out] settings Proximal settings (mu, accuracy and maximal number of iterations).
   ///
   /// \note A hint: a typical value for mu is 1e-12 when two contact constraints are redundant.
   ///
@@ -157,12 +157,12 @@ namespace pinocchio
   /// \tparam Allocator Allocator class for the std::vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration (size model.nq).
   /// \param[in] v The joint velocity (size model.nv).
   /// \param[in] tau The joint torque vector (size model.nv).
   /// \param[in] contact_models Vector of contact models.
-  /// \param[in] contact_datas Vector of contact data.
+  /// \param[in,out] contact_datas Vector of contact data.
   ///
   /// \return A reference to the joint acceleration stored in data.ddq. The Lagrange Multipliers
   /// linked to the contact forces are available throw data.lambda_c vector.

@@ -38,6 +38,7 @@ namespace pinocchio
     /// \param[in] model_ptr pointer to the model.
     /// \param[in] geometry_model_ptr pointer to the geometry model.
     /// \param[in] geometry_data_ptr pointer to the geometry data.
+    /// \param[in] filter filter selecting the geometry objects to consider.
     ///
     BroadPhaseManagerTpl(
       const Model * model_ptr,

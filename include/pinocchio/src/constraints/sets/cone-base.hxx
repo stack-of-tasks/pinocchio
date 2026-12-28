@@ -63,7 +63,7 @@ namespace pinocchio
     // IMPLEMENTATIONS OF BASE METHODS
     // -------------------------------
 
-    /// \copydoc Base::scaledProj
+    /// \copydoc Base::scaledProject
     template<typename VectorLikeIn, typename VectorLikeIn2, typename VectorLikeOut>
     void scaledProjectImpl(
       const Eigen::MatrixBase<VectorLikeIn> & x,

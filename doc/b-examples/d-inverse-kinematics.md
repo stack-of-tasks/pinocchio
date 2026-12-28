@@ -56,7 +56,7 @@ Otherwise, we search for another configuration trying to reduce the error.
 We start by computing the Jacobian in the joint frame:
 \skipline J
 
-To get the proper Jacobian of our task, we should include a call to the \ref Jlog6 function (see *e.g.* [this note](https://scaron.info/robotics/jacobian-of-a-kinematic-task-and-derivatives-on-manifolds.html) for derivation details):
+To get the proper Jacobian of our task, we should include a call to the \ref pinocchio::Jlog6 "Jlog6" function (see *e.g.* [this note](https://scaron.info/robotics/jacobian-of-a-kinematic-task-and-derivatives-on-manifolds.html) for derivation details):
 \skipline J
 
 Next, we can compute the evolution of the configuration by solving the inverse kinematics.
@@ -86,7 +86,7 @@ The equivalent C++ implemetation is given below
 The code follows exactly the same steps as Python.
 Apart from the usual syntactic discrepancies between Python and C++, we can identify two major differences.
 The first one concerns the Jacobian computation. In C++, you need to pre-allocate its memory space, set it to zero, and pass it as an input
-\skip J(6,model.nv)
+\skip J(6, model.nv)
 \until setZero
 
 \skip computeJointJacobian

@@ -359,12 +359,13 @@ namespace pinocchio
     /// \brief Solve the constrained problem composed of problem data (G,g,constraint_models,
     /// constraint_datas).
     ///
-    /// \param[in] G Symmetric PSD matrix representing the Delassus of the constraint problem.
+    /// \param[in,out] delassus Symmetric PSD matrix representing the Delassus of the constraint
+    /// problem.
     /// \param[in] g Free constraint acceleration or velocity associted with the constraint problem.
     /// \param[in] constraint_models Vector of constraint models.
     /// \param[in] constraint_datas Vector of constraint datas.
     /// \param[in] settings Settings for the solver.
-    /// \param[in/out] result Solution to the constraint problem. Also contains the warmstart to
+    /// \param[in,out] result Solution to the constraint problem. Also contains the warmstart to
     /// solve the problem.
     ///
     /// \returns True if the problem has converged.

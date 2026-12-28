@@ -90,7 +90,7 @@ namespace pinocchio
    * values in data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  joint_id    Id of the parent joint
    * @param[in]  placement   frame placement with respect to the parent joint
    * @param[in]  rf          Reference frame in which the velocity is expressed.
@@ -114,7 +114,7 @@ namespace pinocchio
    * values in data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the velocity is expressed.
    *
@@ -142,7 +142,7 @@ namespace pinocchio
    * acceleration values in data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  joint_id    Id of the parent joint
    * @param[in]  placement   frame placement with respect to the parent joint
    * @param[in]  rf          Reference frame in which the acceleration is expressed.
@@ -166,7 +166,7 @@ namespace pinocchio
    * acceleration values in the data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the acceleration is expressed.
    *
@@ -200,7 +200,7 @@ namespace pinocchio
    * velocity and acceleration values in data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  joint_id    Id of the parent joint
    * @param[in]  placement   frame placement with respect to the parent joint
    * @param[in]  rf          Reference frame in which the acceleration is expressed.
@@ -225,7 +225,7 @@ namespace pinocchio
    * velocity and acceleration values in data structure.
    *
    * @param[in]  model       The kinematic model
-   * @param[in]  data        Data associated to model
+   * @param      data        Data associated to model
    * @param[in]  frame_id    Id of the operational Frame
    * @param[in]  rf          Reference frame in which the acceleration is expressed.
    *
@@ -273,7 +273,7 @@ namespace pinocchio
    * @tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
    *
    * @param[in]  model                        The kinematic model
-   * @param[in]  data                           Data associated to model
+   * @param      data                           Data associated to model
    * @param[in]  joint_id                  Index of the joint.
    * @param[in]  placement        Frame placement with respect to the parent joint
    * @param[in]  reference_frame  Reference frame in which the Jacobian is expressed.
@@ -313,7 +313,7 @@ namespace pinocchio
    * @tparam JointCollection Collection of Joint types.
    *
    * @param[in] model The kinematic model
-   * @param[in] data Data associated to model
+   * @param data Data associated to model
    * @param[in] joint_id Index of the joint.
    * @param[in] placement Frame placement with respect to the parent joint
    * @param[in] reference_frame Reference frame in which the Jacobian is expressed.
@@ -354,7 +354,7 @@ namespace pinocchio
    * @tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
    *
    * @param[in]  model                         The kinematic model
-   * @param[in]  data                            Data associated to model
+   * @param      data                            Data associated to model
    * @param[in]  frame_id                   Index of the frame
    * @param[in]  reference_frame   Reference frame in which the Jacobian is expressed.
    * @param[out] J                                  The Jacobian of the Frame expressed in the
@@ -406,7 +406,7 @@ namespace pinocchio
    * @tparam JointCollection Collection of Joint types.
    *
    * @param[in]  model                         The kinematic model
-   * @param[in]  data                            Data associated to model
+   * @param      data                            Data associated to model
    * @param[in]  frame_id                   Index of the frame
    * @param[in]  reference_frame   Reference frame in which the Jacobian is expressed.
    *
@@ -435,7 +435,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] frame_id The id of the Frame refering to model.frames[frame_id].
   /// \param[in] reference_frame Reference frame in which the Jacobian is expressed.
@@ -470,7 +470,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] frame_id The id of the Frame refering to model.frames[frame_id].
   ///
@@ -511,7 +511,7 @@ namespace pinocchio
   /// \tparam Matrix6xLike Type of the matrix containing the joint Jacobian.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[in] frame_id The index of the frame.
   /// \param[in] rf Reference frame in which the velocity is expressed.
   ///
@@ -554,7 +554,7 @@ namespace pinocchio
    * @tparam JointCollection Collection of Joint types.
    *
    * @param[in] model The model structure of the rigid body system.
-   * @param[in] data The data structure of the rigid body system.
+   * @param data The data structure of the rigid body system.
    * @param[in] frame_id The index of the frame.
    * @param[in] with_subtree If false, compute the inertia only inside the frame parent joint if
    * false. If true, include child joints inertia.
@@ -596,7 +596,7 @@ namespace pinocchio
    * @tparam JointCollection Collection of Joint types.
    *
    * @param[in] model The model structure of the rigid body system.
-   * @param[in] data The data structure of the rigid body system.
+   * @param data The data structure of the rigid body system.
    * @param[in] frame_id The index of the frame.
    *
    * @return The computed force.

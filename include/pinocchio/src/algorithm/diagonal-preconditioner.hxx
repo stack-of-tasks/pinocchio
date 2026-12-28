@@ -16,11 +16,11 @@ namespace pinocchio
 
   ///
   /// \brief Pre-Conditioning a constraint problem is done purely for numerical reasons.
-  /// We have a problem that looks like $$ min_{x \in K} x^T G x + g^T x $$.
+  /// We have a problem that looks like \f$ \min_{x \in K} x^T G x + g^T x \f$.
   /// The pre-conditioner is a diagonal matrix P.
   /// We write x = P * x_bar (hence x_bar = P^{-1} * x), g_bar = Pg and G_bar = P*G*P, such that
   /// the problem now becomes:
-  /// $$ min_{x_bar \in K} x_bar^T G_bar x + g_bar^T x $$.
+  /// \f$ \min_{\bar{x} \in K} \bar{x}^T \bar{G} \bar{x} + \bar{g}^T \bar{x} \f$.
   //
   /// \note We call the original problem working on (x, g, G) the **unscaled** problem.
   /// We call the new problem working on (x_bar, g_bar, G_bar) the **scaled** problem.
@@ -118,7 +118,7 @@ namespace pinocchio
       unscaleInPlace(x_);
     }
 
-    /// \brief see \ref \unscale
+    /// \brief see \ref unscale
     template<typename MatrixIn>
     void unscaleInPlace(const Eigen::MatrixBase<MatrixIn> & x) const
     {

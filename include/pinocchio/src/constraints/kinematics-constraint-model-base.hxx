@@ -90,11 +90,11 @@ namespace pinocchio
     /// supported by the joints expressed in the input reference_frame.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] constraint_forces Input constraint forces (Lagrange multipliers) associated with
     /// the constraint.
-    /// \param[out] joint_forces Output joint forces associated with each joint of the model.
+    /// \param[in,out] joint_forces Output joint forces associated with each joint of the model.
     /// \param[in] reference_frame Input reference frame in which the forces are expressed.
     ///
     /// \note The results will be added to the joint_torques ouput argument.
@@ -123,11 +123,11 @@ namespace pinocchio
     /// supported by the joints expressed in the LOCAL frame of the joints.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] constraint_forces Input constraint forces (Lagrange multipliers) associated with
     /// the constraint.
-    /// \param[out] joint_forces Output joint forces associated with each joint of the model.
+    /// \param[in,out] joint_forces Output joint forces associated with each joint of the model.
     ///
     /// \note The results will be added to the joint_torques ouput argument.
     ///
@@ -153,7 +153,7 @@ namespace pinocchio
     /// the frame given by the input argument reference_frame.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] joint_motions Input joint motions associated with each joint of the model.
     /// \param[out] constraint_motions Output contraint motions.
@@ -184,7 +184,7 @@ namespace pinocchio
     /// \brief Map the joint motions expressed in the LOCAL frame to the constraint motions.
     ///
     /// \param[in] model The model of the rigid body system.
-    /// \param[in] data The data associated with model.
+    /// \param data The data associated with model.
     /// \param[in] cdata The constraint data associated with the constraint model.
     /// \param[in] joint_motions Input joint motions associated with each joint of the model.
     /// \param[out] constraint_motions Output contraint motions.

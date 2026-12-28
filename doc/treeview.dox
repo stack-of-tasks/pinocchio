@@ -85,6 +85,7 @@ namespace pinocchio {
   /** \defgroup pinocchio_joint Joint */
   /** \defgroup pinocchio_parsers Parsers */
   /** \defgroup pinocchio_algorithms Algorithms */
+  /** \defgroup pinocchio_math Math */
 
   /// \namespace pinocchio::container
   /// \brief Specialized containers
@@ -112,4 +113,7 @@ namespace pinocchio {
 
   /// \namespace pinocchio::srdf
   /// \brief SRDF parsing
+
+  /// \namespace pinocchio::graph
+  /// \brief Model graph: build a model from a graph of bodies and joints
 }

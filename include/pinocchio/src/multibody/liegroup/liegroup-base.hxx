@@ -97,7 +97,7 @@ namespace pinocchio
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      * @tparam     arg  ARG0 (resp. ARG1) to get the Jacobian with respect to q (resp. v).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
      */
     template<ArgumentPosition arg, class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate(
@@ -124,7 +124,7 @@ namespace pinocchio
      * @param[in] arg  ARG0 (resp. ARG1) to get the Jacobian with respect to q (resp. v).
      * @param[in]  op   assignment operator (SETTO, ADDTO and RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the argument arg.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate(
@@ -145,7 +145,7 @@ namespace pinocchio
      * @param[in]  v    tangent vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the configuration vector q.
+     * @param[in,out] J   the Jacobian of the Integrate operation w.r.t. the configuration vector q.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate_dq(
@@ -183,7 +183,7 @@ namespace pinocchio
      * @param[in]  v    tangent vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
      *
-     * @param[out] J    the Jacobian of the Integrate operation w.r.t. the tangent vector v.
+     * @param[in,out] J    the Jacobian of the Integrate operation w.r.t. the tangent vector v.
      */
     template<class Config_t, class Tangent_t, class JacobianOut_t>
     void dIntegrate_dv(
@@ -347,7 +347,7 @@ namespace pinocchio
      *
      * @param[in]  q    configuration vector.
      * @param[in]  v    tangent vector
-     * @param[in,out]  Jin    the inplace matrix
+     * @param[in,out]  J    the inplace matrix
      *
      */
     template<class Config_t, class Tangent_t, class Jacobian_t>
@@ -416,6 +416,7 @@ namespace pinocchio
      *             For instance, the quaternion must be unitary.
      *
      * @param[in]     qin  The joint configuration to check.
+     * @param[in]     prec Numerical precision of the check.
      *
      * @return true if the input vector is normalized, false otherwise.
      */
@@ -555,7 +556,7 @@ namespace pinocchio
      *
      * @param[in]  q    configuration vector.
      * @param[in]  op   assignment operator (SETTO, ADDTO or RMTO).
-     * @param[out] TM the tangentmapping matrix
+     * @param[in,out] TM the tangentmapping matrix
      */
     template<class Config_t, class TangentMap_t>
     void tangentMap(
@@ -585,7 +586,7 @@ namespace pinocchio
      * @param[in]  q0    the initial configuration vector.
      * @param[in]  q1    the terminal configuration vector.
      *
-     * @param[out] d     the corresponding distance betwenn q0 and q1.
+     * @return     the corresponding squared distance between q0 and q1.
      */
     template<class ConfigL_t, class ConfigR_t>
     Scalar squaredDistance(
@@ -608,6 +609,7 @@ namespace pinocchio
      *
      * @param[in]  q0    Configuration 0
      * @param[in]  q1    Configuration 1
+     * @param[in]  prec  Numerical precision of the comparison
      *
      * \cheatsheet \f$ q_1 \equiv  q_0 \oplus \left( q_1 \ominus q_0 \right) \f$ (\f$\equiv\f$ means
      * equivalent, not equal).
@@ -1103,15 +1105,6 @@ namespace pinocchio
       q.derived(), Min.derived(), Mout.const_cast_derived(), op);
   }
 
-  /**
-   * @brief      Interpolation between two joint's configurations
-   *
-   * @param[in]  q0    Initial configuration to interpolate
-   * @param[in]  q1    Final configuration to interpolate
-   * @param[in]  u     u in [0;1] position along the interpolation.
-   *
-   * @return     The interpolated configuration (q0 if u = 0, q1 if u = 1)
-   */
   template<class Derived>
   template<class ConfigL_t, class ConfigR_t, class ConfigOut_t>
   void LieGroupBase<Derived>::interpolate(
@@ -1143,14 +1136,6 @@ namespace pinocchio
     return derived().isNormalized_impl(qin, prec);
   }
 
-  /**
-   * @brief      Generate a random joint configuration, normalizing quaternions when necessary.
-   *
-   * \warning    Do not take into account the joint limits. To shoot a configuration uniformingly
-   *             depending on joint limits, see randomConfiguration
-   *
-   * @return     The joint configuration
-   */
   template<class Derived>
   template<class Config_t>
   void LieGroupBase<Derived>::random(const Eigen::MatrixBase<Config_t> & qout) const

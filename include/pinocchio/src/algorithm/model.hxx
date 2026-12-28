@@ -653,37 +653,44 @@ namespace pinocchio
       }
       else
       {
+        typedef JointModelMimicTpl<Scalar, Options, JointCollectionTpl> JointModelMimicType;
         JointIndex reduced_joint_id;
-        if (boost::get<JointModelMimicTpl<Scalar, Options, JointCollectionTpl>>(&joint_input_model))
+        bool added_as_mimic = false;
+        if constexpr (
+          details::IsContainedInJointCollection<
+            JointModelMimicType, JointCollectionTpl<Scalar, Options>>::value)
         {
-          auto mimic_joint =
-            boost::get<JointModelMimicTpl<Scalar, Options, JointCollectionTpl>>(joint_input_model);
+          if (const auto * mimic_ptr = boost::get<JointModelMimicType>(&joint_input_model))
+          {
+            auto mimic_joint = *mimic_ptr;
 
-          JointIndex mimicked_id =
-            reduced_model.getJointId(input_model.names[mimic_joint.jmodel().id()]);
-          mimic_joint.setMimicIndexes(
-            mimicked_id, reduced_model.idx_qs[mimicked_id], reduced_model.idx_vs[mimicked_id],
-            reduced_model.idx_vExtendeds[mimicked_id]);
+            JointIndex mimicked_id =
+              reduced_model.getJointId(input_model.names[mimic_joint.jmodel().id()]);
+            mimic_joint.setMimicIndexes(
+              mimicked_id, reduced_model.idx_qs[mimicked_id], reduced_model.idx_vs[mimicked_id],
+              reduced_model.idx_vExtendeds[mimicked_id]);
 
-          reduced_joint_id = reduced_model.addJoint(
-            reduced_parent_joint_index, mimic_joint,
-            parent_frame_placement * input_model.jointPlacements[joint_id], joint_name,
-            mimic_joint.jointVelocitySelector(input_model.lowerEffortLimit),
-            mimic_joint.jointVelocitySelector(input_model.upperEffortLimit),
-            mimic_joint.jointVelocitySelector(input_model.lowerVelocityLimit),
-            mimic_joint.jointVelocitySelector(input_model.upperVelocityLimit),
-            mimic_joint.jointConfigSelector(input_model.lowerPositionLimit),
-            mimic_joint.jointConfigSelector(input_model.upperPositionLimit),
-            mimic_joint.jointVelocitySelector(input_model.positionLimitMargin),
-            mimic_joint.jointVelocitySelector(input_model.lowerDryFrictionLimit),
-            mimic_joint.jointVelocitySelector(input_model.upperDryFrictionLimit),
-            mimic_joint.jointVelocitySelector(input_model.damping),
-            mimic_joint.jointVelocitySelector(input_model.lowerAccelerationLimit),
-            mimic_joint.jointVelocitySelector(input_model.upperAccelerationLimit),
-            mimic_joint.jointVelocitySelector(input_model.lowerJerkLimit),
-            mimic_joint.jointVelocitySelector(input_model.upperJerkLimit));
+            reduced_joint_id = reduced_model.addJoint(
+              reduced_parent_joint_index, mimic_joint,
+              parent_frame_placement * input_model.jointPlacements[joint_id], joint_name,
+              mimic_joint.jointVelocitySelector(input_model.lowerEffortLimit),
+              mimic_joint.jointVelocitySelector(input_model.upperEffortLimit),
+              mimic_joint.jointVelocitySelector(input_model.lowerVelocityLimit),
+              mimic_joint.jointVelocitySelector(input_model.upperVelocityLimit),
+              mimic_joint.jointConfigSelector(input_model.lowerPositionLimit),
+              mimic_joint.jointConfigSelector(input_model.upperPositionLimit),
+              mimic_joint.jointVelocitySelector(input_model.positionLimitMargin),
+              mimic_joint.jointVelocitySelector(input_model.lowerDryFrictionLimit),
+              mimic_joint.jointVelocitySelector(input_model.upperDryFrictionLimit),
+              mimic_joint.jointVelocitySelector(input_model.damping),
+              mimic_joint.jointVelocitySelector(input_model.lowerAccelerationLimit),
+              mimic_joint.jointVelocitySelector(input_model.upperAccelerationLimit),
+              mimic_joint.jointVelocitySelector(input_model.lowerJerkLimit),
+              mimic_joint.jointVelocitySelector(input_model.upperJerkLimit));
+            added_as_mimic = true;
+          }
         }
-        else
+        if (!added_as_mimic)
         {
           // the joint should be added to the Model as it is
           reduced_joint_id = reduced_model.addJoint(

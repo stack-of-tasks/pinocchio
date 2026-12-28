@@ -67,7 +67,7 @@ namespace pinocchio
     ///
     /// \brief Copy assignment operator.
     ///
-    /// \param[in] other Symmetric3 to copy
+    /// \param[in] clone Symmetric3 to copy
     ///
     Symmetric3Tpl & operator=(const Symmetric3Tpl & clone) // Copy assignment operator
     {

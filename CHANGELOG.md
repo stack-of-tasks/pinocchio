@@ -11,12 +11,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Add second-order partial derivatives of the Articulated Body Algorithm (forward dynamics) with respect to joint configuration, velocity and torque ([#2891](https://github.com/stack-of-tasks/pinocchio/pull/2891))
+- Add Python bindings of the second-order RNEA and ABA derivatives (`computeRNEASecondOrderDerivatives`, `computeABASecondOrderDerivatives`) and of the related `Data` tensors ([#2891](https://github.com/stack-of-tasks/pinocchio/pull/2891))
+
+## [4.2.0] - 2026-12-23
+
+### Added
+- Make the spline joint (`JointModelSplineTpl`) mimicable: its configuration is mapped linearly by `JointModelMimicTpl` ([#2985] (https://github.com/stack-of-tasks/pinocchio/pull/2985))
+- Make joint with non constant motion subspace mimicale by updating it in `JointModelMimicTpl::calc`. It is now refreshed from the mimicking joint at every call. ([#2985] (https://github.com/stack-of-tasks/pinocchio/pull/2985))
 - Add allocation argument to DataTpl to handle heavy memory allocation due to tensors ([#2953] (https://github.com/stack-of-tasks/pinocchio/pull/2953))
 - Add functions to load MJCF from XML content ([#2952](https://github.com/stack-of-tasks/pinocchio/pull/2952))
 - Add core single-precision Python bindings through the `pinocchio.float32` module ([#2942](https://github.com/stack-of-tasks/pinocchio/pull/2942))
 - Add `DataTpl::lastChild` deprecation notice in Python binding ([#2928](https://github.com/stack-of-tasks/pinocchio/pull/2927))
 - Add spline joint (JointModelSplineTpl) to default joint collection ([#2784](https://github.com/stack-of-tasks/pinocchio/pull/2784))
   - Python example [here](./examples/spline-joint.py) and [here](./examples/spline-joint-knee.py)
+- Add `EllipsoidPointConstraintModelTpl`/`EllipsoidPointConstraintDataTpl`, a scalar constraint keeping a
+  material point on the surface of an ellipsoid. The residual is scaled to be homogeneous to a length (the
+  signed distance to the surface to first order), and its gradient is exact away from the surface too. It is
+  part of the default constraint collection and is exposed to Python, along with the
+  `examples/ellipsoid-point-constraint-kinematics.py` example
 - Add `ConstantLengthConstraintModelTpl`/`ConstantLengthConstraintDataTpl`, a scalar constraint enforcing a
   constant distance between two material points. It is part of the default constraint collection
   (`ConstraintModelTpl`/`ConstraintDataTpl` variants) and is exposed to Python, along with two
@@ -24,8 +37,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   forward kinematics of a four-bar linkage) and `examples/constant-length-constraint-3d.py`
   (constrained forward dynamics of a spherical pendulum)
 - Add capsule geometry support to `ViserVisualizer` ([#2982](https://github.com/stack-of-tasks/pinocchio/pull/2982))
-- Add second-order partial derivatives of the Articulated Body Algorithm (forward dynamics) with respect to joint configuration, velocity and torque ([#2891](https://github.com/stack-of-tasks/pinocchio/pull/2891))
-- Add Python bindings of the second-order RNEA and ABA derivatives (`computeRNEASecondOrderDerivatives`, `computeABASecondOrderDerivatives`) and of the related `Data` tensors ([#2891](https://github.com/stack-of-tasks/pinocchio/pull/2891))
 
 ### Fixed
 - Fix `addFrame` to ignore frame without inertial to preserse parent body's CoM ([#2929](https://github.com/stack-of-tasks/pinocchio/pull/2929))
@@ -44,6 +55,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fix MJCF body-based connect constraints to express body-local anchors in supporting-joint coordinates ([#2961](https://github.com/stack-of-tasks/pinocchio/pull/2961)).
 - Fix `RobotWrapper.buildReducedRobot` crash when called with a RobotWrapper without visual and geometry model ([#2981](https://github.com/stack-of-tasks/pinocchio/pull/2981))
 - Fix MJCF body-based weld constraints to express them in supporting-joint coordinates ([#2984](https://github.com/stack-of-tasks/pinocchio/pull/2984)).
+- Fix joint accelerations in `aba` with `Convention::LOCAL` when world placements are missing or stale ([#2996](https://github.com/stack-of-tasks/pinocchio/pull/2996))
+- Fix compilation of `ModelTpl`, `DataTpl`, `checkData` and `buildReducedModel` with a joint collection without mimic joint ([#2997](https://github.com/stack-of-tasks/pinocchio/pull/2997))
+- `aba` cleanup ([#3003](https://github.com/stack-of-tasks/pinocchio/pull/3003)):
+  - Fix the world body forces `Data::of` not being propagated to the parents at the end of `aba` with `Convention::WORLD` and external forces
+  - The root entries `Data::f[0]` and `Data::of[0]` are now left untouched by `aba`, as for `rnea`
+- Fix `DataTpl::dhg` computation in `computeAllTerms` ([#3004](https://github.com/stack-of-tasks/pinocchio/pull/3004))
+- Fix the broadphase collision callback dropping the GJK warm start stored in `GeometryData::collisionRequests` ([#2999](https://github.com/stack-of-tasks/pinocchio/pull/2999))
+- Fix Doxygen warnings and errors ([#3006](https://github.com/stack-of-tasks/pinocchio/pull/3006))
+
+### Changed
+- Set `PINOCCHIO_MODEL_DIR` a cached CMake variable to allow when cross-compiling to run tests in a target architecture ([#3002](https://github.com/stack-of-tasks/pinocchio/pull/3002))
 
 ## [4.1.0] - 2026-07-07
 
@@ -1425,7 +1447,8 @@ The model can either be parsed from a URDF format or be created by appendending 
         • Fixed (concatenation of two consecutive bodies)
 
 
-[Unreleased]: https://github.com/stack-of-tasks/pinocchio/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/stack-of-tasks/pinocchio/compare/v4.2.0...HEAD
+[4.2.0]: https://github.com/stack-of-tasks/pinocchio/compare/v4.1.0...v4.2.0
 [4.1.0]: https://github.com/stack-of-tasks/pinocchio/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/stack-of-tasks/pinocchio/compare/v3.9.0...v4.0.0
 [3.9.0]: https://github.com/stack-of-tasks/pinocchio/compare/v3.8.0...v3.9.0

@@ -171,4 +171,42 @@ BOOST_AUTO_TEST_CASE(test_collisions)
   }
 }
 
+BOOST_AUTO_TEST_CASE(test_collisions_gjk_warm_start)
+{
+  // Non-regression test for #2994: the broadphase path must store the updated GJK guess in
+  // GeometryData::collisionRequests, as the plain loop over the collision pairs does.
+  Model model;
+  const JointIndex joint1 = model.addJoint(0, JointModelRZ(), SE3::Identity(), "joint1");
+  const JointIndex joint2 = model.addJoint(
+    0, JointModelRZ(), SE3(SE3::Matrix3::Identity(), SE3::Vector3(0.6, 0., 0.)), "joint2");
+  Data data(model);
+
+  // Offset the shapes from the joint axes, so their bounding boxes overlap at q = (0.3, pi).
+  const SE3 offset(SE3::Matrix3::Identity(), SE3::Vector3(0.2, 0., 0.));
+  GeometryModel geom_model;
+  geom_model.addGeometryObject(GeometryObject(
+    "ellipsoid1", joint1, offset, std::make_shared<coal::Ellipsoid>(0.12, 0.05, 0.05)));
+  geom_model.addGeometryObject(GeometryObject(
+    "ellipsoid2", joint2, offset, std::make_shared<coal::Ellipsoid>(0.12, 0.05, 0.05)));
+  geom_model.addAllCollisionPairs();
+
+  GeometryData geom_data(geom_model), geom_data_broadphase(geom_model);
+  BOOST_CHECK(geom_data_broadphase.collisionRequests[0].enable_cached_gjk_guess);
+  const coal::Vec3s initial_guess = geom_data_broadphase.collisionRequests[0].cached_gjk_guess;
+
+  BroadPhaseManagerTpl<coal::DynamicAABBTreeCollisionManager> broadphase_manager(
+    &model, &geom_model, &geom_data_broadphase);
+
+  Eigen::VectorXd q(model.nq);
+  q << 0.3, PI<double>();
+  BOOST_CHECK(
+    computeCollisions(model, data, broadphase_manager, q, false)
+    == computeCollisions(model, data, geom_model, geom_data, q, false));
+
+  const coal::Vec3s & guess = geom_data.collisionRequests[0].cached_gjk_guess;
+  const coal::Vec3s & guess_broadphase = geom_data_broadphase.collisionRequests[0].cached_gjk_guess;
+  BOOST_CHECK(!guess_broadphase.isApprox(initial_guess));
+  BOOST_CHECK(guess_broadphase.isApprox(guess));
+}
+
 BOOST_AUTO_TEST_SUITE_END()

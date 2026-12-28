@@ -66,7 +66,7 @@ BOOST_AUTO_TEST_CASE(test_against_algo)
   pinocchio::Model model;
   buildModels::humanoidRandom(model);
 
-  VectorXd q(VectorXd::Random(model.nq));
+  VectorXd q(pinocchio::randomConfiguration(model));
   VectorXd v(VectorXd::Random(model.nv));
 
   // -------
@@ -94,6 +94,55 @@ BOOST_AUTO_TEST_CASE(test_against_algo)
   v.setRandom();
 
   run_test(model, q, v);
+}
+
+// Non regression test to avoid bad computation of dhg because
+// of a non reset accumulation in data.f
+BOOST_AUTO_TEST_CASE(test_non_regression_bad_reset)
+{
+  using namespace Eigen;
+
+  pinocchio::Model model;
+  buildModels::humanoidRandom(model);
+
+  VectorXd q(pinocchio::randomConfiguration(model));
+  VectorXd v(VectorXd::Random(model.nv));
+
+  pinocchio::Data data_first_run(model);
+  computeAllTerms(model, data_first_run, q, v);
+
+  pinocchio::Data data_second_run(data_first_run);
+  computeAllTerms(model, data_second_run, q, v);
+
+  BOOST_CHECK(data_first_run.nle.isApprox(data_second_run.nle));
+  BOOST_CHECK(
+    Eigen::MatrixXd(data_first_run.M.triangularView<Eigen::Upper>())
+      .isApprox(Eigen::MatrixXd(data_second_run.M.triangularView<Eigen::Upper>())));
+  BOOST_CHECK(data_first_run.J.isApprox(data_second_run.J));
+  BOOST_CHECK(data_first_run.dJ.isApprox(data_second_run.dJ));
+  BOOST_CHECK(data_first_run.Jcom.isApprox(data_second_run.Jcom));
+  BOOST_CHECK(data_first_run.Ag.isApprox(data_second_run.Ag));
+  BOOST_CHECK(data_first_run.dAg.isApprox(data_second_run.dAg));
+  BOOST_CHECK(data_first_run.hg.isApprox(data_second_run.hg));
+  BOOST_CHECK(data_first_run.dhg.isApprox(data_second_run.dhg));
+  BOOST_CHECK(data_first_run.Ig.isApprox(data_second_run.Ig));
+  BOOST_CHECK(data_first_run.g.isApprox(data_second_run.g));
+
+  for (int k = 0; k < model.njoints; ++k)
+  {
+    BOOST_CHECK(data_first_run.v[(size_t)k].isApprox(data_second_run.v[(size_t)k]));
+    BOOST_CHECK(data_first_run.a[(size_t)k].isApprox(data_second_run.a[(size_t)k]));
+    BOOST_CHECK(data_first_run.h[(size_t)k].isApprox(data_second_run.h[(size_t)k]));
+    BOOST_CHECK(data_first_run.a_gf[(size_t)k].isApprox(data_second_run.a_gf[(size_t)k]));
+    BOOST_CHECK(data_first_run.oYcrb[(size_t)k].isApprox(data_second_run.oYcrb[(size_t)k]));
+    BOOST_CHECK(data_first_run.com[(size_t)k].isApprox(data_second_run.com[(size_t)k]));
+    BOOST_CHECK(data_first_run.vcom[(size_t)k].isApprox(data_second_run.vcom[(size_t)k]));
+    BOOST_CHECK_CLOSE(data_first_run.mass[(size_t)k], data_second_run.mass[(size_t)k], 1e-12);
+  }
+
+  BOOST_CHECK_CLOSE(data_first_run.kinetic_energy, data_second_run.kinetic_energy, 1e-12);
+  BOOST_CHECK_CLOSE(data_first_run.mechanical_energy, data_second_run.mechanical_energy, 1e-12);
+  BOOST_CHECK_CLOSE(data_first_run.potential_energy, data_second_run.potential_energy, 1e-12);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

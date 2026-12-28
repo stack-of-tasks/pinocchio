@@ -17,7 +17,7 @@ namespace pinocchio
   /// input basis
   ///
   ///  \param[in] basis Orthonormal basis.
-  ///  \param[in,out] vec Vector to orthonomarlize wrt the input basis.
+  ///  \param[in,out] vec_ Vector to orthonomarlize wrt the input basis.
   ///  \param[in] threshold Only perform the orthonormalization if the scalar product between the
   /// current column and the input vector is above the given threshold.
   ///
@@ -69,7 +69,7 @@ namespace pinocchio
 
   ///  \brief Check whether the input matrix is orthonormal up to a given input precision.
   ///
-  ///  \param[in,out] matrix_ Matrix to orthonormalize.
+  ///  \param[in] matrix Matrix to check.
   ///  \param[in] prec Numerical precision of the check (optional).
   ///
   template<typename MatrixType>

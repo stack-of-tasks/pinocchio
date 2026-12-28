@@ -578,7 +578,7 @@ namespace pinocchio
        *
        * @tparam Other The derived type of the destination block element.
        *
-       * @param[out] res A pre-allocated block element to store the inverse. Its `size` must
+       * @param[in,out] res A pre-allocated block element to store the inverse. Its `size` must
        *                 match this block's `size`, and its `type` must be compatible with the
        *                 inverse operation for this block's type.
        *

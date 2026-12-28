@@ -39,7 +39,7 @@ namespace pinocchio
   /// respect to the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param[in] data The data structure of the rigid body system.
+  /// \param data The data structure of the rigid body system.
   /// \param[out] vcom_partial_dq Partial derivative of the CoM velocity w.r.t. \f$ q \f$.
   ///
   template<

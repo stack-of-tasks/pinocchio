@@ -426,7 +426,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q       Initial configuration (size model.nq)
    * @param[in]  v       Joint velocity (size model.nv)
-   * @param[out] J       Jacobian of the Integrate operation, either with respect to q or v (size
+   * @param[in,out] J       Jacobian of the Integrate operation, either with respect to q or v (size
    * model.nv x model.nv).
    * @param[in]  arg     Argument (either q or v) with respect to which the differentiation is
    * performed.
@@ -513,7 +513,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  v            Joint velocity (size model.nv)
-   * @param[out] J            Jacobian of the Integrate operation, either with respect to q or v
+   * @param[in,out] J            Jacobian of the Integrate operation, either with respect to q or v
    * (size model.nv x model.nv).
    * @param[in]  arg        Argument (either q or v) with respect to which the differentiation is
    * performed.
@@ -554,7 +554,7 @@ namespace pinocchio
    * @param[in]  model   Model of the kinematic tree on which the integration operation is
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
-   * @param[out] TM           Tangent map in q mapping the Lie algebra with the parametric tangent
+   * @param[in,out] TM          Tangent map in q mapping the Lie algebra with the parametric tangent
    * space.
    * @param[in]  op           Operation to apply.
    *
@@ -586,7 +586,7 @@ namespace pinocchio
    * @param[in]  model   Model of the kinematic tree on which the integration operation is
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
-   * @param[out] TM           Tangent map in q mapping the Lie algebra with the parametric tangent
+   * @param[in,out] TM          Tangent map in q mapping the Lie algebra with the parametric tangent
    * space.
    * @param[in]  op           Operation to apply.
    *
@@ -672,7 +672,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  mat_in       A matrix with range in the Lie algebra (size model.nv, n_cols)
-   * @param[out] mat_out      A matrix with range in the parametric space (size model.nq, n_cols)
+   * @param[in,out] mat_out      A matrix with range in the parametric space (size model.nq, n_cols)
    * @param[in]  op           Operation to apply.
    *
    */
@@ -702,7 +702,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  mat_in       A matrix with range in the Lie algebra (size model.nv, n_cols)
-   * @param[out] mat_out      A matrix with range in the parametric space (size model.nq, n_cols)
+   * @param[in,out] mat_out      A matrix with range in the parametric space (size model.nq, n_cols)
    * @param[in]  op           Operation to apply.
    *
    */
@@ -736,7 +736,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  mat_in       A matrix with range in the parametric space (size model.nq, n_cols)
-   * @param[out] mat_out      A matrix with range in the Lie algebra (size model.nv, n_cols)
+   * @param[in,out] mat_out      A matrix with range in the Lie algebra (size model.nv, n_cols)
    * @param[in]  op           Operation to apply.
    *
    */
@@ -766,7 +766,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  mat_in       A matrix with range in the parametric space (size model.nq, n_cols)
-   * @param[out] mat_out      A matrix with range in the Lie algebra (size model.nv, n_cols)
+   * @param[in,out] mat_out      A matrix with range in the Lie algebra (size model.nv, n_cols)
    * @param[in]  op           Operation to apply.
    *
    */
@@ -809,7 +809,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  v            Joint velocity (size model.nv)
-   * @param[out] Jin        Input matrix (number of rows = model.nv).
+   * @param[in]  Jin        Input matrix (number of rows = model.nv).
    * @param[out] Jout      Output matrix (same size as Jin).
    * @param[in]  arg        Argument (either ARG0 for q or ARG1 for v) with respect to which the
    * differentation is performed.
@@ -852,7 +852,7 @@ namespace pinocchio
    * performed.
    * @param[in]  q            Initial configuration (size model.nq)
    * @param[in]  v            Joint velocity (size model.nv)
-   * @param[out] Jin        Input matrix (number of rows = model.nv).
+   * @param[in]  Jin        Input matrix (number of rows = model.nv).
    * @param[out] Jout      Output matrix (same size as Jin).
    * @param[in]  arg        Argument (either ARG0 for q or ARG1 for v) with respect to which the
    * differentation is performed.

@@ -218,7 +218,10 @@ namespace pinocchio
     /// \note Joints which have 0 lower & upper bound friction are discarded from the constraint.
     /// Active joint
     ///
-    /// \param[in] model
+    /// \param[in] model Model of the kinematic tree.
+    /// \param[in] active_joints Indexes of the joints subject to friction.
+    /// \param[in] lb Lower bound friction limits.
+    /// \param[in] ub Upper bound friction limits.
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -362,7 +365,8 @@ namespace pinocchio
     /// timestep to convert this constraint to impulses.
     /// TODO(louis): For now, each constraint models stuff in its own unit but the constraint
     /// solvers all work in velocity/impulse.
-    /// The problem that is solved is min_x 1/2 x^T G x + g^T x, s.t. x \in K, where x are
+    /// The problem that is solved is
+    /// \f$ \min_x \frac{1}{2} x^T G x + g^T x \f$, s.t. \f$ x \in K \f$, where x are
     /// constraint impulses, Gx + g are constraint velocities, K is a product of cones.
     /// There are two kind of constraints for the solver: impulse or velocity constraints, nothing
     /// else, because it has no notion of dt nor does it know how to translate a constraint to a
@@ -417,7 +421,7 @@ namespace pinocchio
 
     // Sizes -------------------------
 
-    /// \copydoc RootBase::maxResidualSizeImpl
+    /// \copydoc RootBase::residualSize
     template<ConstraintSelectionType Sel>
     int residualSizeImpl(ConstraintSelectionTag<Sel> sel) const
     {
@@ -575,7 +579,7 @@ namespace pinocchio
       const Eigen::MatrixBase<OutputMatrix> & _res,
       AssignmentOperatorTag<op> aot) const;
 
-    /// \copydoc Base::mapConstraintForcesToJointTorques
+    /// \copydoc Base::mapConstraintForceToJointTorques
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -588,7 +592,7 @@ namespace pinocchio
       const Eigen::MatrixBase<ConstraintForcesLike> & constraint_forces,
       const Eigen::MatrixBase<JointTorquesLike> & joint_torques) const;
 
-    /// \copydoc Base::mapJointMotionsToConstraintMotions
+    /// \copydoc Base::mapJointMotionsToConstraintMotion
     template<
       int OtherOptions,
       template<typename, int> class JointCollectionTpl,
@@ -598,7 +602,7 @@ namespace pinocchio
       const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
       const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
       const ConstraintData & cdata,
-      const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+      const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
       const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions) const;
 
     /// \copydoc RootBase::appendCouplingConstraintInertias
@@ -962,11 +966,11 @@ namespace pinocchio
     const ModelTpl<Scalar, OtherOptions, JointCollectionTpl> & model,
     const DataTpl<Scalar, OtherOptions, JointCollectionTpl> & data,
     const ConstraintData & cdata,
-    const Eigen::MatrixBase<JointMotionsLike> & joint_motions,
+    const Eigen::MatrixBase<JointMotionsLike> & joint_generalized_velocity,
     const Eigen::MatrixBase<ConstraintMotionsLike> & constraint_motions_) const
   {
     PINOCCHIO_CHECK_ARGUMENT_SIZE(constraint_motions_.rows(), residualSize());
-    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_motions.rows(), model.nv);
+    PINOCCHIO_CHECK_ARGUMENT_SIZE(joint_generalized_velocity.rows(), model.nv);
     PINOCCHIO_UNUSED_VARIABLE(data);
     PINOCCHIO_UNUSED_VARIABLE(cdata);
 
@@ -976,7 +980,7 @@ namespace pinocchio
     {
       const auto row_id = m_active_dofs[dof_id];
 
-      constraint_motions.row(Eigen::Index(dof_id)) = joint_motions.row(row_id);
+      constraint_motions.row(Eigen::Index(dof_id)) = joint_generalized_velocity.row(row_id);
     }
   }
 

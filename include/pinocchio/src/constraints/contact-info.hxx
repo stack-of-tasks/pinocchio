@@ -297,6 +297,7 @@ namespace pinocchio
     ///  \brief Constructor with from a given type, joint1_id and placement.
     ///
     /// \param[in] type Type of the contact.
+    /// \param[in] model Model associated to the constraint.
     /// \param[in] joint1_id Index of the joint 1 in the model tree.
     /// \param[in] joint1_placement Placement of the constraint w.r.t the frame of joint1.
     /// \param[in] reference_frame Reference frame in which the constraints quantities are
@@ -318,8 +319,11 @@ namespace pinocchio
     ///  \brief Constructor with from a given type and the joint ids.
     ///
     /// \param[in] type Type of the contact.
+    /// \param[in] model Model associated to the constraint.
     /// \param[in] joint1_id Index of the joint 1 in the model tree.
     /// \param[in] joint2_id Index of the joint 2 in the model tree.
+    /// \param[in] reference_frame Reference frame in which the constraints quantities are
+    /// expressed.
     ///
     template<int OtherOptions, template<typename, int> class JointCollectionTpl>
     RigidConstraintModelTpl(
@@ -337,7 +341,10 @@ namespace pinocchio
     ///  \brief Constructor with from a given type and .
     ///
     /// \param[in] type Type of the contact.
+    /// \param[in] model Model associated to the constraint.
     /// \param[in] joint1_id Index of the joint 1 in the model tree.
+    /// \param[in] reference_frame Reference frame in which the constraints quantities are
+    /// expressed.
     ///
     /// \remarks The second joint id (joint2_id) is set to be 0 (corresponding to the index of the
     /// universe).

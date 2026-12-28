@@ -12,7 +12,7 @@ convergence of the task error.
 
 We are going to use again the UR5 robot model, however this time mounted
 as a mobile robot. The source code of the mobile robot is
-[available here](mobilerobot_8py_source.html).
+[available here](mobilerobot.py).
 The robot has 3+6 DOF and can
 move (2 translations + 1 rotation) freely on the plane. Two operation
 frames have been defined: at the front of the basis, and at the tip of

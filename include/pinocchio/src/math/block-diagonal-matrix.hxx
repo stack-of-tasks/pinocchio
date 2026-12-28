@@ -377,7 +377,7 @@ namespace pinocchio
        * @tparam MatrixDerivedRes The Eigen type of the result matrix.
        *
        * @param[in]  rhs The matrix to multiply with on the right.
-       * @param[out] res The matrix where the result is stored. It must be pre-allocated
+       * @param[in,out] res The matrix where the result is stored. It must be pre-allocated
        *                 with dimensions `this->rows()` by `rhs.cols()`.
        *
        * @details This method computes the product of this block-diagonal matrix with a dense
@@ -405,7 +405,7 @@ namespace pinocchio
        * @tparam MatrixDerivedRes The Eigen type of the result matrix.
        *
        * @param[in]  lhs The matrix to multiply with on the left.
-       * @param[out] res The matrix where the result is stored. It must be pre-allocated
+       * @param[in,out] res The matrix where the result is stored. It must be pre-allocated
        *                 with dimensions `this->cols()` by `lhs.rows()`.
        *
        * @details This method computes the product of this block-diagonal matrix with a dense

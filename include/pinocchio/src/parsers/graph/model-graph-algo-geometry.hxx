@@ -16,15 +16,14 @@ namespace pinocchio
   namespace graph
   {
 
-    /// @brief  Build a GeometryModel based on the graph that was built previously,
-    /// that allows to have a root_joint.
+    /// @brief  Build a GeometryModel based on the graph that was built previously.
     ///
-    /// @param root_body First body to add to the model
-    /// @param root_position position of said body wrt to the universe
-    /// @param root_joint joint that will append to the root_body. by default, it will be fixed
-    /// @param root_joint_name name of the first joint in the model
+    /// @param g           The graph the model was built from.
+    /// @param model       The pinocchio model built from g.
+    /// @param type        Type of geometry to build (VISUAL or COLLISION).
+    /// @param mesh_loader Coal mesh loader.
     ///
-    /// @return A pinocchio model
+    /// @return A pinocchio GeometryModel
     PINOCCHIO_PARSERS_DLLAPI GeometryModel buildGeometryModel(
       const ModelGraph & g,
       const Model & model,

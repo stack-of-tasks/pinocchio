@@ -259,7 +259,6 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.oa_gf[0] = -model.gravity;
-      data.of[0].setZero();
       data.u = tau;
 
       typedef AbaWorldConventionForwardStep1<
@@ -287,7 +286,8 @@ namespace pinocchio
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
       {
         const JointIndex parent = model.parents[i];
-        data.of[parent] += data.of[i];
+        if (parent > 0)
+          data.of[parent] += data.of[i];
       }
 
       return data.ddq;
@@ -350,6 +350,13 @@ namespace pinocchio
         Pass3::run(model.joints[i], data.joints[i], typename Pass3::ArgsType(model, data));
       }
 
+      for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
+      {
+        const JointIndex parent = model.parents[i];
+        if (parent > 0)
+          data.of[parent] += data.of[i];
+      }
+
       return data.ddq;
     }
 
@@ -390,6 +397,10 @@ namespace pinocchio
 
         const JointIndex & parent = model.parents[i];
         data.liMi[i] = model.jointPlacements[i] * jdata.M();
+
+        // Store gravity in the joint frame until the final pass. LOCAL does not update oMi.
+        data.a[i].linear().noalias() =
+          data.liMi[i].rotation().transpose() * data.a[parent].linear();
 
         data.v[i] = jdata.v();
         if (parent > 0)
@@ -471,8 +482,8 @@ namespace pinocchio
           - jdata.UDinv().transpose() * data.a_gf[i].toVector();
         data.a_gf[i] += jdata.S() * jmodel.jointVelocitySelector(data.ddq);
 
-        data.a[i] = data.a_gf[i];
-        data.a[i].linear().noalias() += data.oMi[i].rotation().transpose() * model.gravity.linear();
+        data.a[i].linear() += data.a_gf[i].linear();
+        data.a[i].angular() = data.a_gf[i].angular();
         data.f[i] = model.inertias[i] * data.a_gf[i] + data.v[i].cross(data.h[i]);
       }
     };
@@ -506,8 +517,8 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
-      data.f[0].setZero();
       data.u = tau;
 
       typedef AbaLocalConventionForwardStep1<
@@ -519,6 +530,7 @@ namespace pinocchio
           model.joints[i], data.joints[i],
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
@@ -535,7 +547,8 @@ namespace pinocchio
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
       {
         const JointIndex parent = model.parents[i];
-        data.f[parent] += data.liMi[i].act(data.f[i]);
+        if (parent > 0)
+          data.f[parent] += data.liMi[i].act(data.f[i]);
       }
 
       return data.ddq;
@@ -573,6 +586,7 @@ namespace pinocchio
       typedef typename ModelTpl<Scalar, Options, JointCollectionTpl>::JointIndex JointIndex;
 
       data.v[0].setZero();
+      data.a[0] = model.gravity;
       data.a_gf[0] = -model.gravity;
       data.u = tau;
 
@@ -586,6 +600,7 @@ namespace pinocchio
           typename Pass1::ArgsType(model, data, q.derived(), v.derived()));
         data.f[i] -= fext[i];
       }
+      data.a[0].setZero();
 
       typedef AbaLocalConventionBackwardStep<Scalar, Options, JointCollectionTpl> Pass2;
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
@@ -602,7 +617,8 @@ namespace pinocchio
       for (JointIndex i = (JointIndex)model.njoints - 1; i > 0; --i)
       {
         const JointIndex parent = model.parents[i];
-        data.f[parent] += data.liMi[i].act(data.f[i]);
+        if (parent > 0)
+          data.f[parent] += data.liMi[i].act(data.f[i]);
       }
 
       return data.ddq;
@@ -711,7 +727,6 @@ namespace pinocchio
             Fcrb.middleCols(jmodel.idx_v(), data.nvSubtree[i]).noalias() +=
               jdata.U()
               * Minv.block(jmodel.idx_v(), jmodel.idx_v(), jmodel.nv(), data.nvSubtree[i]);
-            ;
           }
         }
         else
@@ -775,7 +790,6 @@ namespace pinocchio
               Fcrb.middleCols(jmodel.idx_v(), data.nvSubtree[i]).noalias() +=
                 jdata.U()
                 * Minv.block(jmodel.idx_v(), jmodel.idx_v(), jmodel.nv(), data.nvSubtree[i]);
-              ;
             }
           }
           else

@@ -47,7 +47,7 @@ namespace pinocchio
    * delimiter.
    *
    * @param[in]  env_var_name The name of the environment variable.
-   * @param[out] list_of_paths List of path to fill with the paths extracted from the environment
+   * @param[in,out] list_of_paths List of path to fill with the paths extracted from the environment
    * variable value.
    * @param[in] delimiter The delimiter between two consecutive paths.
    */
