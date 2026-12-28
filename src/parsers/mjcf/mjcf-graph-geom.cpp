@@ -210,31 +210,27 @@ namespace pinocchio
       /// @brief Check if a geometry is named in a contact pair
       static bool isInContactPair(const MjcfGraph & currentGraph, const std::string & geomName)
       {
-        for (const auto & contactPair : currentGraph.contactPairs)
-        {
-          if (contactPair.first == geomName || contactPair.second == geomName)
-            return true;
-        }
-        return false;
+        return std::any_of(
+          currentGraph.contactPairs.begin(), currentGraph.contactPairs.end(),
+          [&geomName](const auto & contactPair) {
+            return contactPair.first == geomName || contactPair.second == geomName;
+          });
       }
 
       /// @brief Check if two bodies are excluded from collision checking by a contact exclude
       static bool isExcludedBodyPair(
         const MjcfGraph & currentGraph, const std::string & body1, const std::string & body2)
       {
-        for (const auto & exclude : currentGraph.contactExcludes)
-        {
-          if (
-            (exclude.first == body1 && exclude.second == body2)
-            || (exclude.first == body2 && exclude.second == body1))
-            return true;
-        }
-        return false;
+        return std::any_of(
+          currentGraph.contactExcludes.begin(), currentGraph.contactExcludes.end(),
+          [&body1, &body2](const auto & exclude) {
+            return (exclude.first == body1 && exclude.second == body2)
+                   || (exclude.first == body2 && exclude.second == body1);
+          });
       }
 
       /// @brief Add the collision pairs checked by MuJoCo: the pairs allowed by
       /// contype/conaffinity, body filtering and contact excludes, then the explicit contact pairs
-      /// (`<option>` flags and mocap bodies are not handled)
       static void addCollisionPairsFromContactFilters(
         const MjcfGraph & currentGraph,
         const std::vector<MjcfContactFilter> & contactFilters,
@@ -256,11 +252,13 @@ namespace pinocchio
             // Parent and child bodies, unless the parent is the universe
             if ((j2 != 0 && model.parents[j1] == j2) || (j1 != 0 && model.parents[j2] == j1))
               continue;
+            // Masks not compatible
+            if (!(g1.contype & g2.conaffinity) && !(g2.contype & g1.conaffinity))
+              continue;
             // Bodies named in a contact exclude (bodies welded to them are not excluded)
             if (isExcludedBodyPair(currentGraph, g1.bodyName, g2.bodyName))
               continue;
-            if ((g1.contype & g2.conaffinity) || (g2.contype & g1.conaffinity))
-              geomModel.addCollisionPair(CollisionPair(g1.geomId, g2.geomId));
+            geomModel.addCollisionPair(CollisionPair(g1.geomId, g2.geomId));
           }
         }
 
