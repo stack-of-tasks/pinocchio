@@ -1,3 +1,4 @@
+#include <pinocchio/constraints.hpp>
 #include <pinocchio/multibody/sample-models.hpp>
 #include <pinocchio/algorithm/rnea.hpp>
 #include <pinocchio/algorithm/joint-configuration.hpp>
