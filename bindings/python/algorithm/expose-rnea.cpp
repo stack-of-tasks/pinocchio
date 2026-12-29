@@ -25,7 +25,10 @@ namespace pinocchio
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
         "\tv: the joint velocity vector (size model.nv)\n"
-        "\ta: the joint acceleration vector (size model.nv)\n",
+        "\ta: the joint acceleration vector (size model.nv)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: tau, liMi, v, h, a_gf, f\n"
+        "Returns: the desired joint torques stored in data.tau.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
@@ -41,7 +44,10 @@ namespace pinocchio
         "\tv: the joint velocity vector (size model.nv)\n"
         "\ta: the joint acceleration vector (size model.nv)\n"
         "\tfext: list of external forces expressed in the local frame of the joints (size "
-        "model.njoints)\n",
+        "model.njoints)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: tau, liMi, v, h, a_gf, f\n"
+        "Returns: the desired joint torques stored in data.tau.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
@@ -54,7 +60,10 @@ namespace pinocchio
         "\tmodel: model of the kinematic tree\n"
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
-        "\tv: the joint velocity vector (size model.nv)\n",
+        "\tv: the joint velocity vector (size model.nv)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: nle, liMi, v, a_gf, f\n"
+        "Returns: the bias terms stored in data.nle.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
@@ -66,7 +75,10 @@ namespace pinocchio
         "Parameters:\n"
         "\tmodel: model of the kinematic tree\n"
         "\tdata: data related to the model\n"
-        "\tq: the joint configuration vector (size model.nq)\n",
+        "\tq: the joint configuration vector (size model.nq)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: g, liMi, a_gf, f\n"
+        "Returns: the generalized gravity torque stored in data.g.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
@@ -80,7 +92,10 @@ namespace pinocchio
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
         "\tfext: list of external forces expressed in the local frame of the joints (size "
-        "model.njoints)\n",
+        "model.njoints)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: tau, liMi, a_gf, f\n"
+        "Returns: the generalized static torque stored in data.tau.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
@@ -93,17 +108,24 @@ namespace pinocchio
         "\tmodel: model of the kinematic tree\n"
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
-        "\tv: the joint velocity vector (size model.nv)\n",
+        "\tv: the joint velocity vector (size model.nv)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: C, liMi, oMi, v, ov, oh, oYcrb, J, dJ, B, Ag, dFdv\n"
+        "Returns: the Coriolis matrix stored in data.C.",
         bp::return_value_policy<bp::return_by_value>());
 
       bp::def(
         "getCoriolisMatrix", &getCoriolisMatrix<Scalar, Options, JointCollectionDefaultTpl>,
         bp::args("model", "data"),
-        "Retrives the Coriolis Matrix C(q,v) of the Lagrangian dynamics after calling one of the "
-        "derivative algorithms, store the result in data.C and return it.\n\n"
+        "Retrieves the Coriolis Matrix C(q,v) of the Lagrangian dynamics after calling "
+        "computeRNEADerivatives or computeABADerivatives, "
+        "store the result in data.C and return it.\n\n"
         "Parameters:\n"
         "\tmodel: model of the kinematic tree\n"
-        "\tdata: data related to the model\n",
+        "\tdata: data related to the model\n"
+        "Inputs read from data: oMi, ov, oh, oYcrb, J, dJ\n"
+        "Outputs stored in data: C, B, Ag\n"
+        "Returns: the Coriolis matrix stored in data.C.",
         bp::return_value_policy<bp::return_by_value>());
     }
 

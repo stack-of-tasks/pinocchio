@@ -45,7 +45,11 @@ namespace pinocchio
         "Parameters:\n"
         "\t model: Model of the kinematic tree\n"
         "\t data: Data related to the kinematic tree\n"
-        "\t q: joint configuration (size model.nq)",
+        "\t q: joint configuration (size model.nq)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: Minv, liMi, oMi, J, oYcrb\n"
+        "Returns: the inverse of the joint space inertia matrix stored in data.Minv (full "
+        "symmetric matrix).",
         mimic_not_supported_function<bp::return_value_policy<bp::return_by_value>>(0));
 
       bp::def(
@@ -57,9 +61,15 @@ namespace pinocchio
         "\t model: Model of the kinematic tree\n"
         "\t data: Data related to the kinematic tree\n"
         "\t q: joint configuration (size model.nq)\n"
-        "\t tau: joint velocity (size model.nv)\n"
-        "\t v: joint torque (size model.nv)"
-        "\t convention: Convention to use",
+        "\t v: joint velocity (size model.nv)\n"
+        "\t tau: joint torque (size model.nv)\n"
+        "\t convention: Convention to use\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data:\n"
+        "\tBoth conventions: ddq, liMi\n"
+        "\tLOCAL: v, a, h, a_gf, f\n"
+        "\tWORLD: oMi, ov, oa, oa_gf, oh, J, of, oYcrb\n"
+        "Returns: the joint acceleration stored in data.ddq.",
         mimic_not_supported_function<bp::return_value_policy<bp::return_by_value>>(0));
 
       bp::def(
@@ -77,8 +87,14 @@ namespace pinocchio
         "\t v: joint velocity (size model.nv)\n"
         "\t tau: joint torque (size model.nv)\n"
         "\t fext: vector of external forces expressed in the local frame of the joint (size "
-        "model.njoints)"
-        "\t convention: Convention to use",
+        "model.njoints)\n"
+        "\t convention: Convention to use\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data:\n"
+        "\tBoth conventions: ddq, liMi\n"
+        "\tLOCAL: v, a, h, a_gf, f\n"
+        "\tWORLD: oMi, ov, oa, oa_gf, oh, J, of, oYcrb\n"
+        "Returns: the joint acceleration stored in data.ddq.",
         mimic_not_supported_function<bp::return_value_policy<bp::return_by_value>>(0));
 
       bp::def(
@@ -86,10 +102,14 @@ namespace pinocchio
         "Computes the inverse of the joint space inertia matrix using an extension of the "
         "Articulated Body algorithm.\n"
         "The result is stored in data.Minv.\n"
-        "Remarks: pinocchio.aba should have been called first.\n"
+        "Remarks: pinocchio.aba should have been called first with Convention.WORLD.\n"
         "Parameters:\n"
         "\t model: Model of the kinematic tree\n"
-        "\t data: Data related to the kinematic tree",
+        "\t data: Data related to the kinematic tree\n"
+        "Inputs read from data: J, joints\n"
+        "Outputs stored in data: Minv\n"
+        "Returns: the inverse of the joint space inertia matrix stored in data.Minv (full "
+        "symmetric matrix).",
         mimic_not_supported_function<bp::return_value_policy<bp::return_by_value>>(0));
     }
 
