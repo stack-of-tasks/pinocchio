@@ -407,6 +407,9 @@ set(${PROJECT_NAME}_CORE_PRIVATE_HEADERS
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/utils.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/frame-constraint-model-base.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/point-contact-constraint.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/relative-point-kinematics.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/constant-length-constraint.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/ellipsoid-point-constraint.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/frame-anchor-constraint.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/joint-friction-constraint.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/constraints/contact-info.hxx
