@@ -44,7 +44,11 @@ namespace pinocchio
         "\tmodel: model of the kinematic tree\n"
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
-        "\tv: the joint velocity vector (size model.nv)\n",
+        "\tv: the joint velocity vector (size model.nv)\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data: M, nle, g, J, dJ, Jcom, Ag, dAg, hg, Ig, mass, com, vcom, "
+        "kinetic_energy, potential_energy, mechanical_energy, liMi, oMi, v, ov, oYcrb, a, a_gf, "
+        "f, h, dhg",
         mimic_not_supported_function<>(0));
     }
   } // namespace python

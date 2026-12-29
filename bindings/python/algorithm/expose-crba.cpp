@@ -35,6 +35,11 @@ namespace pinocchio
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
         "\tconvention: Convention to use\n"
+        "Inputs read from data: none\n"
+        "Outputs stored in data:\n"
+        "\tBoth conventions: M, liMi\n"
+        "\tLOCAL: Ycrb\n"
+        "\tWORLD: oMi, oYcrb, J, Ag, mass[0], com[0]\n"
         "Returns: the joint space inertia matrix stored in data.M (full symmetric matrix).");
     }
 
