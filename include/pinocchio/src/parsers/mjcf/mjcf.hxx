@@ -310,6 +310,11 @@ namespace pinocchio
     /**
      * @brief      Build The GeometryModel from a Mjcf file
      *
+     * For COLLISION, collision pairs are added following MuJoCo contype/conaffinity and body
+     * filtering rules.
+     * The `<contact>` excludes and pairs are also handled. A geometry named in a `<contact>` pair
+     * is loaded as a collision geometry, whatever its contype/conaffinity.
+     *
      * @param[in]  model         The model of the robot, built with
      *                           mjcf::buildModel
      * @param[in]  filename      The mjcf complete (absolute) file path
@@ -335,6 +340,11 @@ namespace pinocchio
 
     /**
      * @brief      Build The GeometryModel from MJCF string content
+     *
+     * For COLLISION, collision pairs are added following MuJoCo contype/conaffinity and body
+     * filtering rules.
+     * The `<contact>` excludes and pairs are also handled. A geometry named in a `<contact>` pair
+     * is loaded as a collision geometry, whatever its contype/conaffinity.
      *
      * @param[in]  model         The model of the robot, built with
      *                           mjcf::buildModel or mjcf::buildModelFromXMLContent

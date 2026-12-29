@@ -317,6 +317,7 @@ In addition to the core dev team, the following people have also been involved i
 -   [Marvel Harisson](https://github.com/INo-xious): bug fixes
 -   [Muhsin Mustapha](https://github.com/muhsin9999): CMake cross-compilation support
 -   [Mathieu Geisert](https://github.com/Mathieu-Geisert): Bug fixes
+-   [Karim Laiti](https://github.com/karimlaiti): MJCF collision pairs support
 
 If you have participated in the development of **Pinocchio**, please add your name and contribution to this list.
 
