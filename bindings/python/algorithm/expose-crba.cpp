@@ -34,7 +34,8 @@ namespace pinocchio
         "\tmodel: model of the kinematic tree\n"
         "\tdata: data related to the model\n"
         "\tq: the joint configuration vector (size model.nq)\n"
-        "\t convention: Convention to use");
+        "\tconvention: Convention to use\n"
+        "Returns: the joint space inertia matrix stored in data.M (full symmetric matrix).");
     }
 
   } // namespace python

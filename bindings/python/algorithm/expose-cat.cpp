@@ -27,7 +27,7 @@ namespace pinocchio
       bp::def(
         "computeAllTerms", computeAllTerms_proxy, bp::args("model", "data", "q", "v"),
         "Compute all the terms M, non linear effects, center of mass quantities, centroidal "
-        "quantities and Jacobians in"
+        "quantities and Jacobians "
         "in the same loop and store the results in data.\n"
         "This algorithm is equivalent to calling:\n"
         "\t- forwardKinematics\n"

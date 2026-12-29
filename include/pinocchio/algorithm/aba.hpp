@@ -30,20 +30,46 @@
 namespace pinocchio
 {
   ///
-  /// \brief The Articulated-Body algorithm. It computes the forward dynamics, aka the joint
-  /// accelerations given the current state and actuation of the model.
+  /// \brief Computes the forward dynamics, aka the joint accelerations given the current state and
+  /// actuation of the model, with the Articulated-Body algorithm.
   ///
-  /// \tparam JointCollection Collection of Joint types.
+  /// \tparam Scalar Scalar type.
+  /// \tparam Options Eigen alignment and storage options.
+  /// \tparam JointCollectionTpl Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   /// \tparam TangentVectorType1 Type of the joint velocity vector.
   /// \tparam TangentVectorType2 Type of the joint torque vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param data The data structure of the rigid body system.
+  /// \param[out] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] convention Convention to use.
+  ///
+  /// \par Inputs read from data
+  /// - none
+  ///
+  /// \par Outputs stored in data
+  /// - Both conventions:
+  ///   - data.ddq
+  ///   - data.liMi
+  /// - LOCAL:
+  ///   - data.v
+  ///   - data.a
+  ///   - data.h
+  ///   - data.a_gf
+  ///   - data.f
+  /// - WORLD:
+  ///   - data.oMi
+  ///   - data.ov
+  ///   - data.oa
+  ///   - data.oa_gf
+  ///   - data.oh
+  ///   - data.oinertias
+  ///   - data.J
+  ///   - data.of
+  ///   - data.oYcrb
   ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
@@ -63,22 +89,50 @@ namespace pinocchio
     const Convention convention = Convention::LOCAL);
 
   ///
-  /// \brief The Articulated-Body algorithm. It computes the forward dynamics, aka the joint
-  /// accelerations given the current state and actuation of the model and the external forces.
-  /// \tparam JointCollection Collection of Joint types.
+  /// \brief Computes the forward dynamics, aka the joint accelerations given the current state and
+  /// actuation of the model and the external forces, with the Articulated-Body algorithm.
+  ///
+  /// \tparam Scalar Scalar type.
+  /// \tparam Options Eigen alignment and storage options.
+  /// \tparam JointCollectionTpl Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   /// \tparam TangentVectorType1 Type of the joint velocity vector.
   /// \tparam TangentVectorType2 Type of the joint torque vector.
-  /// \tparam ForceDerived Type of the external forces.
+  /// \tparam SpatialForce Type of the external forces.
+  /// \tparam SpatialForceAllocator Allocator type of the vector of external forces.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param data The data structure of the rigid body system.
+  /// \param[out] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
   /// \param[in] tau The joint torque vector (dim model.nv).
   /// \param[in] fext Vector of external forces expressed in the local frame of the joints (dim
   /// model.njoints)
   /// \param[in] convention Convention to use.
+  ///
+  /// \par Inputs read from data
+  /// - none
+  ///
+  /// \par Outputs stored in data
+  /// - Both conventions:
+  ///   - data.ddq
+  ///   - data.liMi
+  /// - LOCAL:
+  ///   - data.v
+  ///   - data.a
+  ///   - data.h
+  ///   - data.a_gf
+  ///   - data.f
+  /// - WORLD:
+  ///   - data.oMi
+  ///   - data.ov
+  ///   - data.oa
+  ///   - data.oa_gf
+  ///   - data.oh
+  ///   - data.oinertias
+  ///   - data.J
+  ///   - data.of
+  ///   - data.oYcrb
   ///
   /// \return The current joint acceleration stored in data.ddq.
   ///
@@ -102,14 +156,28 @@ namespace pinocchio
 
   ///
   /// \brief Computes the inverse of the joint space inertia matrix using Articulated Body
-  /// formulation. \remarks Only the upper triangular part of the matrix is filled.
+  /// formulation.
   ///
-  /// \tparam JointCollection Collection of Joint types.
+  /// \tparam Scalar Scalar type.
+  /// \tparam Options Eigen alignment and storage options.
+  /// \tparam JointCollectionTpl Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param data The data structure of the rigid body system.
+  /// \param[out] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
+  ///
+  /// \par Inputs read from data
+  /// - none
+  ///
+  /// \par Outputs stored in data
+  /// - data.Minv
+  /// - data.liMi
+  /// - data.oMi
+  /// - data.J
+  /// - data.oYcrb
+  ///
+  /// \remarks Only the upper triangular part of the matrix is filled.
   ///
   /// \return The inverse of the joint space inertia matrix stored in data.Minv.
   ///
@@ -125,16 +193,28 @@ namespace pinocchio
 
   ///
   /// \brief Computes the inverse of the joint space inertia matrix using Articulated Body
-  /// formulation.
-  ///        Compared to the complete signature computeMinverse<Scalar,Options,ConfigVectorType>,
-  ///        this version assumes that ABA has been called first.
+  /// formulation, from the quantities already stored in data.
   ///
-  /// \tparam JointCollection Collection of Joint types.
+  /// \tparam Scalar Scalar type.
+  /// \tparam Options Eigen alignment and storage options.
+  /// \tparam JointCollectionTpl Collection of Joint types.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param data The data structure of the rigid body system.
+  /// \param[in,out] data The data structure of the rigid body system.
   ///
-  /// \return The inverse of the joint space inertia matrix stored in data.ddq.
+  /// \par Algorithms to call first
+  /// - pinocchio::aba with pinocchio::Convention::WORLD
+  ///
+  /// \par Inputs read from data
+  /// - data.J
+  /// - data.joints
+  ///
+  /// \par Outputs stored in data
+  /// - data.Minv
+  ///
+  /// \remarks Only the upper triangular part of the matrix is filled.
+  ///
+  /// \return The inverse of the joint space inertia matrix stored in data.Minv.
   ///
   template<typename Scalar, int Options, template<typename, int> class JointCollectionTpl>
   const typename DataTpl<Scalar, Options, JointCollectionTpl>::RowMatrixXs & computeMinverse(

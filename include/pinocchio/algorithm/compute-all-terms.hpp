@@ -32,8 +32,8 @@
 namespace pinocchio
 {
   ///
-  /// \brief Computes efficiently all the terms needed for dynamic simulation. It is equivalent to
-  /// the call at the same time to:
+  /// \brief Computes efficiently all the terms needed for dynamic simulation, equivalent to
+  /// calling:
   ///         - pinocchio::forwardKinematics
   ///         - pinocchio::crba
   ///         - pinocchio::nonLinearEffects
@@ -45,14 +45,48 @@ namespace pinocchio
   ///         - pinocchio::computePotentialEnergy
   ///         - pinocchio::computeGeneralizedGravity
   ///
-  /// \tparam JointCollection Collection of Joint types.
+  /// \tparam Scalar Scalar type.
+  /// \tparam Options Eigen alignment and storage options.
+  /// \tparam JointCollectionTpl Collection of Joint types.
   /// \tparam ConfigVectorType Type of the joint configuration vector.
   /// \tparam TangentVectorType Type of the joint velocity vector.
   ///
   /// \param[in] model The model structure of the rigid body system.
-  /// \param data The data structure of the rigid body system.
+  /// \param[out] data The data structure of the rigid body system.
   /// \param[in] q The joint configuration vector (dim model.nq).
   /// \param[in] v The joint velocity vector (dim model.nv).
+  ///
+  /// \par Inputs read from data
+  /// - none
+  ///
+  /// \par Outputs stored in data
+  /// - data.M
+  /// - data.nle
+  /// - data.g
+  /// - data.J
+  /// - data.dJ
+  /// - data.Jcom
+  /// - data.Ag
+  /// - data.dAg
+  /// - data.hg
+  /// - data.Ig
+  /// - data.mass
+  /// - data.com
+  /// - data.vcom
+  /// - data.kinetic_energy
+  /// - data.potential_energy
+  /// - data.mechanical_energy
+  /// - data.liMi
+  /// - data.oMi
+  /// - data.v
+  /// - data.ov
+  /// - data.oYcrb
+  /// - data.a
+  /// - data.a_gf
+  /// - data.f
+  /// - data.h
+  /// - data.dhg
+  /// - data.doYcrb
   ///
   /// \note All the results are stored in data. Please refer to the specific algorithm for further
   /// details.
