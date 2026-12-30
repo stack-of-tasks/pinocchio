@@ -68,13 +68,19 @@ namespace pinocchio
         vcross -= -v(1) * R.col(0) + v(0) * R.col(1);
         vcross /= omega;
         Scalar omega_abs = math::fabs(omega);
+        // vcross loses eps / omega in 1 - cv: switch where it meets the dropped omega^7 term
+        const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
+        const Scalar omega2 = omega * omega;
+        const Scalar a = Scalar(1) - omega2 / 6 + omega2 * omega2 / 120; // sin(omega) / omega
+        const Scalar b =
+          omega * (Scalar(1) / 2 - omega2 / 24 + omega2 * omega2 / 720); // (1 - cos(omega)) / omega
         PINOCCHIO_EIGEN_CONST_CAST(Vector2Like, t).coeffRef(0) = if_then_else(
-          internal::GT, omega_abs, Scalar(1e-14), // TODO: change hard coded value
-          vcross.coeff(0), v.coeff(0));
+          internal::GT, omega_abs, prec, vcross.coeff(0),
+          static_cast<Scalar>(a * v.coeff(0) - b * v.coeff(1)));
 
         PINOCCHIO_EIGEN_CONST_CAST(Vector2Like, t).coeffRef(1) = if_then_else(
-          internal::GT, omega_abs, Scalar(1e-14), // TODO: change hard coded value
-          vcross.coeff(1), v.coeff(1));
+          internal::GT, omega_abs, prec, vcross.coeff(1),
+          static_cast<Scalar>(b * v.coeff(0) + a * v.coeff(1)));
       }
     }
 
@@ -133,13 +139,14 @@ namespace pinocchio
       Scalar1 t = SO2_t::log(R);
       const Scalar1 tabs = math::fabs(t);
       const Scalar1 t2 = t * t;
-      Scalar1 st, ct;
-      SINCOS(tabs, &st, &ct);
+      // Half angle: st / (1 - ct) = ct_2 / st_2 does not cancel
+      Scalar1 st_2, ct_2;
+      SINCOS(tabs / 2, &st_2, &ct_2);
       Scalar1 alpha;
       alpha = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), // TODO: change hard coded value
+        internal::LT, tabs, TaylorSeriesExpansion<Scalar>::template precision<3>(),
         static_cast<Scalar>(1 - t2 / 12 - t2 * t2 / 720),
-        static_cast<Scalar>(tabs * st / (2 * (1 - ct))));
+        static_cast<Scalar>(tabs * ct_2 / (2 * st_2)));
 
       vout.template head<2>().noalias() = alpha * p;
       vout(0) += t / 2 * p(1);
@@ -165,15 +172,19 @@ namespace pinocchio
       const Scalar1 tabs = math::fabs(t);
       Scalar1 alpha, alpha_dot;
       Scalar1 t2 = t * t;
-      Scalar1 st, ct;
-      SINCOS(t, &st, &ct);
-      Scalar1 inv_2_1_ct = 0.5 / (1 - ct);
+      // Half angle: 1 - ct = 2 st_2^2 does not cancel
+      Scalar1 st_2, ct_2;
+      SINCOS(t / 2, &st_2, &ct_2);
+      const Scalar1 st = 2 * st_2 * ct_2;
+      Scalar1 inv_2_1_ct = 1 / (4 * st_2 * st_2);
 
+      // alpha_dot loses eps / t in st - t: switch where it balances the Taylor remainder
+      const Scalar prec = TaylorSeriesExpansion<Scalar>::template precision<7>();
       alpha = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), static_cast<Scalar>(1 - t2 / 12),
+        internal::LT, tabs, prec, static_cast<Scalar>(1 - t2 / 12 - t2 * t2 / 720),
         static_cast<Scalar>(t * st * inv_2_1_ct));
       alpha_dot = internal::if_then_else(
-        internal::LT, tabs, Scalar(1e-4), static_cast<Scalar>(-t / 6 - t2 * t / 180),
+        internal::LT, tabs, prec, static_cast<Scalar>(-t / 6 - t2 * t / 180 - t2 * t2 * t / 5040),
         static_cast<Scalar>((st - t) * inv_2_1_ct));
 
       typename PINOCCHIO_EIGEN_PLAIN_TYPE(Matrix2Like) V;

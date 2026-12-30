@@ -220,6 +220,5 @@ namespace CppAD
 #include "pinocchio/src/autodiff/cppad/math/quaternion.hxx"
 #include "pinocchio/src/autodiff/cppad/math/taylor-series-expansion.hxx"
 #include "pinocchio/src/autodiff/cppad/spatial/se3-tpl.hxx"
-#include "pinocchio/src/autodiff/cppad/spatial/log.hxx"
 #include "pinocchio/src/autodiff/cppad/algorithm/aba.hxx"
 // IWYU pragma: end_exports
