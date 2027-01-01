@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Add missing constraint headers in `sources.cmake` ([#3041](https://github.com/stack-of-tasks/pinocchio/pull/XXXX))
+
 ## [4.2.0] - 2026-12-23
 
 ### Added
